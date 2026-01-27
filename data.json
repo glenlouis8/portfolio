@@ -1,0 +1,264 @@
+{
+    "basics": {},
+    "education": [
+        {
+            "institution": "University at Buffalo, SUNY",
+            "area": "Data Science",
+            "studyType": "Master of Science",
+            "endDate": "Dec 2025"
+        },
+        {
+            "institution": "Visvesvaraya Technological University",
+            "area": "Electronics & Communication",
+            "studyType": "Bachelor of Technology",
+            "endDate": "June 2022"
+        }
+    ],
+    "skills": {
+        "technical": [
+            "Python",
+            "SQL",
+            "TypeScript",
+            "LangGraph",
+            "LangChain",
+            "Agentic RAG",
+            "LangSmith",
+            "Llama 3",
+            "OpenAI GPT-4o",
+            "Google Gemini Embeddings",
+            "PyTorch",
+            "Scikit-learn",
+            "LightGBM",
+            "FastAPI",
+            "Next.js",
+            "React 19",
+            "Docker",
+            "AWS (S3, EC2, IAM, VPC)",
+            "Terraform",
+            "GitHub Actions (CI/CD)",
+            "Qdrant Cloud",
+            "Supabase (Auth & RLS)",
+            "WebSockets",
+            "DVC",
+            "MLflow",
+            "Great Expectations",
+            "Tableau",
+            "Power BI"
+        ]
+    },
+    "projects": [
+        {
+            "id": "p9",
+            "name": "Aegis-Flow: Multi-Agent Cloud Security Orchestrator",
+            "description": "An autonomous multi-agent framework built with LangGraph to audit and remediate AWS security threats in real-time.",
+            "skills": [
+                "LangChain (Graph & Tools)",
+                "Model Context Protocol (MCP)",
+                "Google Gemini (LLM)",
+                "FastAPI",
+                "React",
+                "AWS (IAM, VPC, EC2, S3",
+                "Terraform",
+                "WebSockets",
+                "Next.js 14 (App Router)",
+                "TypeScript",
+                "Infrastructure-as-Code (IaC)"
+            ],
+            "highlights": [
+                "Architected an Autonomous Security Agent (AEGIS-FLOW): Built a self-healing Cloud SOC agent using LangChain and Model Context Protocol (MCP) capable of detecting misconfigurations (e.g., public S3 buckets, open ports) and autonomously patching them via Terraform tools.",
+                "Engineered a Secure Human-in-the-Loop Workflow: Designed a FastAPI backend with Global Concurrency Locks and a custom Safety Gate protocol, ensuring critical infrastructure changes require explicit user authorization before execution.",
+                "Deployed Full-Stack Simulation Environment: Containerized a complete attack/defense simulation using Docker Compose on AWS EC2 (t3.micro), featuring a Next.js dashboard that streams real-time agent reasoning logs via Server-Sent Events (SSE).",
+                "Implemented Infrastructure-as-Code (IaC) Pipelines: Automating the provisioning of vulnerable and secure cloud resources using modular Terraform scripts, enabling reproducible breach simulations for security auditing"
+            ]
+        },
+        {
+            "id": "p8",
+            "name": "AuditAI: Agentic RAG Compliance Engine",
+            "description": "An autonomous, router-first RAG engine that automates NIST Cybersecurity Framework auditing using Llama-3 and Qdrant.",
+            "skills": [
+                "LangGraph",
+                "Agentic RAG",
+                "Semantic Router",
+                "Qdrant",
+                "Google Gemini Embeddings",
+                "FastAPI",
+                "Ragas",
+                "Llama 3"
+            ],
+            "highlights": [
+                "Architected a stateful Agentic RAG system using LangGraph to implement a cyclical reasoning loop; engineered a Semantic Router to classify user intent, reducing computational overhead by 40% for non-technical queries.",
+                "Engineered a High-Faithfulness Pipeline integrating Qdrant Vector DB with Gemini embeddings, implementing metadata-aware chunking and custom reranking to ensure 100% provenance with page-level citations from the NIST CSF 2.0 framework.",
+                "Developed a Hallucination Guardrail layer within a FastAPI backend that dynamically triggers a 'Missing Information' protocol when confidence thresholds fall, ensuring zero-hallucination outputs on adversarial datasets.",
+                "Implemented a Production Evaluation Suite using Ragas v0.4 and Gemini 3 Flash as a 'Judge', achieving a 90.1% Faithfulness score and 92% Context Recall on gold-standard NIST audit datasets."
+            ]
+        },
+        {
+            "id": "p1",
+            "name": "FinBuddy: AI-Powered Personal Finance Tracker",
+            "description": "Full-stack AI platform with OpenAI GPT-4, OCR, and predictive analytics.",
+            "skills": [
+                "Next.js",
+                "Supabase",
+                "Tailwind CSS",
+                "OpenAI GPT-4.1",
+                "OCR.space",
+                "Asynchronous Worker Patterns",
+                "Serverless Functions",
+                "SWR",
+                "Optimistic UI"
+            ],
+            "highlights": [
+                "Engineered a Multi-Stage AI Pipeline: Developed an automated OCR and NLP extraction engine using GPT-4-Turbo and OCR.space, implementing deterministic extraction with strict JSON-schema enforcement to ensure 98% data accuracy.",
+                "Architected Scalable SaaS Infrastructure: Built a full-stack application using Next.js 15 and Supabase, utilizing Asynchronous Worker Patterns to offload heavy AI processing while maintaining a highly responsive UI.",
+                "Optimized Real-Time Performance: Integrated SWR and Optimistic UI updates, reducing perceived data-fetch latency by 40% between the AI financial coach and the transaction ledger.",
+                "Implemented Advanced Security: Engineered a robust security model using Supabase Row Level Security (RLS) and Signed URLs, ensuring complete data isolation and encrypted access for sensitive documents."
+            ]
+        },
+        {
+            "id": "p5",
+            "name": "End-to-End MLOps Pipeline for Sentiment Analysis",
+            "description": "Automated pipeline with Docker, CI/CD, and monitoring for production-ready AI.",
+            "skills": [
+                "Docker",
+                "GitHub Actions",
+                "FastAPI",
+                "AWS EC2",
+                "DVC",
+                "Great Expectations",
+                "MLOps",
+                "CI/CD"
+            ],
+            "highlights": [
+                "Architected an automated CI/CD pipeline using GitHub Actions and Docker, enabling the seamless transition of machine learning prototypes into containerized, production-ready applications.",
+                "Engineered a scalable model serving API with FastAPI and Uvicorn, deploying high-availability inference endpoints on AWS EC2 for real-time sentiment analysis.",
+                "Implemented a Zero-Downtime Continuous Deployment (CD) strategy, automating the delivery of Dockerized model updates from Docker Hub to production servers via secure SSH workflows.",
+                "Closed the MLOps lifecycle loop by integrating automated Data Drift detection and model retraining triggers, utilizing DVC for data versioning and Great Expectations for input validation."
+            ]
+        },
+        {
+            "id": "p6",
+            "name": "Supply Chain Optimization for Retail",
+            "description": "Predictive modeling for inventory management using LightGBM on 58M+ rows.",
+            "skills": [
+                "Python",
+                "LightGBM",
+                "Feature Engineering",
+                "RandomizedSearchCV",
+                "Big Data",
+                "Supply Chain Analytics"
+            ],
+            "highlights": [
+                "Integrated and cleaned over 58 million rows from multiple raw datasets and engineered 20+ features to capture temporal trends and seasonality.",
+                "Developed and tuned a LightGBM model, achieving a RMSE of 1.93 by using a memory-efficient RandomizedSearchCV approach to find optimal parameters.",
+                "Designed and executed a back-testing simulation that demonstrated a path to 20%+ revenue lift by creating a data-driven reorder strategy.",
+                "Provided key business insights on safety stock profitability, delivering a data-backed recommendation for executive decision-making that optimized inventory costs."
+            ]
+        },
+        {
+            "id": "p3",
+            "name": "Citi Bike Trip Prediction System",
+            "description": "Production-grade ML pipeline on AWS forecasting hourly bike usage.",
+            "skills": [
+                "Python",
+                "LightGBM",
+                "FastAPI",
+                "Hopsworks",
+                "GitHub Actions",
+                "AWS S3/EC2",
+                "Time Series Forecasting"
+            ],
+            "highlights": [
+                "Engineered a production-grade ML pipeline on AWS to forecast hourly Citi Bike usage, covering the full lifecycle from data ingestion to model deployment.",
+                "Developed a LightGBM model achieving a MAE of < 50 trips/hour with a 168-hour forward-looking forecast horizon.",
+                "Designed a CI/CD workflow using GitHub Actions that reduced model update time from hours to minutes, ensuring continuous pipeline performance.",
+                "Built a real-time prediction service using FastAPI and Streamlit for stakeholders to visualize forecasts and support bike rebalancing strategies."
+            ]
+        },
+        {
+            "id": "p2",
+            "name": "VisionTalk: Image-to-Speech Deep Learning Pipeline",
+            "description": "Multimodal pipeline converting images to speech using PyTorch and NLP.",
+            "skills": [
+                "PyTorch",
+                "Hugging Face",
+                "EasyOCR",
+                "Coqui TTS",
+                "ResNet18",
+                "T5",
+                "Computer Vision"
+            ],
+            "highlights": [
+                "Developed a multimodal pipeline using PyTorch and Hugging Face to convert images with text into natural-sounding speech.",
+                "Engineered a multi-stage architecture with a ResNet18 classifier to pre-process images, reducing downstream inference time by 25%.",
+                "Fine-tuned a T5 model to restore punctuation and grammar, resulting in a 30% improvement in speech naturalness and output coherence.",
+                "Improved OCR accuracy by 15% on noisy images through specialized pre-processing techniques and rigorous performance evaluation."
+            ]
+        },
+        {
+            "id": "p7",
+            "name": "Customer Churn Prediction Solution",
+            "description": "Full-stack churn prediction solution with FastAPI and Random Forest.",
+            "skills": [
+                "Random Forest",
+                "FastAPI",
+                "AWS EC2",
+                "Streamlit",
+                "SQLite",
+                "Pydantic"
+            ],
+            "highlights": [
+                "Deployed an end-to-end churn prediction solution via a FastAPI backend on AWS EC2, featuring 78% Recall for at-risk customers and an AUC-ROC of 0.84.",
+                "Engineered a structured data pipeline using SQLite (3NF) for data persistence and a ColumnTransformer pipeline for production-ready feature scaling.",
+                "Utilized RandomizedSearchCV for hyperparameter tuning and Pydantic for schema validation, ensuring a low-latency, robust API for marketing interventions."
+            ]
+        },
+        {
+            "id": "p4",
+            "name": "Retail Sales & Customer Analytics",
+            "description": "Customer segmentation and sales trend visualization using RFM analysis.",
+            "skills": [
+                "Python",
+                "Pandas",
+                "RFM Analysis",
+                "Tableau",
+                "Exploratory Data Analysis"
+            ],
+            "highlights": [
+                "Performed RFM analysis to segment the customer base into groups like 'Champions' and 'At-Risk', identifying high-value revenue drivers.",
+                "Discovered that a small group of customers was responsible for over 50% of total revenue, informing targeted marketing recommendations.",
+                "Developed an interactive Tableau dashboard to visualize sales trends and seasonal patterns, enhancing data communication to executive stakeholders."
+            ]
+        }
+    ],
+    "experience": [
+        {
+            "company": "Nissha Medical Technologies",
+            "position": "Data Scientist Intern (Capstone)",
+            "startDate": "Aug 2025",
+            "endDate": "Dec 2025",
+            "highlights": [
+                "Developed an end-to-end vision system using YOLOv8 and OpenCV to inspect 30M+ daily tickets, implementing automated defect detection.",
+                "Reduced material waste and machine downtime by transitioning the facility to a predictive maintenance model with real-time defect alerts."
+            ]
+        },
+        {
+            "company": "Wipro Technologies",
+            "position": "Data Quality Engineer",
+            "startDate": "May 2022",
+            "endDate": "Aug 2024",
+            "highlights": [
+                "Engineered automated Data Validation Frameworks using Python to ensure high-fidelity inputs for enterprise analytics; reduced 'silent data failures' by 40% through the implementation of programmatic schema enforcement and multi-source integrity checks.",
+                "Architected scalable and auditable data structures utilizing Data Vault 2.0 methodologies; optimized Snowflake ETL pipelines to improve data liquidity and ensure a 'single source of truth' for cross-functional engineering teams.",
+                "Implemented automated Data Observability and reconciliation protocols between Snowflake and Power BI; developed programmatic drift detection to ensure the accuracy of critical business KPIs and maintain 100% reliability for executive-level reporting",
+                "Established Engineering Best Practices for data lifecycle management; directed a team of two to transition manual verification workflows into a proactive Data-Quality-as-Code model, significantly accelerating data integration cycles."
+            ]
+        }
+    ],
+    "certifications": [
+        "AI Engineering Core Track - Udemy",
+        "AI Engineer Agentic Track: The Complete Agent & MCP Course - Udemy",
+        "Using Python to Interact with the Operating System — Google",
+        "Programming for Everybody (Python) — University of Michigan",
+        "Machine Learning A-Z: Hands-On Python & R — Udemy"
+    ]
+}
