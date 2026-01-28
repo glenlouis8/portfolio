@@ -1,8 +1,7 @@
 {
     "basics": {
         "name": "Marian Glen Louis",
-        "email": "rockyglen86@gmail.com",
-        "phone": "716-709-1834",
+        "email": "glen.louis08@gmail.com",
         "linkedin": "linkedin.com/in/marian-glen-louis",
         "github": "github.com/rockyglen",
         "portfolio": "glen-louis.vercel.app",
@@ -169,9 +168,9 @@
             "startDate": "May 2022",
             "endDate": "Aug 2024",
             "highlights": [
-                "Spearheaded Data Quality Engineering, reducing data failures by 40% via automated Python validation frameworks and schema enforcement.",
-                "Architected scalable Data Vault 2.0 structures and Snowflake pipelines to ensure a 'single source of truth' for cross-functional teams.",
-                "Directed a team of two to establish 'Data-Quality-as-Code' best practices, transitioning manual workflows to automated CI/CD models."
+                "Automated Data Reliability Pipelines: Engineered custom Python-based validation frameworks to automate the verification of large-scale data migrations from SQL Server to Snowflake, significantly reducing manual audit time and ensuring dataset integrity.",
+                "Transformation & ETL Integrity: Partnered with data modelers to programmatically verify complex business logic transformations, acting as the primary gatekeeper for data quality during legacy-to-cloud transitions.",
+                "Ground Truth Verification: Established Ground Truth benchmarks by reconciling frontend Power BI metrics with backend Snowflake records, ensuring absolute data consistency for downstream reporting and automated decision-making layers."
             ]
         }
     ],
