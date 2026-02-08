@@ -74,7 +74,7 @@
             ],
             "highlights": [],
             "summary": "Architected an Autonomous Security Agent (AEGIS-FLOW) using LangChain and Model Context Protocol (MCP) to detect and patch cloud misconfigurations. Engineered a secure human-in-the-loop workflow with FastAPI and deployed a full-stack simulation environment on AWS EC2, utilizing Infrastructure-as-Code pipelines for reproducible security auditing.",
-            "demoLink": "http://52.3.229.85:3000",
+            "demoLink": "https://aegis-frontend-4wot3ljcaq-uc.a.run.app",
             "githubLink": "https://github.com/rockyglen/ageis-flow"
         },
         {
