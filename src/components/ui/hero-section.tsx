@@ -191,7 +191,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, delay: 1.2 }}
-                    className="mt-24 flex flex-wrap justify-center lg:justify-start gap-x-12 gap-y-6 opacity-30 grayscale hover:grayscale-0 transition-all duration-500"
+                    className="mt-12 flex flex-wrap justify-center lg:justify-start gap-x-12 gap-y-6 transition-all duration-500 relative z-30"
                 >
                     {["LangGraph", "PyTorch", "Terraform", "Snowflake", "AWS", "Next.js"].map((tech, idx) => (
                         <motion.span
@@ -199,7 +199,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 1.5 + idx * 0.1 }}
-                            className="text-[10px] font-black uppercase tracking-[0.4em] font-oswald"
+                            className="text-xs font-bold uppercase tracking-[0.2em] font-oswald text-slate-100/90 hover:text-primary-400 transition-colors duration-300 pointer-events-auto"
                         >
                             {tech}
                         </motion.span>
