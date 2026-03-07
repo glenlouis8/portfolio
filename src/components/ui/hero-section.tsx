@@ -59,7 +59,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                                     visible: { opacity: 1, y: 0, skewY: 0 }
                                 }}
                                 transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                                className="text-5xl sm:text-7xl md:text-9xl font-black font-oswald text-white leading-[0.85] uppercase tracking-tighter mb-8"
+                                className="text-4xl sm:text-7xl md:text-9xl font-black font-oswald text-white leading-[0.85] uppercase tracking-tighter mb-6 md:mb-8"
                             >
                                 <span className="block text-primary-500">MARIAN</span>
                                 <span className="block">GLEN LOUIS</span>

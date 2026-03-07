@@ -30,16 +30,16 @@ export function Navbar() {
         <nav
             className={cn(
                 "fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 px-6",
-                isScrolled ? "py-4" : "py-6"
+                isScrolled ? "bg-slate-950/80 backdrop-blur-xl border-b border-white/5 py-4" : "py-6"
             )}
         >
             <div className="max-w-7xl mx-auto flex items-center justify-between gap-8">
                 {/* Logo */}
                 <Link
                     href="/"
-                    className="relative group"
+                    className="relative group shrink-0"
                 >
-                    <span className="text-xl md:text-2xl font-black font-oswald tracking-tighter text-white group-hover:text-primary-400 transition-colors uppercase">
+                    <span className="text-lg md:text-2xl font-black font-oswald tracking-tighter text-white group-hover:text-primary-400 transition-colors uppercase whitespace-nowrap">
                         MARIAN <span className="text-primary-500">GLEN</span> LOUIS
                     </span>
                     <motion.div

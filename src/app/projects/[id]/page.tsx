@@ -81,7 +81,7 @@ export default function ProjectPage() {
                                 initial={{ opacity: 0, y: 40, skewY: 2 }}
                                 animate={{ opacity: 1, y: 0, skewY: 0 }}
                                 transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                                className="text-5xl md:text-8xl font-black font-oswald uppercase tracking-tighter mb-10 leading-[0.85]"
+                                className="text-4xl md:text-8xl font-black font-oswald uppercase tracking-tighter mb-8 md:mb-10 leading-[0.85]"
                             >
                                 {project.name.split(':').map((part, i) => (
                                     <span key={i} className="block">
@@ -104,7 +104,7 @@ export default function ProjectPage() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.8, delay: 0.7 }}
-                                className="flex flex-wrap gap-6"
+                                className="flex flex-col sm:flex-row flex-wrap gap-4 md:gap-6"
                             >
                                 {project.githubLink && (
                                     <motion.a
@@ -113,9 +113,9 @@ export default function ProjectPage() {
                                         href={project.githubLink}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center gap-3 px-10 py-5 bg-white text-black font-black uppercase tracking-widest rounded-2xl hover:bg-slate-200 transition-all duration-500 relative overflow-hidden group/link"
+                                        className="flex items-center justify-center gap-3 px-8 md:px-10 py-4 md:py-5 bg-white text-black font-black uppercase tracking-widest rounded-2xl hover:bg-slate-200 transition-all duration-500 relative overflow-hidden group/link"
                                     >
-                                        <Github size={20} /> <span className="relative z-10">Exploration Source</span>
+                                        <Github size={20} /> <span className="relative z-10 text-xs md:text-sm">Exploration Source</span>
                                         <div className="absolute inset-0 bg-primary-500 translate-y-full group-hover/link:translate-y-0 transition-transform duration-300" />
                                     </motion.a>
                                 )}
@@ -126,9 +126,9 @@ export default function ProjectPage() {
                                         href={project.demoLink}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center gap-3 px-10 py-5 border border-white/10 rounded-2xl font-black uppercase tracking-widest hover:bg-white/5 transition-all duration-500 group/demo"
+                                        className="flex items-center justify-center gap-3 px-8 md:px-10 py-4 md:py-5 border border-white/10 rounded-2xl font-black uppercase tracking-widest hover:bg-white/5 transition-all duration-500 group/demo"
                                     >
-                                        <Globe size={20} className="text-primary-500 group-hover/demo:rotate-12 transition-transform" /> Production View
+                                        <Globe size={20} className="text-primary-500 group-hover/demo:rotate-12 transition-transform" /> <span className="text-xs md:text-sm">Production View</span>
                                     </motion.a>
                                 )}
                             </motion.div>
@@ -196,13 +196,13 @@ export default function ProjectPage() {
                                         visible: { opacity: 1, x: 0, filter: "blur(0px)" }
                                     }}
                                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                                    className="flex gap-10 group bg-slate-900/40 p-10 rounded-[2.5rem] border border-white/5 hover:border-primary-500/20 transition-all duration-500"
+                                    className="flex flex-col md:flex-row gap-6 md:gap-10 group bg-slate-900/40 p-6 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-white/5 hover:border-primary-500/20 transition-all duration-500"
                                 >
-                                    <div className="shrink-0 w-20 h-20 rounded-3xl bg-slate-950 border border-white/10 flex items-center justify-center text-primary-500 group-hover:bg-primary-500 group-hover:text-black transition-all duration-700 transform group-hover:-rotate-12 group-hover:scale-110 shadow-xl">
-                                        <span className="font-black font-oswald text-2xl">0{idx + 1}</span>
+                                    <div className="shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-2xl md:rounded-3xl bg-slate-950 border border-white/10 flex items-center justify-center text-primary-500 group-hover:bg-primary-500 group-hover:text-black transition-all duration-700 transform group-hover:-rotate-12 group-hover:scale-110 shadow-xl">
+                                        <span className="font-black font-oswald text-xl md:text-2xl">0{idx + 1}</span>
                                     </div>
-                                    <div className="flex-1 pt-4">
-                                        <p className="text-xl text-slate-300 leading-relaxed font-normal tracking-wide opacity-90 group-hover:text-white transition-colors duration-500">
+                                    <div className="flex-1 md:pt-4">
+                                        <p className="text-base md:text-xl text-slate-300 leading-relaxed font-normal tracking-wide opacity-90 group-hover:text-white transition-colors duration-500">
                                             {highlight}
                                         </p>
                                     </div>

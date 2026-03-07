@@ -73,59 +73,61 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             </Link>
 
             {/* Project Info Content */}
-            <div className="flex-1 p-10 md:p-14 flex flex-col relative z-20">
-                <div className="flex flex-wrap gap-2 mb-8">
+            <div className="flex-1 p-6 md:p-14 flex flex-col relative z-20">
+                <div className="flex flex-wrap gap-2 mb-6 md:mb-8">
                     {project.skills.slice(0, 3).map((skill) => (
-                        <span key={skill} className="text-[10px] font-black uppercase tracking-widest text-primary-400 px-4 py-1.5 rounded-full border border-primary-500/20 bg-primary-500/5">
+                        <span key={skill} className="text-[10px] font-black uppercase tracking-widest text-primary-400 px-3 md:px-4 py-1.5 rounded-full border border-primary-500/20 bg-primary-500/5">
                             {skill}
                         </span>
                     ))}
                     {project.skills.length > 3 && (
-                        <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 px-4 py-1.5 bg-white/5 rounded-full">
+                        <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 px-3 md:px-4 py-1.5 bg-white/5 rounded-full">
                             +{project.skills.length - 3}
                         </span>
                     )}
                 </div>
 
                 <Link href={`/projects/${project.id}`} className="group/title block">
-                    <h3 className="text-3xl md:text-5xl font-black font-oswald text-white uppercase tracking-tighter mb-6 leading-[0.9] group-hover/title:text-primary-500 transition-colors">
+                    <h3 className="text-2xl md:text-5xl font-black font-oswald text-white uppercase tracking-tighter mb-4 md:mb-6 leading-[0.9] group-hover/title:text-primary-500 transition-colors">
                         {project.name}
                     </h3>
                 </Link>
 
-                <p className="text-slate-400 font-normal leading-relaxed mb-10 text-lg tracking-wide line-clamp-2 max-w-xl group-hover:text-slate-300 transition-colors">
+                <p className="text-slate-400 font-normal leading-relaxed mb-8 md:mb-10 text-base md:text-lg tracking-wide line-clamp-2 max-w-xl group-hover:text-slate-300 transition-colors">
                     {project.description}
                 </p>
 
-                <div className="mt-auto flex items-center gap-8">
-                    {project.githubLink && (
-                        <a
-                            href={project.githubLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-2 text-white/50 font-black text-xs uppercase tracking-[0.2em] hover:text-white transition-all duration-300"
-                        >
-                            <Github size={18} className="text-primary-500" /> Source
-                        </a>
-                    )}
-                    {project.demoLink && (
-                        <a
-                            href={project.demoLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-2 text-white/50 font-black text-xs uppercase tracking-[0.2em] hover:text-white transition-all duration-300"
-                        >
-                            <ExternalLink size={18} className="text-primary-500" /> Review
-                        </a>
-                    )}
+                <div className="mt-auto flex flex-wrap items-center gap-4 md:gap-8">
+                    <div className="flex items-center gap-6 md:gap-8">
+                        {project.githubLink && (
+                            <a
+                                href={project.githubLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2 text-white/50 font-black text-[10px] md:text-xs uppercase tracking-[0.2em] hover:text-white transition-all duration-300"
+                            >
+                                <Github size={16} className="text-primary-500 md:w-[18px] md:h-[18px]" /> Source
+                            </a>
+                        )}
+                        {project.demoLink && (
+                            <a
+                                href={project.demoLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2 text-white/50 font-black text-[10px] md:text-xs uppercase tracking-[0.2em] hover:text-white transition-all duration-300"
+                            >
+                                <ExternalLink size={16} className="text-primary-500 md:w-[18px] md:h-[18px]" /> Review
+                            </a>
+                        )}
+                    </div>
 
                     <Link
                         href={`/projects/${project.id}`}
-                        className="ml-auto flex items-center gap-3 text-white font-black text-xs uppercase tracking-[0.3em] group/btn"
+                        className="ml-auto flex items-center gap-2 md:gap-3 text-white font-black text-[10px] md:text-xs uppercase tracking-[0.3em] group/btn"
                     >
                         Learn More
-                        <div className="w-12 h-12 flex items-center justify-center rounded-full border border-white/10 group-hover/btn:bg-white group-hover/btn:text-black transition-all duration-500">
-                            <ChevronRight size={20} />
+                        <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full border border-white/10 group-hover/btn:bg-white group-hover/btn:text-black transition-all duration-500">
+                            <ChevronRight size={18} className="md:w-[20px] md:h-[20px]" />
                         </div>
                     </Link>
                 </div>

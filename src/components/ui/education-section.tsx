@@ -13,14 +13,14 @@ export function EducationSection({ data, certifications }: EducationProps) {
     return (
         <section id="education" className="py-24 relative bg-slate-950">
             <div className="container px-6 mx-auto">
-                <div className="grid md:grid-cols-2 gap-20">
+                <div className="grid md:grid-cols-2 gap-16 md:gap-20">
                     {/* Education */}
                     <div>
-                        <div className="mb-12">
+                        <div className="mb-8 md:mb-12">
                             <h2 className="text-3xl md:text-5xl font-black font-oswald text-white uppercase tracking-tighter mb-4">
                                 Strategic <span className="text-primary-500 italic">Education</span>
                             </h2>
-                            <div className="h-1.5 w-20 bg-primary-500 rounded-full"></div>
+                            <div className="h-1.5 w-16 md:w-20 bg-primary-500 rounded-full"></div>
                         </div>
 
                         <div className="space-y-10">
@@ -57,11 +57,11 @@ export function EducationSection({ data, certifications }: EducationProps) {
 
                     {/* Certifications */}
                     <div>
-                        <div className="mb-12">
+                        <div className="mb-8 md:mb-12">
                             <h2 className="text-3xl md:text-5xl font-black font-oswald text-white uppercase tracking-tighter mb-4">
                                 Specialized <span className="text-accent-500 italic">Certs</span>
                             </h2>
-                            <div className="h-1.5 w-20 bg-accent-500 rounded-full"></div>
+                            <div className="h-1.5 w-16 md:w-20 bg-accent-500 rounded-full"></div>
                         </div>
 
                         <div className="grid gap-4">
