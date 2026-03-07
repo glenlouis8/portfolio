@@ -40,18 +40,25 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
                             <div className="absolute left-[-5px] top-0 w-[11px] h-[11px] rounded-full bg-slate-800 border-2 border-primary-500 group-hover:scale-150 transition-transform duration-300" />
 
                             <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
-                                <div>
-                                    <h3 className="text-2xl font-black font-oswald text-white uppercase tracking-tight mb-1 group-hover:text-primary-400 transition-colors">
-                                        {job.company}
-                                    </h3>
-                                    <div className="flex flex-wrap items-center gap-3 mb-2">
-                                        <p className="text-primary-500 font-black text-sm uppercase tracking-[0.2em]">
-                                            {job.position}
-                                        </p>
-                                        <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest flex items-center gap-1.5 opacity-60">
-                                            <span className="w-1 h-1 rounded-full bg-slate-700" />
-                                            {job.location}
-                                        </span>
+                                <div className="flex items-center gap-4">
+                                    {job.logo && (
+                                        <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 p-2 flex items-center justify-center overflow-hidden shrink-0 group-hover:border-primary-500/30 transition-colors duration-500">
+                                            <img src={job.logo} alt={job.company} className="w-full h-full object-contain" />
+                                        </div>
+                                    )}
+                                    <div>
+                                        <h3 className="text-2xl font-black font-oswald text-white uppercase tracking-tight mb-1 group-hover:text-primary-400 transition-colors">
+                                            {job.company}
+                                        </h3>
+                                        <div className="flex flex-wrap items-center gap-3 mb-2">
+                                            <p className="text-primary-500 font-black text-sm uppercase tracking-[0.2em]">
+                                                {job.position}
+                                            </p>
+                                            <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest flex items-center gap-1.5 opacity-60">
+                                                <span className="w-1 h-1 rounded-full bg-slate-700" />
+                                                {job.location}
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                                 <span className="px-4 py-1.5 rounded-full glass border border-white/10 text-[10px] font-black uppercase tracking-widest text-slate-400">

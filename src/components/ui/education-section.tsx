@@ -18,7 +18,7 @@ export function EducationSection({ data, certifications }: EducationProps) {
                     <div>
                         <div className="mb-8 md:mb-12">
                             <h2 className="text-3xl md:text-5xl font-black font-oswald text-white uppercase tracking-tighter mb-4">
-                                Strategic <span className="text-primary-500 italic">Education</span>
+                                Education
                             </h2>
                             <div className="h-1.5 w-16 md:w-20 bg-primary-500 rounded-full"></div>
                         </div>
@@ -59,7 +59,7 @@ export function EducationSection({ data, certifications }: EducationProps) {
                     <div>
                         <div className="mb-8 md:mb-12">
                             <h2 className="text-3xl md:text-5xl font-black font-oswald text-white uppercase tracking-tighter mb-4">
-                                Specialized <span className="text-accent-500 italic">Certs</span>
+                                Certifications
                             </h2>
                             <div className="h-1.5 w-16 md:w-20 bg-accent-500 rounded-full"></div>
                         </div>

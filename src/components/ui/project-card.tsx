@@ -41,7 +41,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             />
 
             {/* Project Image Content */}
-            <Link href={`/projects/${project.id}`} className="relative w-full md:w-[48%] aspect-[16/10] md:aspect-auto overflow-hidden block">
+            <Link href={`/projects/${project.id}`} className="relative w-full md:w-[40%] aspect-[16/10] md:aspect-auto overflow-hidden block">
                 {project.image ? (
                     <Image
                         src={project.image}
@@ -73,7 +73,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             </Link>
 
             {/* Project Info Content */}
-            <div className="flex-1 p-6 md:p-14 flex flex-col relative z-20">
+            <div className="flex-1 p-6 md:p-10 md:px-12 lg:p-14 flex flex-col relative z-20">
                 <div className="flex flex-wrap gap-2 mb-6 md:mb-8">
                     {project.skills.slice(0, 3).map((skill) => (
                         <span key={skill} className="text-[10px] font-black uppercase tracking-widest text-primary-400 px-3 md:px-4 py-1.5 rounded-full border border-primary-500/20 bg-primary-500/5">
@@ -93,8 +93,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                     </h3>
                 </Link>
 
-                <p className="text-slate-400 font-normal leading-relaxed mb-8 md:mb-10 text-base md:text-lg tracking-wide line-clamp-2 max-w-xl group-hover:text-slate-300 transition-colors">
-                    {project.description}
+                <p className="text-slate-400 font-normal leading-relaxed mb-8 md:mb-10 text-base md:text-lg tracking-wide group-hover:text-slate-300 transition-colors">
+                    {project.summary || project.description}
                 </p>
 
                 <div className="mt-auto flex flex-wrap items-center gap-4 md:gap-8">

@@ -98,7 +98,8 @@
             "demoLink": "https://aegis-frontend-4wot3ljcaq-uc.a.run.app",
             "githubLink": "https://github.com/rockyglen/ageis-flow",
             "isMain": true,
-            "image": "/projects/aegis-flow-v3.png"
+            "image": "/projects/aegis-flow-v3.png",
+            "category": "Agentic AI & RAG"
         },
         {
             "id": "p8",
@@ -129,7 +130,8 @@
             "demoLink": "https://audit-ai-frontend-pi.vercel.app",
             "githubLink": "https://github.com/rockyglen/audit-ai-backend",
             "isMain": true,
-            "image": "/projects/audit-ai-v3.png"
+            "image": "/projects/audit-ai-v3.png",
+            "category": "Agentic AI & RAG"
         },
         {
             "id": "p1",
@@ -154,7 +156,8 @@
             "demoLink": "https://finbuddy-flame.vercel.app",
             "githubLink": "https://github.com/rockyglen/finbuddy",
             "isMain": false,
-            "image": "/projects/finbuddy-v3.png"
+            "image": "/projects/finbuddy-v3.png",
+            "category": "Agentic AI & RAG"
         },
         {
             "id": "p2",
@@ -176,29 +179,8 @@
                 "Improved OCR accuracy by 15% on noisy images through specialized pre-processing techniques and rigorous performance evaluation."
             ],
             "isMain": false,
-            "image": "/projects/vision-talk-v3.png"
-        },
-        {
-            "id": "p10",
-            "name": "Reliable Forecaster",
-            "description": "Automated sales forecasting and MLOps infrastructure for retail location performance.",
-            "skills": [
-                "Terraform",
-                "Docker",
-                "Python",
-                "Pandera",
-                "Hopsworks",
-                "LightGBM",
-                "Evidently AI"
-            ],
-            "highlights": [
-                "Engineered an automated batch inference system utilizing Prefect to orchestrate the Directed Acyclic Graph (DAG) for data ingestion, feature engineering, and daily sales forecasting across 1,115 retail locations.",
-                "Architected a reproducible MLOps infrastructure by writing Terraform scripts to provision remote AWS S3 and RDS environments, while integrating Hopsworks as a centralized Feature Store and Model Registry.",
-                "Enforced strict production data integrity by implementing Pandera data contracts, systematically validating schema boundaries and dropping anomalous records before they could trigger silent failures in the LightGBM training pipeline.",
-                "Established an automated observability loop using EvidentlyAI to track statistical distributions between historical training baselines and live inference sets, enabling proactive detection of data drift and model decay."
-            ],
-            "isMain": true,
-            "image": "/projects/reliable-forecaster-v3.png"
+            "image": "/projects/vision-talk-v3.png",
+            "category": "Computer Vision & Deep Learning"
         },
         {
             "id": "p11",
@@ -223,8 +205,42 @@
                 "Real-Time Anomaly Detection: Developed and deployed an unsupervised Isolation Forest model to identify high-speed electrical derating and thermal anomalies, achieving real-time diagnostic classification across 22+ concurrent telemetry streams.",
                 "Production Deployment & Performance: Launched a high-concurrency Streamlit dashboard on Hugging Face Spaces, optimized with custom Docker containers and multi-layer resource caching (@st.cache_resource) to reduce dashboard latency and S3 data-pull times by 85%."
             ],
+            "summary": "Architected a cloud-native MLOps system for real-time F1 2026 telemetry monitoring using unsupervised Isolation Forest models for anomaly detection. Built a GitHub Actions-orchestrated 'Challenger' pipeline with automated KS-Test drift detection, AWS S3 feature storage, and a high-performance Streamlit dashboard.",
             "isMain": true,
-            "image": "/projects/f1-apex-guardian-v3.png"
+            "demoLink": "https://huggingface.co/spaces/glen-louis/F1-2026-Apex-Guardian",
+            "githubLink": "https://github.com/rockyglen/f1_apex_guardian",
+            "image": "/projects/f1-apex-guardian-ultra-4k.png",
+            "category": "MLOps & Infrastructure"
+        },
+        {
+            "id": "p12",
+            "name": "CitiBike Demand Forecaster: Recursive ML & MLOps Pipeline",
+            "description": "End-to-end ML system for 24-hour City Bike demand forecasting using LightGBM with a recursive multi-step prediction engine, automated Champion/Challenger MLOps pipeline, and a full-stack Next.js dashboard.",
+            "skills": [
+                "LightGBM",
+                "MLflow",
+                "Evidently AI",
+                "GitHub Actions",
+                "AWS S3",
+                "Next.js",
+                "Tailwind CSS",
+                "PyArrow",
+                "Python",
+                "Docker",
+                "Vercel"
+            ],
+            "highlights": [
+                "Developed a Recursive Bridge Forecasting Engine using LightGBM to provide live 24-hour bike demand predictions, implementing a custom iterative logic that autonomously bridges 20-day historical data gaps by feeding sequential hourly model outputs as inputs for real-time inference.",
+                "Architected an Automated MLOps Pipeline orchestrated via GitHub Actions, featuring a Champion/Challenger model promotion strategy, Evidently AI for data drift monitoring, and MLflow for experiment tracking, ensuring only performance-validated models are promoted to production.",
+                "Engineered a Scalable Streaming Feature Pipeline that sequentially processes 12+ months of raw City Bike data (millions of records), optimized for resource-constrained environments by implementing a sliding-window download/process/delete cycle and calculating 28-hour feature lags for time-series context.",
+                "Implemented a Full-Stack ML Deployment utilizing Next.js and Tailwind CSS to visualize model intelligence, surfacing pre-computed S3 Parquet datasets and geospatial station demand (Leaflet) while providing deep-link transparency into the model's recursive logic and pipeline health for stakeholders."
+            ],
+            "summary": "Built an end-to-end ML system for 24-hour City Bike demand forecasting with a recursive LightGBM engine and automated Champion/Challenger MLOps pipeline. Deployed a full-stack Next.js dashboard with geospatial visualization and AWS S3 data infrastructure.",
+            "isMain": true,
+            "demoLink": "https://bike-taxi.vercel.app",
+            "githubLink": "https://github.com/rockyglen/bike_Taxi",
+            "image": "/projects/citibike-forecaster-4k.png",
+            "category": "MLOps & Infrastructure"
         }
     ],
     "experience": [
@@ -237,7 +253,8 @@
             "highlights": [
                 "Vision Intelligence: Developed an end-to-end YOLOv8 & OpenCV system to inspect 30M+ daily tickets, implementing real-time automated defect detection.",
                 "Predictive Maintenance: Transitioned facility operations to an AI-driven predictive model, significantly reducing material waste and machine downtime."
-            ]
+            ],
+            "logo": "/logos/nissha.png"
         },
         {
             "company": "Wipro Technologies",
@@ -249,7 +266,8 @@
                 "Pipeline Engineering: Architected Python-based validation frameworks to automate data reliability for large-scale Snowflake migrations, ensuring integrity for downstream ML analytics.",
                 "Technical Leadership: Directed a team in requirement analysis and SQL development, establishing peer-review processes to guarantee high-fidelity data deliverables.",
                 "AI Guardrails: Established Ground Truth benchmarks to reconcile backend records with BI metrics, preventing decision-making hallucinations in automated layers."
-            ]
+            ],
+            "logo": "/logos/wipro.png"
         }
     ],
     "certifications": [

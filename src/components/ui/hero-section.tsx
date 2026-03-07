@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Terminal } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 import { PortfolioData } from "@/types";
 
@@ -152,10 +153,15 @@ export function HeroSection({ data }: HeroSectionProps) {
                         {/* Photo Container */}
                         <div className="relative w-full h-full glass-card rounded-[3rem] overflow-hidden border border-white/10 group shadow-[0_0_50px_rgba(0,0,0,0.5)] z-10">
                             <div className="absolute inset-0 bg-slate-900 group-hover:bg-slate-800 transition-colors duration-700 flex items-center justify-center">
-                                <Terminal size={80} className="text-slate-800 group-hover:text-primary-500/20 transition-colors duration-700 animate-pulse" />
+                                <Terminal size={80} className="text-slate-800 group-hover:text-primary-500/20 transition-colors duration-700 animate-pulse absolute z-10" />
 
-                                {/* Photo goes here */}
-                                {/* <Image src="/photo.jpg" alt="Marian Glen Louis" fill className="object-cover" /> */}
+                                <Image
+                                    src="/photo.jpg"
+                                    alt="Marian Glen Louis"
+                                    fill
+                                    className="object-cover z-20"
+                                    priority
+                                />
                             </div>
 
                             {/* Accent Glow */}

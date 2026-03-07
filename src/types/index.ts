@@ -36,6 +36,7 @@ export interface Project {
   githubLink?: string;
   isMain?: boolean;
   image?: string;
+  category: string;
 }
 
 export interface Experience {
@@ -45,6 +46,7 @@ export interface Experience {
   startDate: string;
   endDate: string;
   highlights: string[];
+  logo?: string;
 }
 
 export interface SkillCategory {
