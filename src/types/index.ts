@@ -7,10 +7,11 @@ export interface PortfolioData {
     github: string;
     portfolio: string;
     location: string;
+    summary: string;
   };
   education: Education[];
   skills: {
-    technical: string[];
+    categories: SkillCategory[];
   };
   projects: Project[];
   experience: Experience[];
@@ -33,6 +34,8 @@ export interface Project {
   summary?: string;
   demoLink?: string;
   githubLink?: string;
+  isMain?: boolean;
+  image?: string;
 }
 
 export interface Experience {
@@ -42,4 +45,9 @@ export interface Experience {
   startDate: string;
   endDate: string;
   highlights: string[];
+}
+
+export interface SkillCategory {
+  name: string;
+  items: string[];
 }

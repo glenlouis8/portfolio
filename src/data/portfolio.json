@@ -6,7 +6,8 @@
         "linkedin": "linkedin.com/in/marian-glen-louis",
         "github": "github.com/rockyglen",
         "portfolio": "glen-louis.vercel.app",
-        "location": "Buffalo, NY"
+        "location": "Buffalo, NY",
+        "summary": "I engineer Autonomous AI Agents and ML infrastructure, focusing on creating robust, audit-ready systems for the next generation of intelligent automation."
     },
     "education": [
         {
@@ -23,56 +24,50 @@
         }
     ],
     "skills": {
-        "technical": [
-            "Python",
-            "Pandas (PyArrow)",
-            "SQL",
-            "TypeScript",
-            "LangGraph",
-            "LangChain",
-            "Agentic RAG",
-            "Model Context Protocol (MCP)",
-            "Semantic Router",
-            "Llama-3.3 70B (Groq)",
-            "Corrective RAG (CRAG)",
-            "OpenAI GPT-4o",
-            "Google Gemini Embeddings",
-            "PyTorch",
-            "YOLOv8",
-            "OpenCV",
-            "Hugging Face",
-            "LightGBM",
-            "FastAPI",
-            "Uvicorn",
-            "Server-Sent Events (SSE)",
-            "Next.js",
-            "React",
-            "Streamlit",
-            "Altair",
-            "Docker",
-            "AWS (S3, EC2, IAM, VPC)",
-            "Terraform",
-            "GitHub Actions (CI/CD)",
-            "Qdrant Cloud",
-            "Supabase (Auth & RLS)",
-            "WebSockets",
-            "DVC",
-            "MLflow",
-            "DagsHub",
-            "Great Expectations",
-            "Pandera",
-            "Prefect",
-            "Hopsworks",
-            "Evidently AI",
-            "uv",
-            "Snowflake",
-            "Power BI",
-            "Ragas",
-            "Scikit-learn",
-            "GeoPandas",
-            "Seaborn",
-            "Matplotlib",
-            "Boto3"
+        "categories": [
+            {
+                "name": "Agentic AI & Orchestration",
+                "items": [
+                    "LangGraph",
+                    "LangChain",
+                    "Model Context Protocol (MCP)",
+                    "Advanced RAG (CRAG, Self-RAG)",
+                    "Semantic Routing",
+                    "OpenAI GPT-4o",
+                    "Llama 3.3 (Groq)"
+                ]
+            },
+            {
+                "name": "Vision & Deep Learning",
+                "items": [
+                    "PyTorch",
+                    "YOLOv8 & OpenCV",
+                    "Hugging Face Transformers",
+                    "Multimodal Pipelines",
+                    "Computer Vision Intelligence"
+                ]
+            },
+            {
+                "name": "MLOps & Cloud Infrastructure",
+                "items": [
+                    "AWS (S3, EC2, IAM, VPC)",
+                    "Terraform & Docker",
+                    "GitHub Actions (CI/CD)",
+                    "Qdrant Vector Cloud",
+                    "MLflow & DagsHub"
+                ]
+            },
+            {
+                "name": "Data Reliability & Engineering",
+                "items": [
+                    "Snowflake",
+                    "Great Expectations",
+                    "Pandera Data Contracts",
+                    "Evidently AI (Drift/Observability)",
+                    "Prefect Orchestration",
+                    "Python (PyArrow)"
+                ]
+            }
         ]
     },
     "projects": [
@@ -101,7 +96,9 @@
             ],
             "summary": "Architected an Autonomous Security Orchestration System using LangGraph and MCP for automated AWS auditing and remediation. Developed a forensics-driven remediation engine and a real-time observability dashboard with Next.js.",
             "demoLink": "https://aegis-frontend-4wot3ljcaq-uc.a.run.app",
-            "githubLink": "https://github.com/rockyglen/ageis-flow"
+            "githubLink": "https://github.com/rockyglen/ageis-flow",
+            "isMain": true,
+            "image": "/projects/aegis-flow-v3.png"
         },
         {
             "id": "p8",
@@ -130,7 +127,9 @@
             ],
             "summary": "Architected an Agentic RAG system using LangGraph and CRAG to audit organizational policies against NIST CSF 2.0. Optimized performance with a FastAPI backend and Semantic Router, achieving high faithfulness and real-time streaming.",
             "demoLink": "https://audit-ai-frontend-pi.vercel.app",
-            "githubLink": "https://github.com/rockyglen/audit-ai-backend"
+            "githubLink": "https://github.com/rockyglen/audit-ai-backend",
+            "isMain": true,
+            "image": "/projects/audit-ai-v3.png"
         },
         {
             "id": "p1",
@@ -153,67 +152,79 @@
             ],
             "summary": "Developed a full-stack AI platform for personal finance tracking using GPT-4o Vision and OCR. Engineered a vector search architecture with pgvector and Supabase, and implemented an asynchronous insights engine for automated financial intelligence.",
             "demoLink": "https://finbuddy-flame.vercel.app",
-            "githubLink": "https://github.com/rockyglen/finbuddy"
+            "githubLink": "https://github.com/rockyglen/finbuddy",
+            "isMain": false,
+            "image": "/projects/finbuddy-v3.png"
         },
         {
-            "id": "p3",
-            "name": "Bike Taxi: Demand Prediction & Geospatial Analytics",
-            "description": "Industrial-grade MLOps pipeline and geospatial analytics platform for bike taxi fleet optimization.",
+            "id": "p2",
+            "name": "VisionTalk: Image-to-Speech Deep Learning Pipeline",
+            "description": "Multimodal pipeline converting images to speech using PyTorch and NLP.",
             "skills": [
-                "Python (3.12+)",
-                "SQL",
-                "LightGBM",
-                "Scikit-learn",
-                "Evidently AI",
-                "MLflow",
+                "PyTorch",
+                "Hugging Face",
+                "EasyOCR",
+                "Coqui TTS",
+                "ResNet18",
+                "T5",
+                "Computer Vision"
+            ],
+            "highlights": [
+                "Developed a multimodal pipeline using PyTorch and Hugging Face to convert images with text into natural-sounding speech.",
+                "Engineered a multi-stage architecture with a ResNet18 classifier to pre-process images, reducing downstream inference time by 25%.",
+                "Fine-tuned a T5 model to restore punctuation and grammar, resulting in a 30% improvement in speech naturalness and output coherence.",
+                "Improved OCR accuracy by 15% on noisy images through specialized pre-processing techniques and rigorous performance evaluation."
+            ],
+            "isMain": false,
+            "image": "/projects/vision-talk-v3.png"
+        },
+        {
+            "id": "p10",
+            "name": "Reliable Forecaster",
+            "description": "Automated sales forecasting and MLOps infrastructure for retail location performance.",
+            "skills": [
+                "Terraform",
                 "Docker",
-                "Docker Compose",
+                "Python",
+                "Pandera",
+                "Hopsworks",
+                "LightGBM",
+                "Evidently AI"
+            ],
+            "highlights": [
+                "Engineered an automated batch inference system utilizing Prefect to orchestrate the Directed Acyclic Graph (DAG) for data ingestion, feature engineering, and daily sales forecasting across 1,115 retail locations.",
+                "Architected a reproducible MLOps infrastructure by writing Terraform scripts to provision remote AWS S3 and RDS environments, while integrating Hopsworks as a centralized Feature Store and Model Registry.",
+                "Enforced strict production data integrity by implementing Pandera data contracts, systematically validating schema boundaries and dropping anomalous records before they could trigger silent failures in the LightGBM training pipeline.",
+                "Established an automated observability loop using EvidentlyAI to track statistical distributions between historical training baselines and live inference sets, enabling proactive detection of data drift and model decay."
+            ],
+            "isMain": true,
+            "image": "/projects/reliable-forecaster-v3.png"
+        },
+        {
+            "id": "p11",
+            "name": "F1- Apex Guardian",
+            "description": "Cloud-native MLOps infrastructure for 2026 F1 telemetry monitoring and anomaly detection.",
+            "skills": [
                 "GitHub Actions",
                 "AWS S3",
-                "Pandas",
-                "NumPy",
-                "Boto3",
-                "Parquet",
-                "Feature Store Engineering",
-                "Streamlit",
-                "Altair",
-                "GeoPandas",
-                "Seaborn",
-                "Matplotlib",
-                "UV",
-                "Jupyter"
-            ],
-            "highlights": [
-                "Industrial-Grade MLOps Pipeline: Orchestrated an automated \"Challenger vs. Champion\" deployment strategy using MLflow and LightGBM, integrating Evidently AI for data drift monitoring to ensure predictive reliability in dynamic urban environments.",
-                "Advanced Geospatial & Network Analytics: Architected multi-layered geospatial heatmaps and commuter corridor analyses (O-D pairs) using GeoPandas and Altair, transforming raw GPS data into actionable insights for infrastructure optimization and high-traffic route identification.",
-                "Scalable Data Engineering & Cloud Integration: Developed a robust data backbone using AWS S3 for Parquet-based storage and automated feature engineering, implementing efficient data ingestion pipelines that significantly reduced memory overhead and inference latency.",
-                "Real-Time Operational Dashboard: Built and containerized a premium Streamlit dashboard delivering real-time KPI metrics and behavioral deep-dives (Member vs. Casual user patterns), enabling stakeholders to make data-driven decisions on fleet rebalancing and marketing strategies."
-            ],
-            "summary": "Orchestrated an automated MLOps pipeline for bike taxi demand prediction using LightGBM and MLflow. Developed advanced geospatial analytics and real-time operational dashboards for fleet optimization.",
-            "githubLink": "https://github.com/rockyglen/bike_Taxi"
-        },
-        {
-            "id": "p5",
-            "name": "End-to-End MLOps Pipeline for Sentiment Analysis",
-            "description": "Automated pipeline with Docker, CI/CD, and monitoring for production-ready AI.",
-            "skills": [
+                "DagsHub",
+                "MLflow",
+                "Isolation Forest",
+                "KS-Test (SciPy)",
+                "FastF1",
                 "Docker",
-                "GitHub Actions",
-                "FastAPI",
-                "AWS EC2",
-                "DVC",
-                "Great Expectations",
-                "MLOps",
-                "CI/CD"
+                "uv",
+                "Streamlit",
+                "Plotly"
             ],
             "highlights": [
-                "Designed and implemented end-to-end MLOps pipelines for sentiment analysis models, automating data ingestion, feature engineering, model training, versioning, and continuous deployment to production environments.",
-                "Developed and deployed highly scalable and reliable sentiment analysis microservices, leveraging containerization (e.g., Docker, Kubernetes) and cloud platforms (e.g., AWS, Azure, GCP) to support real-time inference and high-throughput data streams.",
-                "Established robust monitoring, logging, and alerting frameworks for production sentiment analysis models, ensuring continuous performance tracking, early detection of model drift, and proactive maintenance strategies.",
-                "Optimized model performance and resource utilization within MLOps workflows, leading to improved inference speeds, enhanced model accuracy, and significant cost-efficiency for sentiment analysis applications."
+                "End-to-End MLOps Infrastructure: Architected a cloud-native monitoring system for 2026 F1 telemetry, integrating GitHub Actions for CI/CD automation and AWS S3 as a centralized Feature Store and Model Registry.",
+                "Automated Model Governance: Engineered a weekly \"Challenger\" pipeline that automates data ingestion via FastF1 API, executes Kolmogorov-Smirnov statistical drift detection, and promotes high-performing models to production using DagsHub/MLflow for full lineage tracking.",
+                "Real-Time Anomaly Detection: Developed and deployed an unsupervised Isolation Forest model to identify high-speed electrical derating and thermal anomalies, achieving real-time diagnostic classification across 22+ concurrent telemetry streams.",
+                "Production Deployment & Performance: Launched a high-concurrency Streamlit dashboard on Hugging Face Spaces, optimized with custom Docker containers and multi-layer resource caching (@st.cache_resource) to reduce dashboard latency and S3 data-pull times by 85%."
             ],
-            "summary": "Designed end-to-end MLOps pipelines for sentiment analysis, automating the entire lifecycle from ingestion to production deployment. Established robust monitoring and optimized model performance for high-throughput inference.",
-            "githubLink": "https://github.com/rockyglen/sentiment_analysis_mlops"
+            "isMain": true,
+            "image": "/projects/f1-apex-guardian-v3.png"
         }
     ],
     "experience": [
@@ -224,21 +235,20 @@
             "startDate": "Aug 2025",
             "endDate": "Dec 2025",
             "highlights": [
-                "Developed an end-to-end vision system using YOLOv8 and OpenCV to inspect 30M+ daily tickets, implementing automated defect detection.",
-                "Reduced material waste and machine downtime by transitioning the facility to a predictive maintenance model with real-time defect alerts."
+                "Vision Intelligence: Developed an end-to-end YOLOv8 & OpenCV system to inspect 30M+ daily tickets, implementing real-time automated defect detection.",
+                "Predictive Maintenance: Transitioned facility operations to an AI-driven predictive model, significantly reducing material waste and machine downtime."
             ]
         },
         {
             "company": "Wipro Technologies",
-            "position": "Lead Data Quality Engineer (QA Team)",
+            "position": "Lead Data Reliability Engineer",
             "location": "Bengaluru, India",
             "startDate": "May 2022",
             "endDate": "Aug 2024",
             "highlights": [
-                "Automated Data Validation (Python): Developed and maintained Python scripts to automate the validation of complex data migrations from SQL Server to Snowflake, ensuring 100% data integrity for high-volume datasets used in downstream analytics.",
-                "ETL Transformation Auditing: Collaborated with data modelers to programmatically verify transformation logic, replicating business rules in SQL and Python to catch discrepancies between source legacy systems and cloud data warehouses.",
-                "Technical Team Leadership: Led a sub-team of 2 members in requirement analysis and SQL development, conducting code reviews and mentoring them on automated validation techniques to improve team efficiency.",
-                "End-to-End Data Reliability: Established \"Ground Truth\" for business reporting by reconciling Power BI KPIs and DAX measures against backend Snowflake records, ensuring data consistency across the entire visualization layer."
+                "Pipeline Engineering: Architected Python-based validation frameworks to automate data reliability for large-scale Snowflake migrations, ensuring integrity for downstream ML analytics.",
+                "Technical Leadership: Directed a team in requirement analysis and SQL development, establishing peer-review processes to guarantee high-fidelity data deliverables.",
+                "AI Guardrails: Established Ground Truth benchmarks to reconcile backend records with BI metrics, preventing decision-making hallucinations in automated layers."
             ]
         }
     ],

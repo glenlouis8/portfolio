@@ -1,98 +1,208 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PortfolioData } from "@/types";
-import { ArrowDown } from "lucide-react";
+import { ArrowRight, Download, Terminal } from "lucide-react";
 import Link from "next/link";
-import { MagneticButton } from "./magnetic-button";
 
-interface HeroProps {
+import { PortfolioData } from "@/types";
+
+interface HeroSectionProps {
     data: PortfolioData["basics"];
 }
 
-export function HeroSection({ data }: HeroProps) {
+export function HeroSection({ data }: HeroSectionProps) {
     return (
-        <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-black text-white pt-20">
+        <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20">
+            {/* Dynamic Background Elements */}
+            <div className="absolute inset-0 bg-grid-white pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950/80 to-slate-950 pointer-events-none" />
 
-            {/* Dynamic Background Grid */}
-            <div className="absolute inset-0 z-0 opacity-20"
-                style={{
-                    backgroundImage: 'linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px)',
-                    backgroundSize: '40px 40px'
-                }}
-            />
+            {/* Animated Glow Blobs */}
+            <div className="absolute top-1/4 -left-20 w-96 h-96 bg-primary-500/10 rounded-full blur-[120px] animate-pulse-slow" />
+            <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-accent-500/10 rounded-full blur-[120px] animate-pulse-slow delay-1000" />
 
-            {/* Vignette/Glow */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#000000_100%)] z-0 pointer-events-none" />
+            <div className="container px-6 relative z-10">
+                <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-24">
+                    {/* Left Side: Content */}
+                    <div className="flex-1 text-center lg:text-left order-2 lg:order-1">
+                        {/* Availability Badge */}
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                            className="mb-8 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-white/10"
+                        >
+                            <span className="relative flex h-2 w-2">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-400">Available for Work</span>
+                        </motion.div>
 
-            <div className="container px-4 mx-auto relative z-10 text-center flex flex-col items-center">
+                        <motion.div
+                            initial="hidden"
+                            animate="visible"
+                            variants={{
+                                hidden: { opacity: 0 },
+                                visible: {
+                                    opacity: 1,
+                                    transition: {
+                                        staggerChildren: 0.15,
+                                        delayChildren: 0.3
+                                    }
+                                }
+                            }}
+                        >
+                            <motion.h1
+                                variants={{
+                                    hidden: { opacity: 0, y: 40, skewY: 4 },
+                                    visible: { opacity: 1, y: 0, skewY: 0 }
+                                }}
+                                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                                className="text-5xl sm:text-7xl md:text-9xl font-black font-oswald text-white leading-[0.85] uppercase tracking-tighter mb-8"
+                            >
+                                <span className="block text-primary-500">MARIAN</span>
+                                <span className="block">GLEN LOUIS</span>
+                            </motion.h1>
 
-                {/* Floating Sticker 1 */}
-                <motion.div
-                    animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
-                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute top-24 left-[10%] md:left-[20%] z-20 hidden md:block"
-                >
-                    <div className="bg-[#3b82f6] text-black font-bold font-oswald uppercase tracking-wider px-4 py-2 rounded-full transform -rotate-12 shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]">
-                        AI Engineer
+                            <motion.div
+                                variants={{
+                                    hidden: { opacity: 0, x: -20 },
+                                    visible: { opacity: 1, x: 0 }
+                                }}
+                                className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10"
+                            >
+                                <span className="text-xs font-black uppercase tracking-[0.4em] text-slate-400">Architecting</span>
+                                <motion.div
+                                    initial={{ width: 0 }}
+                                    animate={{ width: 32 }}
+                                    transition={{ duration: 1, delay: 1 }}
+                                    className="h-px bg-primary-500"
+                                />
+                                <span className="text-xs font-black uppercase tracking-[0.4em] text-white">Agentic Intelligence</span>
+                            </motion.div>
+
+                            <motion.p
+                                variants={{
+                                    hidden: { opacity: 0, y: 20 },
+                                    visible: { opacity: 1, y: 0 }
+                                }}
+                                className="text-lg md:text-xl text-slate-300 max-w-xl mb-12 font-normal leading-relaxed tracking-wide mx-auto lg:mx-0"
+                            >
+                                {data.summary}
+                            </motion.p>
+                        </motion.div>
+
+                        {/* Action Buttons */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.7, delay: 0.8 }}
+                            className="flex flex-col sm:flex-row gap-6 items-center justify-center lg:justify-start"
+                        >
+                            <motion.div
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                            >
+                                <Link
+                                    href="#projects"
+                                    className="group relative px-10 py-5 bg-white text-black font-black uppercase tracking-widest rounded-2xl overflow-hidden transition-all duration-300 block"
+                                >
+                                    <span className="relative z-10 flex items-center gap-2">
+                                        View Work <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
+                                    </span>
+                                    <div className="absolute inset-0 bg-primary-500 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                                </Link>
+                            </motion.div>
+
+                            <motion.div
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                            >
+                                <Link
+                                    href="/resume.pdf"
+                                    target="_blank"
+                                    className="group px-10 py-5 border border-white/10 rounded-2xl flex items-center gap-2 text-white font-bold tracking-widest uppercase hover:bg-white/5 transition-all duration-300"
+                                >
+                                    <Download size={20} className="text-primary-500" /> Resume
+                                </Link>
+                            </motion.div>
+                        </motion.div>
                     </div>
-                </motion.div>
 
-                {/* Floating Sticker 2 */}
+                    {/* Right Side: Photo Space */}
+                    <motion.div
+                        initial={{ opacity: 0, x: 40, rotate: 10 }}
+                        animate={{ opacity: 1, x: 0, rotate: 0 }}
+                        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+                        className="relative w-full max-w-[450px] aspect-square order-1 lg:order-2 flex items-center justify-center"
+                    >
+                        {/* Decorative Frames with Parallax-like floating */}
+                        <motion.div
+                            animate={{ rotate: [6, 8, 6], scale: [0.95, 0.98, 0.95] }}
+                            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                            className="absolute inset-0 border border-white/5 rounded-[3rem]"
+                        />
+                        <motion.div
+                            animate={{ rotate: [-3, -5, -3], scale: [1, 1.02, 1] }}
+                            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+                            className="absolute inset-0 border border-primary-500/20 rounded-[3rem]"
+                        />
+
+                        {/* Photo Container */}
+                        <div className="relative w-full h-full glass-card rounded-[3rem] overflow-hidden border border-white/10 group shadow-[0_0_50px_rgba(0,0,0,0.5)] z-10">
+                            <div className="absolute inset-0 bg-slate-900 group-hover:bg-slate-800 transition-colors duration-700 flex items-center justify-center">
+                                <Terminal size={80} className="text-slate-800 group-hover:text-primary-500/20 transition-colors duration-700 animate-pulse" />
+
+                                {/* Photo goes here */}
+                                {/* <Image src="/photo.jpg" alt="Marian Glen Louis" fill className="object-cover" /> */}
+                            </div>
+
+                            {/* Accent Glow */}
+                            <div className="absolute -inset-[2px] bg-gradient-to-tr from-primary-500/40 via-transparent to-accent-500/40 opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+                        </div>
+
+                        {/* Floating Tech Labels */}
+                        <motion.div
+                            animate={{ y: [0, -10, 0] }}
+                            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                            className="absolute -top-4 -right-4 px-6 py-2 glass border border-white/10 rounded-full text-[10px] font-black uppercase tracking-widest text-primary-400 z-20"
+                        >
+                            Agentic AI
+                        </motion.div>
+                        <motion.div
+                            animate={{ y: [0, 10, 0] }}
+                            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                            className="absolute -bottom-4 -left-4 px-6 py-2 glass border border-white/10 rounded-full text-[10px] font-black uppercase tracking-widest text-white/50 z-20"
+                        >
+                            MLOps
+                        </motion.div>
+                    </motion.div>
+                </div>
+
+                {/* Tech Banner (Hidden on small mobile) */}
                 <motion.div
-                    animate={{ y: [0, 20, 0], rotate: [0, -5, 0] }}
-                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                    className="absolute bottom-32 right-[10%] md:right-[20%] z-20 hidden md:block"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1, delay: 1.2 }}
+                    className="mt-24 flex flex-wrap justify-center lg:justify-start gap-x-12 gap-y-6 opacity-30 grayscale hover:grayscale-0 transition-all duration-500"
                 >
-                    <div className="bg-white text-black font-bold font-oswald uppercase tracking-wider px-4 py-2 rounded-full transform rotate-12 shadow-[4px_4px_0px_0px_#3b82f6]">
-                        Builder
-                    </div>
+                    {["LangGraph", "PyTorch", "Terraform", "Snowflake", "AWS", "Next.js"].map((tech, idx) => (
+                        <motion.span
+                            key={tech}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 1.5 + idx * 0.1 }}
+                            className="text-[10px] font-black uppercase tracking-[0.4em] font-oswald"
+                        >
+                            {tech}
+                        </motion.span>
+                    ))}
                 </motion.div>
-
-                {/* Main Content */}
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="relative"
-                >
-                    <h2 className="text-xl md:text-2xl font-mono text-gray-400 mb-6 tracking-widest uppercase">
-                        Hello, I'm {data.name}
-                    </h2>
-
-                    <h1 className="text-8xl md:text-[12rem] font-oswald font-bold leading-[0.85] tracking-tighter uppercase mb-6 mix-blend-screen relative">
-                        <span className="block text-white">Marian Glen</span>
-                        <span className="block text-[#3b82f6]">Louis</span>
-                    </h1>
-
-                    <p className="max-w-2xl mx-auto text-xl md:text-2xl text-gray-300 font-light mb-12 leading-relaxed">
-                        Engineering <span className="text-white border-b-2 border-[#3b82f6] font-medium">Intelligence</span>. An <span className="text-white font-medium">AI Engineer</span> building autonomous agents & scalable MLOps infrastructure.
-                    </p>
-
-                    <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
-                        <MagneticButton>
-                            <Link href="#projects" className="bg-[#3b82f6] text-black font-oswald font-bold text-lg uppercase px-10 py-4 rounded-full tracking-wider hover:bg-white transition-colors duration-300 shadow-[0_0_20px_rgba(255,230,0,0.4)]">
-                                View Work
-                            </Link>
-                        </MagneticButton>
-
-                        <MagneticButton>
-                            <Link href="#contact" className="text-white border border-white/20 font-oswald font-bold text-lg uppercase px-10 py-4 rounded-full tracking-wider hover:bg-white hover:text-black transition-all duration-300">
-                                Contact Me
-                            </Link>
-                        </MagneticButton>
-                    </div>
-                </motion.div>
-
             </div>
 
-            <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="absolute bottom-10 left-1/2 -translate-x-1/2 cursor-pointer z-20"
-            >
-                <ArrowDown className="text-white/50 w-8 h-8" />
-            </motion.div>
+            {/* Hero Visual Accent */}
+            <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-slate-950 to-transparent z-20" />
         </section>
     );
 }

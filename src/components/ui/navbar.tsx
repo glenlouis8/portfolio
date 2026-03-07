@@ -1,106 +1,131 @@
 "use client";
 
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X, Github, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
-import { MagneticButton } from "./magnetic-button";
 
-const navItems = [
-    { name: "Home", href: "#home" },
-    { name: "Work", href: "#projects" },
-    { name: "Experience", href: "#experience" },
-    { name: "Contact", href: "#contact" },
+const navLinks = [
+    { name: "Experience", href: "/#experience" },
+    { name: "Projects", href: "/#projects" },
+    { name: "Skills", href: "/#skills" },
+    { name: "Education", href: "/#education" },
+    { name: "Contact", href: "/#contact" },
 ];
 
 export function Navbar() {
-    const { scrollY } = useScroll();
-    const [scrolled, setScrolled] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-    useMotionValueEvent(scrollY, "change", (latest) => {
-        setScrolled(latest > 20);
-    });
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 20);
+        };
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 
     return (
-        <motion.nav
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.5 }}
+        <nav
             className={cn(
-                "fixed top-0 inset-x-0 z-50 w-full px-4 sm:px-6 lg:px-12 py-4 transition-all duration-300 pointer-events-none"
+                "fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 px-6",
+                isScrolled ? "py-4" : "py-6"
             )}
         >
-            <div
-                className={cn(
-                    "max-w-fit mx-auto pointer-events-auto transition-all duration-300 flex items-center justify-between gap-4 md:gap-8",
-                    scrolled || mobileMenuOpen
-                        ? "bg-white/90 backdrop-blur-md border border-black/5 px-6 py-2 rounded-full shadow-lg"
-                        : "bg-transparent px-6 py-2 border border-transparent"
-                )}
-            >
-                <div className="hidden md:flex items-center space-x-1">
-                    {navItems.map((item) => (
-                        <MagneticButton key={item.name}>
-                            <Link
-                                href={item.href}
-                                className="px-4 py-2 text-sm font-bold font-oswald tracking-widest text-slate-900 hover:text-black hover:bg-[#3b82f6] uppercase transition-colors inline-block rounded-md"
-                            >
-                                {item.name}
-                            </Link>
-                        </MagneticButton>
-                    ))}
+            <div className="max-w-7xl mx-auto flex items-center justify-between gap-8">
+                {/* Logo */}
+                <Link
+                    href="/"
+                    className="relative group"
+                >
+                    <span className="text-xl md:text-2xl font-black font-oswald tracking-tighter text-white group-hover:text-primary-400 transition-colors uppercase">
+                        MARIAN <span className="text-primary-500">GLEN</span> LOUIS
+                    </span>
+                    <motion.div
+                        className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 group-hover:w-full transition-all duration-300"
+                    />
+                </Link>
 
-                    <MagneticButton>
+                {/* Desktop Navigation */}
+                <div className="hidden md:flex items-center gap-1 p-1 rounded-full glass border border-white/10 relative overflow-hidden">
+                    {navLinks.map((link) => (
                         <Link
-                            href="mailto:rockyglen86@gmail.com"
-                            className="ml-4 px-5 py-2.5 rounded-full bg-black text-white font-oswald font-bold text-sm tracking-wide uppercase hover:bg-[#3b82f6] hover:text-black transition-colors"
+                            key={link.name}
+                            href={link.href}
+                            className="relative px-6 py-2 rounded-full text-sm font-bold text-slate-300 hover:text-white transition-all duration-300 group/nav"
                         >
-                            Let's Talk
+                            <span className="relative z-10">{link.name}</span>
+                            <motion.div
+                                className="absolute inset-0 bg-white/10 rounded-full opacity-0 group-hover/nav:opacity-100 transition-opacity"
+                                layoutId="nav-bg"
+                            />
                         </Link>
-                    </MagneticButton>
+                    ))}
+                </div>
+
+                {/* Social Icons */}
+                <div className="hidden md:flex items-center gap-4">
+                    <Link
+                        href="https://github.com/rockyglen"
+                        target="_blank"
+                        className="text-slate-400 hover:text-white transition-colors"
+                    >
+                        <Github size={20} />
+                    </Link>
+                    <Link
+                        href="https://linkedin.com/in/marian-glen-louis"
+                        target="_blank"
+                        className="text-slate-400 hover:text-white transition-colors"
+                    >
+                        <Linkedin size={20} />
+                    </Link>
+                    <Link
+                        href="#contact"
+                        className="px-6 py-2 rounded-full bg-primary-500 text-black font-black text-sm uppercase tracking-wider hover:bg-white transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(59,130,246,0.5)]"
+                    >
+                        Let&apos;s Talk
+                    </Link>
                 </div>
 
                 {/* Mobile Menu Button */}
-                <div className="md:hidden relative z-50 pointer-events-auto">
-                    <button
-                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        className="text-black bg-white/50 backdrop-blur-sm p-3 rounded-full border border-black/5 hover:bg-black hover:text-[#3b82f6] transition-colors focus:outline-none shadow-sm"
-                    >
-                        {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-                    </button>
-                </div>
+                <button
+                    className="md:hidden text-white"
+                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                >
+                    {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+                </button>
             </div>
 
             {/* Mobile Menu Overlay */}
-            {mobileMenuOpen && (
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="absolute top-20 left-4 right-4 bg-white/95 backdrop-blur-xl rounded-2xl border border-black/5 p-8 flex flex-col items-center space-y-6 z-40 md:hidden pointer-events-auto shadow-2xl"
-                >
-                    {navItems.map((item) => (
-                        <Link
-                            key={item.name}
-                            href={item.href}
-                            className="text-2xl font-oswald font-bold text-slate-900 hover:text-[#3b82f6] uppercase tracking-widest transition-colors"
-                            onClick={() => setMobileMenuOpen(false)}
-                        >
-                            {item.name}
-                        </Link>
-                    ))}
-                    <div className="w-12 h-[1px] bg-slate-200 my-4"></div>
-                    <a
-                        href="/resume.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xl font-oswald font-bold text-black flex items-center gap-2 hover:text-[#3b82f6] transition-colors"
+            <AnimatePresence>
+                {mobileMenuOpen && (
+                    <motion.div
+                        initial={{ opacity: 0, y: -20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -20 }}
+                        className="absolute top-full left-0 right-0 glass mt-4 mx-6 p-6 rounded-3xl border border-white/10"
                     >
-                        Download Resume <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>
-                    </a>
-                </motion.div>
-            )}
-        </motion.nav>
+                        <div className="flex flex-col gap-4">
+                            {navLinks.map((link) => (
+                                <Link
+                                    key={link.name}
+                                    href={link.href}
+                                    className="text-xl font-bold text-slate-300 hover:text-white py-2 border-b border-white/5"
+                                    onClick={() => setMobileMenuOpen(false)}
+                                >
+                                    {link.name}
+                                </Link>
+                            ))}
+                            <div className="flex gap-6 mt-4">
+                                <Link href="https://github.com/rockyglen" target="_blank" className="text-slate-400 hover:text-white"><Github size={24} /></Link>
+                                <Link href="https://linkedin.com/in/marian-glen-louis" target="_blank" className="text-slate-400 hover:text-white"><Linkedin size={24} /></Link>
+                                <Link href="mailto:glen.louis08@gmail.com" className="text-slate-400 hover:text-white"><Mail size={24} /></Link>
+                            </div>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </nav>
     );
 }

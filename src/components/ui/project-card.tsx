@@ -2,10 +2,12 @@
 
 import { motion } from "framer-motion";
 import { Project } from "@/types";
-import { ExternalLink, Github, ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { Github, ExternalLink, ChevronRight, Binary, Cpu, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
+
+import Link from "next/link";
 
 interface ProjectCardProps {
     project: Project;
@@ -17,89 +19,122 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            viewport={{ once: true, margin: "-50px" }}
+            initial={{ opacity: 0, y: 100, filter: "blur(10px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 1, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, margin: "-100px" }}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="group relative flex flex-col bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300"
+            whileHover={{ y: -10 }}
+            className={cn(
+                "group relative flex flex-col md:flex-row bg-slate-900/60 backdrop-blur-xl rounded-[2.5rem] overflow-hidden border border-white/5 transition-colors duration-500",
+                isHovered ? "border-primary-500/30 shadow-[0_40px_80px_-15px_rgba(0,0,0,0.7)]" : ""
+            )}
         >
-            <div className="p-8 md:p-10 flex flex-col h-full">
-                {/* Header */}
-                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
-                    <div>
-                        <h3 className="text-4xl font-oswald font-bold text-black mb-2 group-hover:text-[#F57F17] transition-colors uppercase tracking-tight">
-                            {project.name}
-                        </h3>
-                        <p className="text-slate-700 text-lg leading-relaxed font-medium">
-                            {project.description}
-                        </p>
+            {/* Luminous Trail / Glow Effect */}
+            <motion.div
+                animate={{
+                    opacity: isHovered ? 1 : 0,
+                    scale: isHovered ? 1.2 : 1,
+                }}
+                className="absolute inset-0 bg-gradient-to-br from-primary-500/10 via-transparent to-accent-500/10 pointer-events-none transition-all duration-700"
+            />
+
+            {/* Project Image Content */}
+            <Link href={`/projects/${project.id}`} className="relative w-full md:w-[48%] aspect-[16/10] md:aspect-auto overflow-hidden block">
+                {project.image ? (
+                    <Image
+                        src={project.image}
+                        alt={project.name}
+                        fill
+                        className="object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105"
+                        priority={project.isMain}
+                    />
+                ) : (
+                    <div className="w-full h-full bg-slate-800 flex items-center justify-center">
+                        <Binary size={48} className="text-slate-600" />
                     </div>
+                )}
 
-                    <div className="flex gap-3 shrink-0">
-                        {project.demoLink && (
-                            <Link
-                                href={project.demoLink}
-                                target="_blank"
-                                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-black text-white hover:bg-[#3b82f6] hover:text-black transition-all duration-300 transform hover:rotate-12 hover:scale-110 shadow-lg"
-                                title="View Demo"
-                            >
-                                <ExternalLink size={20} />
-                            </Link>
-                        )}
-                        {project.githubLink && project.githubLink !== "#" && (
-                            <Link
-                                href={project.githubLink.startsWith('http') ? project.githubLink : `https://${project.githubLink}`}
-                                target="_blank"
-                                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-slate-100 text-slate-900 border-2 border-black hover:bg-black hover:text-white transition-all duration-300 transform hover:-rotate-12 hover:scale-110"
-                                title="View Code"
-                            >
-                                <Github size={20} />
-                            </Link>
-                        )}
-                    </div>
-                </div>
+                {/* Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/10 to-transparent hidden md:block" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 to-transparent md:hidden" />
 
-                <div className="w-full h-px bg-slate-100 mb-6" />
+                {/* Featured Tag */}
+                {project.isMain && (
+                    <motion.div
+                        initial={{ x: -20, opacity: 0 }}
+                        whileInView={{ x: 0, opacity: 1 }}
+                        className="absolute top-8 left-8 px-5 py-2 bg-primary-500 text-black font-black text-[10px] uppercase tracking-[0.2em] rounded-full shadow-[0_0_30px_rgba(59,130,246,0.6)] z-20"
+                    >
+                        Featured Project
+                    </motion.div>
+                )}
+            </Link>
 
-                {/* Extended Details - Light Mode */}
-                <div className="mb-8">
-                    <h4 className="text-sm font-bold text-black uppercase tracking-wider mb-4 flex items-center gap-2">
-                        <span className="w-1 h-4 bg-[#3b82f6] rounded-full"></span>
-                        {project.summary ? "Overview" : "Key Achievements"}
-                    </h4>
-                    {project.summary ? (
-                        <p className="text-slate-700 text-base leading-relaxed font-medium">
-                            {project.summary}
-                        </p>
-                    ) : (
-                        <ul className="space-y-3">
-                            {project.highlights.map((highlight, i) => (
-                                <li key={i} className="flex items-start gap-3 text-slate-700 text-base leading-relaxed font-medium">
-                                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-black shrink-0" />
-                                    <span>{highlight}</span>
-                                </li>
-                            ))}
-                        </ul>
+            {/* Project Info Content */}
+            <div className="flex-1 p-10 md:p-14 flex flex-col relative z-20">
+                <div className="flex flex-wrap gap-2 mb-8">
+                    {project.skills.slice(0, 3).map((skill) => (
+                        <span key={skill} className="text-[10px] font-black uppercase tracking-widest text-primary-400 px-4 py-1.5 rounded-full border border-primary-500/20 bg-primary-500/5">
+                            {skill}
+                        </span>
+                    ))}
+                    {project.skills.length > 3 && (
+                        <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 px-4 py-1.5 bg-white/5 rounded-full">
+                            +{project.skills.length - 3}
+                        </span>
                     )}
                 </div>
 
-                {/* Tech Stack - Full List */}
-                <div className="mt-auto">
-                    <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Technologies</h4>
-                    <div className="flex flex-wrap gap-2">
-                        {project.skills.map((skill) => (
-                            <span key={skill} className="px-3 py-1.5 rounded-lg bg-slate-50 text-slate-700 text-sm font-bold border border-slate-200 hover:border-black hover:bg-black hover:text-[#3b82f6] transition-colors cursor-default">
-                                {skill}
-                            </span>
-                        ))}
-                    </div>
+                <Link href={`/projects/${project.id}`} className="group/title block">
+                    <h3 className="text-3xl md:text-5xl font-black font-oswald text-white uppercase tracking-tighter mb-6 leading-[0.9] group-hover/title:text-primary-500 transition-colors">
+                        {project.name}
+                    </h3>
+                </Link>
+
+                <p className="text-slate-400 font-normal leading-relaxed mb-10 text-lg tracking-wide line-clamp-2 max-w-xl group-hover:text-slate-300 transition-colors">
+                    {project.description}
+                </p>
+
+                <div className="mt-auto flex items-center gap-8">
+                    {project.githubLink && (
+                        <a
+                            href={project.githubLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 text-white/50 font-black text-xs uppercase tracking-[0.2em] hover:text-white transition-all duration-300"
+                        >
+                            <Github size={18} className="text-primary-500" /> Source
+                        </a>
+                    )}
+                    {project.demoLink && (
+                        <a
+                            href={project.demoLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 text-white/50 font-black text-xs uppercase tracking-[0.2em] hover:text-white transition-all duration-300"
+                        >
+                            <ExternalLink size={18} className="text-primary-500" /> Review
+                        </a>
+                    )}
+
+                    <Link
+                        href={`/projects/${project.id}`}
+                        className="ml-auto flex items-center gap-3 text-white font-black text-xs uppercase tracking-[0.3em] group/btn"
+                    >
+                        Learn More
+                        <div className="w-12 h-12 flex items-center justify-center rounded-full border border-white/10 group-hover/btn:bg-white group-hover/btn:text-black transition-all duration-500">
+                            <ChevronRight size={20} />
+                        </div>
+                    </Link>
                 </div>
             </div>
 
-            <div className="w-full h-2 bg-black transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
-            <div className="absolute bottom-0 right-0 w-2 h-0 bg-[#3b82f6] group-hover:h-full transition-all duration-500 delay-100" />
+            {/* Corner Decorative Accent */}
+            <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                <div className="w-12 h-12 border-t-2 border-r-2 border-primary-500/40 rounded-tr-3xl" />
+            </div>
         </motion.div>
     );
 }
