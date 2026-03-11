@@ -100,6 +100,21 @@ export default function ProjectPage() {
                                 {project.description}
                             </motion.p>
 
+                            {project.keyOutcome && (
+                                <motion.div
+                                    initial={{ opacity: 0, x: -20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ duration: 0.8, delay: 0.6 }}
+                                    className="mb-12 p-6 rounded-3xl bg-primary-500/5 border border-primary-500/10 relative overflow-hidden group"
+                                >
+                                    <div className="absolute top-0 left-0 w-1 h-full bg-primary-500" />
+                                    <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary-500 mb-2">Core Impact</h4>
+                                    <p className="text-white font-medium text-lg leading-relaxed italic">
+                                        "{project.keyOutcome}"
+                                    </p>
+                                </motion.div>
+                            )}
+
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}

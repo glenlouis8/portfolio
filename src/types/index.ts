@@ -37,6 +37,7 @@ export interface Project {
   isMain?: boolean;
   image?: string;
   category: string;
+  keyOutcome?: string;
 }
 
 export interface Experience {

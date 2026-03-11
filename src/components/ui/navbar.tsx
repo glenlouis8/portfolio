@@ -5,10 +5,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Github, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import Magnetic from "./magnetic";
+
 
 const navLinks = [
-    { name: "Experience", href: "/#experience" },
     { name: "Projects", href: "/#projects" },
+    { name: "Experience", href: "/#experience" },
     { name: "Skills", href: "/#skills" },
     { name: "Education", href: "/#education" },
     { name: "Contact", href: "/#contact" },
@@ -35,17 +37,19 @@ export function Navbar() {
         >
             <div className="max-w-7xl mx-auto flex items-center justify-between gap-8">
                 {/* Logo */}
-                <Link
-                    href="/"
-                    className="relative group shrink-0"
-                >
-                    <span className="text-lg md:text-2xl font-black font-oswald tracking-tighter text-white group-hover:text-primary-400 transition-colors uppercase whitespace-nowrap">
-                        MARIAN <span className="text-primary-500">GLEN</span> LOUIS
-                    </span>
-                    <motion.div
-                        className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 group-hover:w-full transition-all duration-300"
-                    />
-                </Link>
+                <Magnetic>
+                    <Link
+                        href="/"
+                        className="relative group shrink-0"
+                    >
+                        <span className="text-lg md:text-2xl font-black font-oswald tracking-tighter text-white group-hover:text-primary-400 transition-colors uppercase whitespace-nowrap">
+                            MARIAN <span className="text-primary-500">GLEN</span> LOUIS
+                        </span>
+                        <motion.div
+                            className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 group-hover:w-full transition-all duration-300"
+                        />
+                    </Link>
+                </Magnetic>
 
                 {/* Desktop Navigation */}
                 <div className="hidden md:flex items-center gap-1 p-1 rounded-full glass border border-white/10 relative overflow-hidden">
@@ -66,26 +70,32 @@ export function Navbar() {
 
                 {/* Social Icons */}
                 <div className="hidden md:flex items-center gap-4">
-                    <Link
-                        href="https://github.com/rockyglen"
-                        target="_blank"
-                        className="text-slate-400 hover:text-white transition-colors"
-                    >
-                        <Github size={20} />
-                    </Link>
-                    <Link
-                        href="https://linkedin.com/in/marian-glen-louis"
-                        target="_blank"
-                        className="text-slate-400 hover:text-white transition-colors"
-                    >
-                        <Linkedin size={20} />
-                    </Link>
-                    <Link
-                        href="#contact"
-                        className="px-6 py-2 rounded-full bg-primary-500 text-black font-black text-sm uppercase tracking-wider hover:bg-white transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(59,130,246,0.5)]"
-                    >
-                        Let&apos;s Talk
-                    </Link>
+                    <Magnetic>
+                        <Link
+                            href="https://github.com/rockyglen"
+                            target="_blank"
+                            className="p-2 text-slate-400 hover:text-white transition-colors"
+                        >
+                            <Github size={20} />
+                        </Link>
+                    </Magnetic>
+                    <Magnetic>
+                        <Link
+                            href="https://linkedin.com/in/marian-glen-louis"
+                            target="_blank"
+                            className="p-2 text-slate-400 hover:text-white transition-colors"
+                        >
+                            <Linkedin size={20} />
+                        </Link>
+                    </Magnetic>
+                    <Magnetic>
+                        <Link
+                            href="#contact"
+                            className="px-6 py-2 rounded-full bg-primary-500 text-black font-black text-sm uppercase tracking-wider hover:bg-white transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(59,130,246,0.5)]"
+                        >
+                            Let&apos;s Talk
+                        </Link>
+                    </Magnetic>
                 </div>
 
                 {/* Mobile Menu Button */}

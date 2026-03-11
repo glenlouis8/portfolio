@@ -1,9 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import { Project } from "@/types";
 import { Github, ExternalLink, ChevronRight, Binary, Cpu, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
+
+
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 
@@ -16,16 +18,58 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
     const [isHovered, setIsHovered] = useState(false);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const { scrollYProgress } = useScroll({
+        target: containerRef,
+        offset: ["start end", "end start"]
+    });
+
+    const yParallax = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
+
+    // 3D Tilt Logic
+    const x = useMotionValue(0);
+    const y = useMotionValue(0);
+
+    const mouseXSpring = useSpring(x);
+    const mouseYSpring = useSpring(y);
+
+    const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["10deg", "-10deg"]);
+    const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-10deg", "10deg"]);
+
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (!containerRef.current) return;
+        const rect = containerRef.current.getBoundingClientRect();
+        const width = rect.width;
+        const height = rect.height;
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
+        const xPct = mouseX / width - 0.5;
+        const yPct = mouseY / height - 0.5;
+        x.set(xPct);
+        y.set(yPct);
+    };
+
+    const handleMouseLeave = () => {
+        setIsHovered(false);
+        x.set(0);
+        y.set(0);
+    };
 
     return (
         <motion.div
+            ref={containerRef}
+            onMouseMove={handleMouseMove}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={handleMouseLeave}
+            style={{
+                rotateX,
+                rotateY,
+                transformStyle: "preserve-3d",
+            }}
             initial={{ opacity: 0, y: 100, filter: "blur(10px)" }}
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 1, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
             viewport={{ once: true, margin: "-100px" }}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            whileHover={{ y: -10 }}
             className={cn(
                 "group relative flex flex-col md:flex-row bg-slate-900/60 backdrop-blur-xl rounded-[2.5rem] overflow-hidden border border-white/5 transition-colors duration-500",
                 isHovered ? "border-primary-500/30 shadow-[0_40px_80px_-15px_rgba(0,0,0,0.7)]" : ""
@@ -43,13 +87,18 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             {/* Project Image Content */}
             <Link href={`/projects/${project.id}`} className="relative w-full md:w-[40%] aspect-[16/10] md:aspect-auto overflow-hidden block">
                 {project.image ? (
-                    <Image
-                        src={project.image}
-                        alt={project.name}
-                        fill
-                        className="object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105"
-                        priority={project.isMain}
-                    />
+                    <motion.div
+                        className="relative w-full h-full scale-[1.2]"
+                        style={{ y: yParallax }}
+                    >
+                        <Image
+                            src={project.image}
+                            alt={project.name}
+                            fill
+                            className="object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105"
+                            priority={project.isMain}
+                        />
+                    </motion.div>
                 ) : (
                     <div className="w-full h-full bg-slate-800 flex items-center justify-center">
                         <Binary size={48} className="text-slate-600" />
@@ -92,11 +141,20 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                         {project.name}
                     </h3>
                 </Link>
+                <div className="flex-1">
+                    <p className="text-slate-400 font-normal leading-relaxed mb-8 md:mb-12 text-sm md:text-xl md:max-w-[90%] tracking-wide">
+                        {project.summary || project.description}
+                    </p>
 
-                <p className="text-slate-400 font-normal leading-relaxed mb-8 md:mb-10 text-base md:text-lg tracking-wide group-hover:text-slate-300 transition-colors">
-                    {project.summary || project.description}
-                </p>
-
+                    {project.keyOutcome && (
+                        <div className="mb-8 p-5 rounded-2xl bg-white/5 border-l-2 border-primary-500 max-w-[90%] md:max-w-md">
+                            <h4 className="text-[9px] font-black uppercase tracking-[0.2em] text-primary-500 mb-1">Key Impact</h4>
+                            <p className="text-white text-xs md:text-sm font-medium italic opacity-90 leading-relaxed">
+                                "{project.keyOutcome}"
+                            </p>
+                        </div>
+                    )}
+                </div>
                 <div className="mt-auto flex flex-wrap items-center gap-4 md:gap-8">
                     <div className="flex items-center gap-6 md:gap-8">
                         {project.githubLink && (
@@ -137,6 +195,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
                 <div className="w-12 h-12 border-t-2 border-r-2 border-primary-500/40 rounded-tr-3xl" />
             </div>
-        </motion.div>
+        </motion.div >
     );
 }

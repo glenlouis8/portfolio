@@ -7,6 +7,8 @@ import { EducationSection } from "@/components/ui/education-section";
 import { ContactSection } from "@/components/ui/contact-section";
 import { Footer } from "@/components/ui/footer";
 import portfolioData from "@/data/portfolio.json";
+
+
 import { PortfolioData } from "@/types";
 
 export default function Home() {
@@ -16,8 +18,8 @@ export default function Home() {
     <main className="min-h-screen bg-background selection:bg-primary-500/30">
       <Navbar />
       <HeroSection data={data.basics} />
-      <ExperienceTimeline data={data.experience} />
       <ProjectsSection data={data.projects} />
+      <ExperienceTimeline data={data.experience} />
       <SkillsSection data={data.skills} />
       <EducationSection data={data.education} certifications={data.certifications} />
       <ContactSection data={data.basics} />

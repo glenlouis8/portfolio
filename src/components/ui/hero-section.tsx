@@ -4,6 +4,10 @@ import { motion } from "framer-motion";
 import { ArrowRight, Download, Terminal } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import Magnetic from "./magnetic";
+import { RevealText } from "./reveal-text";
+
+
 
 import { PortfolioData } from "@/types";
 
@@ -17,6 +21,7 @@ export function HeroSection({ data }: HeroSectionProps) {
             {/* Dynamic Background Elements */}
             <div className="absolute inset-0 bg-grid-white pointer-events-none" />
             <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950/80 to-slate-950 pointer-events-none" />
+            <div className="scanline" />
 
             {/* Animated Glow Blobs */}
             <div className="absolute top-1/4 -left-20 w-96 h-96 bg-primary-500/10 rounded-full blur-[120px] animate-pulse-slow" />
@@ -83,15 +88,10 @@ export function HeroSection({ data }: HeroSectionProps) {
                                 <span className="text-xs font-black uppercase tracking-[0.4em] text-white">Agentic Intelligence</span>
                             </motion.div>
 
-                            <motion.p
-                                variants={{
-                                    hidden: { opacity: 0, y: 20 },
-                                    visible: { opacity: 1, y: 0 }
-                                }}
+                            <RevealText
+                                text={data.summary}
                                 className="text-lg md:text-xl text-slate-300 max-w-xl mb-12 font-normal leading-relaxed tracking-wide mx-auto lg:mx-0"
-                            >
-                                {data.summary}
-                            </motion.p>
+                            />
                         </motion.div>
 
                         {/* Action Buttons */}
@@ -101,33 +101,37 @@ export function HeroSection({ data }: HeroSectionProps) {
                             transition={{ duration: 0.7, delay: 0.8 }}
                             className="flex flex-col sm:flex-row gap-6 items-center justify-center lg:justify-start"
                         >
-                            <motion.div
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
-                            >
-                                <Link
-                                    href="#projects"
-                                    className="group relative px-10 py-5 bg-white text-black font-black uppercase tracking-widest rounded-2xl overflow-hidden transition-all duration-300 block"
+                            <Magnetic>
+                                <motion.div
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
                                 >
-                                    <span className="relative z-10 flex items-center gap-2">
-                                        View Work <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
-                                    </span>
-                                    <div className="absolute inset-0 bg-primary-500 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-                                </Link>
-                            </motion.div>
+                                    <Link
+                                        href="#projects"
+                                        className="group relative px-10 py-5 bg-white text-black font-black uppercase tracking-widest rounded-2xl overflow-hidden transition-all duration-300 block"
+                                    >
+                                        <span className="relative z-10 flex items-center gap-2">
+                                            View Work <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
+                                        </span>
+                                        <div className="absolute inset-0 bg-primary-500 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                                    </Link>
+                                </motion.div>
+                            </Magnetic>
 
-                            <motion.div
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
-                            >
-                                <Link
-                                    href="/resume.pdf"
-                                    target="_blank"
-                                    className="group px-10 py-5 border border-white/10 rounded-2xl flex items-center gap-2 text-white font-bold tracking-widest uppercase hover:bg-white/5 transition-all duration-300"
+                            <Magnetic>
+                                <motion.div
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
                                 >
-                                    <Download size={20} className="text-primary-500" /> Resume
-                                </Link>
-                            </motion.div>
+                                    <Link
+                                        href="/resume.pdf"
+                                        target="_blank"
+                                        className="group px-10 py-5 border border-white/10 rounded-2xl flex items-center gap-2 text-white font-bold tracking-widest uppercase hover:bg-white/5 transition-all duration-300"
+                                    >
+                                        <Download size={20} className="text-primary-500" /> Resume
+                                    </Link>
+                                </motion.div>
+                            </Magnetic>
                         </motion.div>
                     </div>
 

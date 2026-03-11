@@ -99,7 +99,8 @@
             "githubLink": "https://github.com/rockyglen/ageis-flow",
             "isMain": true,
             "image": "/projects/aegis-flow-v3.png",
-            "category": "Agentic AI & RAG"
+            "category": "Agentic AI & RAG",
+            "keyOutcome": "Achieved real-time security auditing and automated remediation for AWS environments with a Human-in-the-Loop safety gate."
         },
         {
             "id": "p8",
@@ -131,7 +132,8 @@
             "githubLink": "https://github.com/rockyglen/audit-ai-backend",
             "isMain": true,
             "image": "/projects/audit-ai-v3.png",
-            "category": "Agentic AI & RAG"
+            "category": "Agentic AI & RAG",
+            "keyOutcome": "Reduced compliance auditing latency by 60% while maintaining 100% faithfulness to NIST CSF 2.0 via a Self-Correcting Graph Architecture."
         },
         {
             "id": "p1",
@@ -157,7 +159,8 @@
             "githubLink": "https://github.com/rockyglen/finbuddy",
             "isMain": false,
             "image": "/projects/finbuddy-v3.png",
-            "category": "Agentic AI & RAG"
+            "category": "Agentic AI & RAG",
+            "keyOutcome": "Transformed raw financial visual data into semantically searchable assets with automated spending pattern analysis."
         },
         {
             "id": "p2",
@@ -180,7 +183,8 @@
             ],
             "isMain": false,
             "image": "/projects/vision-talk-v3.png",
-            "category": "Computer Vision & Deep Learning"
+            "category": "Computer Vision & Deep Learning",
+            "keyOutcome": "Achieved a 30% improvement in speech naturalness and a 25% reduction in inference time for multimodal accessibility."
         },
         {
             "id": "p11",
@@ -210,7 +214,8 @@
             "demoLink": "https://huggingface.co/spaces/glen-louis/F1-2026-Apex-Guardian",
             "githubLink": "https://github.com/rockyglen/f1_apex_guardian",
             "image": "/projects/f1-apex-guardian-ultra-4k.png",
-            "category": "MLOps & Infrastructure"
+            "category": "MLOps & Infrastructure",
+            "keyOutcome": "Optimized dashboard latency by 85% and enabled real-time anomaly detection for competitive racing telemetry."
         },
         {
             "id": "p12",
@@ -240,7 +245,8 @@
             "demoLink": "https://bike-taxi.vercel.app",
             "githubLink": "https://github.com/rockyglen/bike_Taxi",
             "image": "/projects/citibike-forecaster-4k.png",
-            "category": "MLOps & Infrastructure"
+            "category": "MLOps & Infrastructure",
+            "keyOutcome": "Engineered a high-precision recursive forecasting engine with automated drift detection and Champion/Challenger model promotion."
         }
     ],
     "experience": [
