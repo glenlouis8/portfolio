@@ -12,6 +12,13 @@ import { motion, useScroll, useSpring } from "framer-motion";
 
 const typedPortfolioData = portfolioData as PortfolioData;
 
+function renderBold(text: string) {
+    const parts = text.split(/\*\*(.*?)\*\*/g);
+    return parts.map((part, i) =>
+        i % 2 === 1 ? <strong key={i} className="text-white font-bold">{part}</strong> : part
+    );
+}
+
 export default function ProjectPage() {
     const { id } = useParams();
     const project = typedPortfolioData.projects.find((p) => p.id === id);
@@ -218,7 +225,7 @@ export default function ProjectPage() {
                                     </div>
                                     <div className="flex-1 md:pt-4">
                                         <p className="text-base md:text-xl text-slate-300 leading-relaxed font-normal tracking-wide opacity-90 group-hover:text-white transition-colors duration-500">
-                                            {highlight}
+                                            {renderBold(highlight)}
                                         </p>
                                     </div>
                                 </motion.div>

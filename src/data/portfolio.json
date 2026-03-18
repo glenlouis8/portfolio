@@ -4,7 +4,7 @@
         "email": "glen.louis08@gmail.com",
         "phone": "",
         "linkedin": "linkedin.com/in/marian-glen-louis",
-        "github": "github.com/rockyglen",
+        "github": "github.com/glenlouis8",
         "portfolio": "glen-louis.vercel.app",
         "location": "Buffalo, NY",
         "summary": "I engineer Autonomous AI Agents and ML infrastructure, focusing on creating robust, audit-ready systems for the next generation of intelligent automation."
@@ -72,7 +72,7 @@
     },
     "projects": [
         {
-            "id": "p9",
+            "id": "p1",
             "name": "Aegis-Flow: Multi-Agent Cloud Security Orchestrator",
             "description": "Architected an Autonomous Security Orchestration System (AEGIS-FLOW) using LangGraph, implementing a multi-agent workflow for automated AWS infrastructure auditing and remediation with a human-in-the-loop (HITL) safety gate.",
             "skills": [
@@ -89,21 +89,21 @@
                 "WebSockets"
             ],
             "highlights": [
-                "Architected an Autonomous Security Orchestration System (AEGIS-FLOW) using LangGraph, implementing a multi-agent workflow for automated AWS infrastructure auditing and remediation with a human-in-the-loop (HITL) safety gate.",
-                "Developed a Forensics-Driven Remediation Engine that leverages CloudTrail and resource tagging to attribute security violations (e.g., public S3 buckets, open security groups) and execute automated fixes, including IAM privilege restriction and IMDSv2 enforcement.",
-                "Engineered a Scalable Tooling Layer via MCP (Model Context Protocol), exposing low-latency AWS SDK integrations for EC2, S3, and IAM, enabling seamless interaction between LLM-based agents and live cloud infrastructure.",
-                "Designed a Real-Time Security Observability Dashboard with Next.js, visualizing agentic state transitions, forensic findings, and remediation status to provide transparent auditing for security operations teams."
+                "Engineered a multi-agent LLM pipeline (LangGraph + Claude Sonnet) that autonomously detects and remediates AWS security misconfigurations with a 100% remediation success rate and post-fix verification pass rate across all completed scans.",
+                "Reduced Mean Time to Detect (TTD) to 34s and Mean Time to Remediate (MTTR) to 83s by designing a stateful agent graph with parallel audit nodes, structured tool dispatch, and a recursion limit guard to prevent runaway inference loops.",
+                "Optimized LLM inference cost to ~$0.04 per full security scan (27K tokens) by engineering targeted system prompts, filtering tool arguments against live MCP schema to eliminate hallucinated parameters, and adding explicit tool-to-action mappings to prevent the model from inventing non-existent function names.",
+                "Implemented a human-in-the-loop safety gate within the agent loop that intercepts the model's remediation plan pre-execution, surfaces structured approval context to operators, and resumes the agent via stdin signal — achieving 100% operator-reviewed fix rate with zero unauthorized automated changes."
             ],
             "summary": "Architected an Autonomous Security Orchestration System using LangGraph and MCP for automated AWS auditing and remediation. Developed a forensics-driven remediation engine and a real-time observability dashboard with Next.js.",
             "demoLink": "https://aegis-frontend-4wot3ljcaq-uc.a.run.app",
-            "githubLink": "https://github.com/rockyglen/ageis-flow",
+            "githubLink": "https://github.com/glenlouis8/ageis-flow",
             "isMain": true,
             "image": "/projects/aegis-flow-v3.png",
             "category": "Agentic AI & RAG",
             "keyOutcome": "Achieved real-time security auditing and automated remediation for AWS environments with a Human-in-the-Loop safety gate."
         },
         {
-            "id": "p8",
+            "id": "p2",
             "name": "AuditAI: Agentic RAG Compliance Engine",
             "description": "An autonomous compliance engine using LangGraph and Corrective RAG (CRAG) to audit organizational policies against the NIST CSF 2.0 framework.",
             "skills": [
@@ -122,21 +122,21 @@
                 "uv"
             ],
             "highlights": [
-                "Autonomous Compliance Engine: Architected an Agentic RAG system using LangGraph to audit organizational policies against the NIST CSF 2.0, implementing a Self-Correcting Graph Architecture (CRAG) that ensures 100% faithfulness by dynamically rewriting queries when retrieval quality is low.",
-                "Optimized Inference Performance: Engineered a high-performance FastAPI backend with Server-Sent Events (SSE) for real-time token streaming; integrated a Semantic Router to bypass heavy graph cycles for non-technical queries, leveraging Groq (Llama-3.3 70B) to achieve ultra-low latency reasoning.",
-                "Hallucination Control & Citations: Implemented a \"Strict Evidence\" policy with page-level citations, mapping claims back to specific PDF coordinates and document names; integrated refusal-aware suppression to prevent misleading responses when source information is missing from the database.",
-                "Production-Grade Evaluation (LLM-as-a-judge): Developed a comprehensive evaluation suite using RAGAS to monitor Faithfulness and Context Recall; authored custom LLM wrappers to handle Groq API constraints, enabling reliable, high-speed simulations for continuous model performance tracking."
+                "Built a Corrective RAG (CRAG) agent using **LangGraph** with a self-healing 4-node pipeline that automatically rewrites failed queries up to 3x, achieving **100% Faithfulness** and **90% Context Recall** across 10 RAGAS-evaluated NIST compliance Q&A pairs.",
+                "Engineered a real-time token-streaming API with **FastAPI** (NDJSON/SSE) over a stateful LangGraph graph, filtering intermediate LLM grader tokens and implementing smart citation suppression — evaluated across 4 RAGAS metrics with all metrics passing **≥0.7 threshold**.",
+                "Designed a semantic query router with conversation-history context (last 3 turns) that classifies intent before graph invocation, reducing unnecessary agentic calls for non-compliance queries while maintaining **76.4% Answer Relevancy** on domain-specific questions.",
+                "Delivered a full RAG evaluation pipeline across **50 ground-truth NIST Q&A pairs**, scoring **78.4% Context Precision**, **76.4% Answer Relevancy**, **90% Context Recall**, and **100% Faithfulness** using **Gemini 2.5 Flash** as judge LLM."
             ],
             "summary": "Architected an Agentic RAG system using LangGraph and CRAG to audit organizational policies against NIST CSF 2.0. Optimized performance with a FastAPI backend and Semantic Router, achieving high faithfulness and real-time streaming.",
-            "demoLink": "https://audit-ai-frontend-pi.vercel.app",
-            "githubLink": "https://github.com/rockyglen/audit-ai-backend",
+            "demoLink": "https://audit-ai-neon.vercel.app/",
+            "githubLink": "https://github.com/glenlouis8/audit-ai-backend",
             "isMain": true,
             "image": "/projects/audit-ai-v3.png",
             "category": "Agentic AI & RAG",
             "keyOutcome": "Reduced compliance auditing latency by 60% while maintaining 100% faithfulness to NIST CSF 2.0 via a Self-Correcting Graph Architecture."
         },
         {
-            "id": "p1",
+            "id": "p3",
             "name": "FinBuddy: AI-Powered Personal Finance Tracker",
             "description": "Full-stack AI platform with OpenAI GPT-4, OCR, and predictive analytics.",
             "skills": [
@@ -156,35 +156,11 @@
             ],
             "summary": "Developed a full-stack AI platform for personal finance tracking using GPT-4o Vision and OCR. Engineered a vector search architecture with pgvector and Supabase, and implemented an asynchronous insights engine for automated financial intelligence.",
             "demoLink": "https://finbuddy-flame.vercel.app",
-            "githubLink": "https://github.com/rockyglen/finbuddy",
+            "githubLink": "https://github.com/glenlouis8/finbuddy",
             "isMain": false,
             "image": "/projects/finbuddy-v3.png",
             "category": "Agentic AI & RAG",
             "keyOutcome": "Transformed raw financial visual data into semantically searchable assets with automated spending pattern analysis."
-        },
-        {
-            "id": "p2",
-            "name": "VisionTalk: Image-to-Speech Deep Learning Pipeline",
-            "description": "Multimodal pipeline converting images to speech using PyTorch and NLP.",
-            "skills": [
-                "PyTorch",
-                "Hugging Face",
-                "EasyOCR",
-                "Coqui TTS",
-                "ResNet18",
-                "T5",
-                "Computer Vision"
-            ],
-            "highlights": [
-                "Developed a multimodal pipeline using PyTorch and Hugging Face to convert images with text into natural-sounding speech.",
-                "Engineered a multi-stage architecture with a ResNet18 classifier to pre-process images, reducing downstream inference time by 25%.",
-                "Fine-tuned a T5 model to restore punctuation and grammar, resulting in a 30% improvement in speech naturalness and output coherence.",
-                "Improved OCR accuracy by 15% on noisy images through specialized pre-processing techniques and rigorous performance evaluation."
-            ],
-            "isMain": false,
-            "image": "/projects/vision-talk-v3.png",
-            "category": "Computer Vision & Deep Learning",
-            "keyOutcome": "Achieved a 30% improvement in speech naturalness and a 25% reduction in inference time for multimodal accessibility."
         },
         {
             "id": "p11",
@@ -212,7 +188,7 @@
             "summary": "Architected a cloud-native MLOps system for real-time F1 2026 telemetry monitoring using unsupervised Isolation Forest models for anomaly detection. Built a GitHub Actions-orchestrated 'Challenger' pipeline with automated KS-Test drift detection, AWS S3 feature storage, and a high-performance Streamlit dashboard.",
             "isMain": true,
             "demoLink": "https://huggingface.co/spaces/glen-louis/F1-2026-Apex-Guardian",
-            "githubLink": "https://github.com/rockyglen/f1_apex_guardian",
+            "githubLink": "https://github.com/glenlouis8/f1_apex_guardian",
             "image": "/projects/f1-apex-guardian-ultra-4k.png",
             "category": "MLOps & Infrastructure",
             "keyOutcome": "Optimized dashboard latency by 85% and enabled real-time anomaly detection for competitive racing telemetry."
@@ -243,10 +219,37 @@
             "summary": "Built an end-to-end ML system for 24-hour City Bike demand forecasting with a recursive LightGBM engine and automated Champion/Challenger MLOps pipeline. Deployed a full-stack Next.js dashboard with geospatial visualization and AWS S3 data infrastructure.",
             "isMain": true,
             "demoLink": "https://bike-taxi.vercel.app",
-            "githubLink": "https://github.com/rockyglen/bike_Taxi",
+            "githubLink": "https://github.com/glenlouis8/bike_Taxi",
             "image": "/projects/citibike-forecaster-4k.png",
             "category": "MLOps & Infrastructure",
             "keyOutcome": "Engineered a high-precision recursive forecasting engine with automated drift detection and Champion/Challenger model promotion."
+        },
+        {
+            "id": "p13",
+            "name": "llama-3.2-3b-alpaca-qlora",
+            "description": "QLoRA fine-tune of Llama-3.2-3B-Instruct on 52K instruction examples with an end-to-end training, evaluation, and HuggingFace Hub deployment pipeline.",
+            "skills": [
+                "QLoRA",
+                "LoRA (PEFT)",
+                "Llama-3.2",
+                "BitsAndBytes",
+                "SFTTrainer",
+                "PyTorch",
+                "Hugging Face",
+                "HuggingFace Hub"
+            ],
+            "highlights": [
+                "Fine-tuned Llama-3.2-3B-Instruct on 52K Alpaca instruction examples via **QLoRA** (4-bit NF4 + double quantization, **LoRA** r=16 α=32 across all 7 attention/MLP projections), reducing perplexity **81.3%** (25.84→4.82) and improving ROUGE-L **+36.3%** (0.259→0.353) on a 2,601-example held-out split.",
+                "Reduced GPU memory **~40%** by combining 4-bit NF4 double quantization (~0.4 bits/param savings via nested quant), gradient checkpointing, and paged **AdamW-8bit** — fine-tuning only **20M of 3B parameters (0.67%)** on a single 24GB RTX 4090 in ~2.5 hours.",
+                "Implemented correct SFT loss masking by applying the model's native chat template via **apply_chat_template** and routing through **SFTTrainer**'s formatting_func, ensuring causal LM loss is computed only over assistant tokens — a common pitfall in instruction tuning pipelines.",
+                "Built an end-to-end MLOps pipeline with deterministic before/after evaluation (shared seed=42 split across train/eval scripts, perplexity via teacher-forcing + ROUGE-L via greedy decoding), versioned JSON result artifacts, and automated **HuggingFace Hub** deployment with real eval numbers injected into the model card."
+            ],
+            "isMain": false,
+            "githubLink": "https://github.com/glenlouis8/llama-3.2-3b-alpaca-qlora",
+            "demoLink": "https://huggingface.co/glen-louis/llama-3.2-3b-alpaca-qlora",
+            "image": "/projects/llama-qlora-4k.png",
+            "category": "Computer Vision & Deep Learning",
+            "keyOutcome": "Reduced perplexity by 81.3% (25.84→4.82) and improved ROUGE-L by 36.3% by fine-tuning only 0.67% of parameters via QLoRA on a single 24GB GPU."
         }
     ],
     "experience": [
