@@ -211,10 +211,10 @@
                 "Vercel"
             ],
             "highlights": [
-                "Developed a Recursive Bridge Forecasting Engine using LightGBM to provide live 24-hour bike demand predictions, implementing a custom iterative logic that autonomously bridges 20-day historical data gaps by feeding sequential hourly model outputs as inputs for real-time inference.",
-                "Architected an Automated MLOps Pipeline orchestrated via GitHub Actions, featuring a Champion/Challenger model promotion strategy, Evidently AI for data drift monitoring, and MLflow for experiment tracking, ensuring only performance-validated models are promoted to production.",
-                "Engineered a Scalable Streaming Feature Pipeline that sequentially processes 12+ months of raw City Bike data (millions of records), optimized for resource-constrained environments by implementing a sliding-window download/process/delete cycle and calculating 28-hour feature lags for time-series context.",
-                "Implemented a Full-Stack ML Deployment utilizing Next.js and Tailwind CSS to visualize model intelligence, surfacing pre-computed S3 Parquet datasets and geospatial station demand (Leaflet) while providing deep-link transparency into the model's recursive logic and pipeline health for stakeholders."
+                "Built a production MLOps system on GitHub Actions that automatically ingests NYC Citi Bike trip data, engineers 32 lag and temporal features, trains a LightGBM forecasting model, and deploys hourly predictions — achieving a MAE of 5.1 rides/hour and 24% WMAPE across 1,051 held-out test samples with zero manual intervention.",
+                "Designed a champion/challenger promotion loop using Hopsworks Model Registry and MLflow on DagsHub, where a new challenger model is automatically promoted only if it strictly improves MAE over the incumbent — eliminating manual model approval and ensuring production always runs the best-performing version.",
+                "Engineered a recursive inference algorithm that bridges a ~20-day Citi Bike data publication lag by walking hour-by-hour from the last known data point to present using 28 lag features (top feature: lag_1 at 25% importance), then generates a 24-hour demand forecast updated every hour via GitHub Actions.",
+                "Deployed a Next.js 14 dashboard on Vercel that reads live Parquet predictions directly from S3 using hyparquet — eliminating a dedicated API server entirely — displaying hourly demand forecasts across NYC stations with an interactive heatmap, reducing infrastructure complexity and operational cost."
             ],
             "summary": "Built an end-to-end ML system for 24-hour City Bike demand forecasting with a recursive LightGBM engine and automated Champion/Challenger MLOps pipeline. Deployed a full-stack Next.js dashboard with geospatial visualization and AWS S3 data infrastructure.",
             "isMain": true,
