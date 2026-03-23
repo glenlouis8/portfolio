@@ -23,6 +23,7 @@ const oswald = Oswald({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://glen-louis.vercel.app"),
   title: "Marian Glen Louis | AI & MLOps Engineer",
   description: "Portfolio of Marian Glen Louis - AI, MLOps, and Agentic Systems.",
 };
