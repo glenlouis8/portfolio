@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import { Project } from "@/types";
-import { Github, ExternalLink, ChevronRight, Binary, Cpu, ShieldCheck } from "lucide-react";
+import { Github, ExternalLink, ChevronRight, Binary } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 
 
@@ -56,6 +56,19 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     };
 
     return (
+        <div className="relative">
+            {/* Animated gradient border for featured cards */}
+            {project.isMain && (
+                <div aria-hidden className="absolute -inset-[1px] rounded-[2.5rem] overflow-hidden pointer-events-none">
+                    <div
+                        className="absolute inset-[-60%] origin-center spin-border"
+                        style={{
+                            background:
+                                "conic-gradient(from 0deg, transparent 0%, rgba(59,130,246,0.5) 15%, rgba(59,130,246,0.15) 25%, transparent 40%, rgba(245,127,23,0.3) 60%, transparent 75%)",
+                        }}
+                    />
+                </div>
+            )}
         <motion.div
             ref={containerRef}
             onMouseMove={handleMouseMove}
@@ -71,7 +84,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             transition={{ duration: 1, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
             viewport={{ once: true, margin: "-100px" }}
             className={cn(
-                "group relative flex flex-col md:flex-row bg-slate-900/60 backdrop-blur-xl rounded-[2.5rem] overflow-hidden border border-white/5 transition-colors duration-500",
+                "group relative flex flex-col md:flex-row bg-slate-900/60 backdrop-blur-xl rounded-[2.5rem] overflow-hidden border transition-colors duration-500",
+                project.isMain ? "border-primary-500/10 featured-card-glow" : "border-white/5",
                 isHovered ? "border-primary-500/30 shadow-[0_40px_80px_-15px_rgba(0,0,0,0.7)]" : ""
             )}
         >
@@ -85,7 +99,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             />
 
             {/* Project Image Content */}
-            <Link href={`/projects/${project.id}`} className="relative w-full md:w-[40%] aspect-[16/10] md:aspect-auto overflow-hidden block">
+            <Link href={`/projects/${project.id}`} data-cursor="project" className="relative w-full md:w-[40%] aspect-[16/10] md:aspect-auto overflow-hidden block">
                 {project.image ? (
                     <motion.div
                         className="relative w-full h-full scale-[1.2]"
@@ -195,6 +209,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
                 <div className="w-12 h-12 border-t-2 border-r-2 border-primary-500/40 rounded-tr-3xl" />
             </div>
-        </motion.div >
+        </motion.div>
+        </div>
     );
 }

@@ -1,13 +1,14 @@
 "use client";
 
-import { motion, useMotionValue, useInView, animate } from "framer-motion";
+import { motion, useMotionValue, useInView, animate, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Download, Terminal } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import Magnetic from "./magnetic";
 import { RevealText } from "./reveal-text";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
+// Animated counter for stats
 function AnimatedCounter({ to, suffix = "" }: { to: number; suffix?: string }) {
     const ref = useRef<HTMLSpanElement>(null);
     const motionVal = useMotionValue(0);
@@ -28,17 +29,88 @@ function AnimatedCounter({ to, suffix = "" }: { to: number; suffix?: string }) {
     return <span ref={ref}>0{suffix}</span>;
 }
 
+// Text scramble effect
+function ScrambleText({ text, delay = 0, className = "" }: { text: string; delay?: number; className?: string }) {
+    const [display, setDisplay] = useState(text);
+    const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
 
+    useEffect(() => {
+        let iter = 0;
+        let animFrame: number;
 
-import { PortfolioData } from "@/types";
+        const start = () => {
+            const animate = () => {
+                iter += 0.6;
+                setDisplay(
+                    text
+                        .split("")
+                        .map((char, i) => {
+                            if (char === " ") return " ";
+                            if (i < iter) return text[i];
+                            return CHARS[Math.floor(Math.random() * CHARS.length)];
+                        })
+                        .join("")
+                );
+                if (iter < text.length) {
+                    animFrame = requestAnimationFrame(animate);
+                } else {
+                    setDisplay(text);
+                }
+            };
+            animFrame = requestAnimationFrame(animate);
+        };
+
+        const timer = setTimeout(start, delay * 1000);
+        return () => {
+            clearTimeout(timer);
+            cancelAnimationFrame(animFrame);
+        };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [text, delay]);
+
+    return <span className={className}>{display}</span>;
+}
 
 interface HeroSectionProps {
-    data: PortfolioData["basics"];
+    data: { name: string; summary: string };
 }
 
 export function HeroSection({ data }: HeroSectionProps) {
+    // Mouse spotlight in hero section
+    const sectionRef = useRef<HTMLElement>(null);
+    const spotX = useMotionValue(0.5);
+    const spotY = useMotionValue(0.5);
+    const smoothX = useSpring(spotX, { stiffness: 60, damping: 20 });
+    const smoothY = useSpring(spotY, { stiffness: 60, damping: 20 });
+    const [spotEnabled, setSpotEnabled] = useState(false);
+
+    const spotBg = useTransform(
+        [smoothX, smoothY],
+        ([x, y]: number[]) =>
+            `radial-gradient(700px circle at ${x * 100}% ${y * 100}%, rgba(59,130,246,0.07), transparent 70%)`
+    );
+
+    useEffect(() => {
+        const hasPointer = window.matchMedia("(hover: hover)").matches;
+        if (!hasPointer) return;
+
+        const el = sectionRef.current;
+        if (!el) return;
+
+        const onMove = (e: MouseEvent) => {
+            const rect = el.getBoundingClientRect();
+            spotX.set((e.clientX - rect.left) / rect.width);
+            spotY.set((e.clientY - rect.top) / rect.height);
+            if (!spotEnabled) setSpotEnabled(true);
+        };
+
+        el.addEventListener("mousemove", onMove);
+        return () => el.removeEventListener("mousemove", onMove);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
     return (
-        <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20">
+        <section ref={sectionRef} className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20">
             {/* Dynamic Background Elements */}
             <div className="absolute inset-0 bg-grid-white pointer-events-none" />
             <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950/80 to-slate-950 pointer-events-none" />
@@ -47,6 +119,14 @@ export function HeroSection({ data }: HeroSectionProps) {
             {/* Animated Glow Blobs */}
             <div className="absolute top-1/4 -left-20 w-96 h-96 bg-primary-500/10 rounded-full blur-[120px] animate-pulse-slow" />
             <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-accent-500/10 rounded-full blur-[120px] animate-pulse-slow delay-1000" />
+
+            {/* Mouse spotlight */}
+            {spotEnabled && (
+                <motion.div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{ background: spotBg }}
+                />
+            )}
 
             <div className="container px-6 relative z-10">
                 <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-24">
@@ -73,29 +153,30 @@ export function HeroSection({ data }: HeroSectionProps) {
                                 hidden: { opacity: 0 },
                                 visible: {
                                     opacity: 1,
-                                    transition: {
-                                        staggerChildren: 0.15,
-                                        delayChildren: 0.3
-                                    }
-                                }
+                                    transition: { staggerChildren: 0.15, delayChildren: 0.3 },
+                                },
                             }}
                         >
                             <motion.h1
                                 variants={{
                                     hidden: { opacity: 0, y: 40, skewY: 4 },
-                                    visible: { opacity: 1, y: 0, skewY: 0 }
+                                    visible: { opacity: 1, y: 0, skewY: 0 },
                                 }}
                                 transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                                 className="text-4xl sm:text-7xl md:text-9xl font-black font-oswald text-white leading-[0.85] uppercase tracking-tighter mb-6 md:mb-8"
                             >
-                                <span className="block text-primary-500">MARIAN</span>
-                                <span className="block">GLEN LOUIS</span>
+                                <span className="block text-primary-500">
+                                    <ScrambleText text="MARIAN" delay={0.6} />
+                                </span>
+                                <span className="block">
+                                    <ScrambleText text="GLEN LOUIS" delay={0.9} />
+                                </span>
                             </motion.h1>
 
                             <motion.div
                                 variants={{
                                     hidden: { opacity: 0, x: -20 },
-                                    visible: { opacity: 1, x: 0 }
+                                    visible: { opacity: 1, x: 0 },
                                 }}
                                 className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10"
                             >
@@ -123,13 +204,11 @@ export function HeroSection({ data }: HeroSectionProps) {
                             className="flex flex-col sm:flex-row gap-6 items-center justify-center lg:justify-start"
                         >
                             <Magnetic>
-                                <motion.div
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                >
+                                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                                     <Link
                                         href="#projects"
                                         className="group relative px-10 py-5 bg-white text-black font-black uppercase tracking-widest rounded-2xl overflow-hidden transition-all duration-300 block"
+                                        data-cursor="hover"
                                     >
                                         <span className="relative z-10 flex items-center gap-2">
                                             View Work <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
@@ -140,14 +219,12 @@ export function HeroSection({ data }: HeroSectionProps) {
                             </Magnetic>
 
                             <Magnetic>
-                                <motion.div
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                >
+                                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                                     <Link
                                         href="/resume.pdf"
                                         target="_blank"
                                         className="group px-10 py-5 border border-white/10 rounded-2xl flex items-center gap-2 text-white font-bold tracking-widest uppercase hover:bg-white/5 transition-all duration-300"
+                                        data-cursor="hover"
                                     >
                                         <Download size={20} className="text-primary-500" /> Resume
                                     </Link>
@@ -156,14 +233,13 @@ export function HeroSection({ data }: HeroSectionProps) {
                         </motion.div>
                     </div>
 
-                    {/* Right Side: Photo Space */}
+                    {/* Right Side: Photo */}
                     <motion.div
                         initial={{ opacity: 0, x: 40, rotate: 10 }}
                         animate={{ opacity: 1, x: 0, rotate: 0 }}
                         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
                         className="relative w-full max-w-[450px] aspect-square order-1 lg:order-2 flex items-center justify-center"
                     >
-                        {/* Decorative Frames with Parallax-like floating */}
                         <motion.div
                             animate={{ rotate: [6, 8, 6], scale: [0.95, 0.98, 0.95] }}
                             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
@@ -175,11 +251,9 @@ export function HeroSection({ data }: HeroSectionProps) {
                             className="absolute inset-0 border border-primary-500/20 rounded-[3rem]"
                         />
 
-                        {/* Photo Container */}
                         <div className="relative w-full h-full glass-card rounded-[3rem] overflow-hidden border border-white/10 group shadow-[0_0_50px_rgba(0,0,0,0.5)] z-10">
                             <div className="absolute inset-0 bg-slate-900 group-hover:bg-slate-800 transition-colors duration-700 flex items-center justify-center">
                                 <Terminal size={80} className="text-slate-800 group-hover:text-primary-500/20 transition-colors duration-700 animate-pulse absolute z-10" />
-
                                 <Image
                                     src="/photo.jpg"
                                     alt="Marian Glen Louis"
@@ -188,12 +262,9 @@ export function HeroSection({ data }: HeroSectionProps) {
                                     priority
                                 />
                             </div>
-
-                            {/* Accent Glow */}
                             <div className="absolute -inset-[2px] bg-gradient-to-tr from-primary-500/40 via-transparent to-accent-500/40 opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
                         </div>
 
-                        {/* Floating Tech Labels */}
                         <motion.div
                             animate={{ y: [0, -10, 0] }}
                             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -221,7 +292,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                     {[
                         { value: 6, suffix: "", label: "Projects" },
                         { value: 3, suffix: "+", label: "Years Experience" },
-                        { value: 100, suffix: "%", label: "Faithfulness (RAGAS)" },
+                        { value: 100, suffix: "%", label: "RAGAS Faithfulness" },
                         { value: 85, suffix: "%", label: "Latency Reduction" },
                     ].map((stat) => (
                         <div key={stat.label} className="flex flex-col items-center lg:items-start gap-1">
@@ -233,7 +304,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                     ))}
                 </motion.div>
 
-                {/* Tech Banner (Hidden on small mobile) */}
+                {/* Tech Banner */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -254,7 +325,6 @@ export function HeroSection({ data }: HeroSectionProps) {
                 </motion.div>
             </div>
 
-            {/* Hero Visual Accent */}
             <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-slate-950 to-transparent z-20" />
         </section>
     );

@@ -179,3 +179,36 @@
   background: rgba(59, 130, 246, 0.3);
   color: white;
 }
+
+/* Hide system cursor when custom cursor is active */
+[data-cursor-active],
+[data-cursor-active] * {
+  cursor: none !important;
+}
+
+/* Featured project card animated glow */
+@keyframes featured-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(59, 130, 246, 0.12),
+      0 0 30px rgba(59, 130, 246, 0.04);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(59, 130, 246, 0.28),
+      0 0 60px rgba(59, 130, 246, 0.10);
+  }
+}
+
+.featured-card-glow {
+  animation: featured-pulse 3.5s ease-in-out infinite;
+}
+
+/* Spinning gradient border for featured cards */
+@keyframes border-spin {
+  to { transform: rotate(1turn); }
+}
+
+.spin-border {
+  animation: border-spin 6s linear infinite;
+}
