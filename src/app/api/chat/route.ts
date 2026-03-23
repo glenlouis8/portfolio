@@ -1,4 +1,4 @@
-import Anthropic from "@anthropic-ai/sdk";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 import portfolioData from "@/data/portfolio.json";
 
 const SYSTEM_PROMPT = `You are a concise, friendly AI assistant embedded in Marian Glen Louis's portfolio website. Glen is an AI Engineer and MLOps Architect based in Buffalo, NY.
@@ -13,10 +13,10 @@ Rules:
 - If asked about hiring/availability: Glen is actively looking for full-time AI/ML roles
 - For contact: glen.louis08@gmail.com or linkedin.com/in/marian-glen-louis
 - Don't invent information not in the data
-- Never mention you are Claude or reference Anthropic — you are "Glen's AI"`;
+- You are "Glen's AI" — don't mention Google or Gemini`;
 
 export async function POST(req: Request) {
-    if (!process.env.ANTHROPIC_API_KEY) {
+    if (!process.env.GEMINI_API_KEY) {
         return new Response(
             "AI assistant is not configured. Please reach out at glen.louis08@gmail.com",
             { status: 200, headers: { "Content-Type": "text/plain" } }
@@ -24,26 +24,30 @@ export async function POST(req: Request) {
     }
 
     const { messages } = await req.json();
-    const client = new Anthropic();
 
-    const stream = client.messages.stream({
-        model: "claude-haiku-4-5-20251001",
-        max_tokens: 450,
-        system: SYSTEM_PROMPT,
-        messages,
+    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+    const model = genAI.getGenerativeModel({
+        model: "gemini-1.5-flash",
+        systemInstruction: SYSTEM_PROMPT,
     });
+
+    // Gemini uses "model" instead of "assistant", and needs history + last message split
+    const history = messages.slice(0, -1).map((m: { role: string; content: string }) => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: m.content }],
+    }));
+    const lastMessage = messages[messages.length - 1];
+
+    const chat = model.startChat({ history });
+    const result = await chat.sendMessageStream(lastMessage.content);
 
     const encoder = new TextEncoder();
     const readable = new ReadableStream({
         async start(controller) {
             try {
-                for await (const event of stream) {
-                    if (
-                        event.type === "content_block_delta" &&
-                        event.delta.type === "text_delta"
-                    ) {
-                        controller.enqueue(encoder.encode(event.delta.text));
-                    }
+                for await (const chunk of result.stream) {
+                    const text = chunk.text();
+                    if (text) controller.enqueue(encoder.encode(text));
                 }
             } catch {
                 controller.enqueue(encoder.encode("Something went wrong. Please try again."));

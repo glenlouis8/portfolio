@@ -117,7 +117,7 @@ export function ChatWidget() {
                                 <p className="text-xs font-black uppercase tracking-widest text-white">Ask Glen&apos;s AI</p>
                                 <div className="flex items-center gap-1.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                    <p className="text-[10px] text-slate-500">Online · Powered by Claude</p>
+                                    <p className="text-[10px] text-slate-500">Online · Powered by Gemini</p>
                                 </div>
                             </div>
                             <button

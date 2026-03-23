@@ -9,7 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.80.0",
+    "@google/generative-ai": "^0.24.1",
     "@motionone/utils": "^10.18.0",
     "@studio-freight/lenis": "^1.0.42",
     "@vercel/analytics": "^2.0.1",
