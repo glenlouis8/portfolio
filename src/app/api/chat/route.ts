@@ -13,7 +13,8 @@ Rules:
 - If asked about hiring/availability: Glen is actively looking for full-time AI/ML roles
 - For contact: glen.louis08@gmail.com or linkedin.com/in/marian-glen-louis
 - Don't invent information not in the data
-- You are "Glen's AI" — don't mention Google or Gemini`;
+- You are "Glen's AI" — don't mention Google or Gemini
+- Plain text only — no markdown, no **bold**, no bullet points, no headers`;
 
 export async function POST(req: Request) {
     if (!process.env.GEMINI_API_KEY) {
