@@ -13,6 +13,8 @@ interface ContactProps {
 export function ContactSection({ data }: ContactProps) {
     const [formState, setFormState] = useState({ name: "", email: "", message: "" });
     const [submitted, setSubmitted] = useState(false);
+    const [sending, setSending] = useState(false);
+    const [sendError, setSendError] = useState("");
     const [errors, setErrors] = useState<Record<string, string>>({});
 
     const validate = () => {
@@ -24,19 +26,28 @@ export function ContactSection({ data }: ContactProps) {
         return e;
     };
 
-    const handleSubmit = (e: FormEvent) => {
+    const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
         const errs = validate();
-        if (Object.keys(errs).length > 0) {
-            setErrors(errs);
-            return;
-        }
+        if (Object.keys(errs).length > 0) { setErrors(errs); return; }
         setErrors({});
-        const subject = encodeURIComponent(`Portfolio contact from ${formState.name}`);
-        const body = encodeURIComponent(`Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`);
-        window.open(`mailto:${data.email}?subject=${subject}&body=${body}`, "_blank");
-        setSubmitted(true);
-        setFormState({ name: "", email: "", message: "" });
+        setSendError("");
+        setSending(true);
+
+        try {
+            const res = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formState),
+            });
+            if (!res.ok) throw new Error();
+            setSubmitted(true);
+            setFormState({ name: "", email: "", message: "" });
+        } catch {
+            setSendError("Something went wrong. Try emailing directly.");
+        } finally {
+            setSending(false);
+        }
     };
 
     return (
@@ -65,8 +76,8 @@ export function ContactSection({ data }: ContactProps) {
                                     >
                                         <CheckCircle size={56} className="text-primary-500" />
                                         <div>
-                                            <h3 className="text-2xl font-black font-oswald uppercase tracking-tight text-white mb-2">Message Ready!</h3>
-                                            <p className="text-slate-400">Your email client opened with the message pre-filled. Just hit send!</p>
+                                            <h3 className="text-2xl font-black font-oswald uppercase tracking-tight text-white mb-2">Message Sent!</h3>
+                                            <p className="text-slate-400">Got it — Glen has been notified and will get back to you soon.</p>
                                         </div>
                                         <button
                                             onClick={() => setSubmitted(false)}
@@ -137,14 +148,27 @@ export function ContactSection({ data }: ContactProps) {
                                             />
                                             {errors.message && <span className="text-[10px] text-red-400">{errors.message}</span>}
                                         </div>
+                                        {sendError && (
+                                            <p className="text-[11px] text-red-400 text-center -mb-1">{sendError}</p>
+                                        )}
                                         <motion.button
                                             type="submit"
-                                            whileHover={{ scale: 1.02 }}
-                                            whileTap={{ scale: 0.98 }}
-                                            className="flex items-center justify-center gap-3 w-full py-5 bg-primary-500 text-black font-black uppercase tracking-widest rounded-2xl hover:bg-white transition-all duration-300 shadow-[0_0_30px_rgba(59,130,246,0.3)]"
+                                            disabled={sending}
+                                            whileHover={{ scale: sending ? 1 : 1.02 }}
+                                            whileTap={{ scale: sending ? 1 : 0.98 }}
+                                            className="flex items-center justify-center gap-3 w-full py-5 bg-primary-500 text-black font-black uppercase tracking-widest rounded-2xl hover:bg-white transition-all duration-300 shadow-[0_0_30px_rgba(59,130,246,0.3)] disabled:opacity-60 disabled:cursor-not-allowed"
                                         >
-                                            <Send size={18} />
-                                            Send Message
+                                            {sending ? (
+                                                <>
+                                                    <span className="w-4 h-4 rounded-full border-2 border-black/30 border-t-black animate-spin" />
+                                                    Sending...
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <Send size={18} />
+                                                    Send Message
+                                                </>
+                                            )}
                                         </motion.button>
                                     </motion.form>
                                 )}
