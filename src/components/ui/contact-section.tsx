@@ -156,7 +156,7 @@ export function ContactSection({ data }: ContactProps) {
                                             disabled={sending}
                                             whileHover={{ scale: sending ? 1 : 1.02 }}
                                             whileTap={{ scale: sending ? 1 : 0.98 }}
-                                            className="flex items-center justify-center gap-3 w-full py-5 bg-primary-500 text-black font-black uppercase tracking-widest rounded-2xl hover:bg-white transition-all duration-300 shadow-[0_0_30px_rgba(59,130,246,0.3)] disabled:opacity-60 disabled:cursor-not-allowed"
+                                            className="flex items-center justify-center gap-3 w-full py-5 bg-primary-500 text-black font-black uppercase tracking-widest rounded-2xl hover:bg-white transition-all duration-300 shadow-[0_0_30px_rgba(139,92,246,0.3)] disabled:opacity-60 disabled:cursor-not-allowed"
                                         >
                                             {sending ? (
                                                 <>

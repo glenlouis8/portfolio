@@ -15,7 +15,7 @@ export async function POST(req: Request) {
         embeds: [
             {
                 title: "📬 New Portfolio Message",
-                color: 0x3b82f6,
+                color: 0x8b5cf6,
                 fields: [
                     { name: "Name", value: name, inline: true },
                     { name: "Email", value: email, inline: true },

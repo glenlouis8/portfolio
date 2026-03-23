@@ -60,7 +60,7 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
                             className={cn(
                                 "px-5 py-2 rounded-full text-xs font-black uppercase tracking-widest border transition-all duration-300",
                                 activeFilter === filter
-                                    ? "bg-primary-500 text-black border-primary-500 shadow-[0_0_20px_rgba(59,130,246,0.4)]"
+                                    ? "bg-primary-500 text-black border-primary-500 shadow-[0_0_20px_rgba(139,92,246,0.4)]"
                                     : "border-white/10 text-slate-400 hover:text-white hover:border-white/20 glass"
                             )}
                         >

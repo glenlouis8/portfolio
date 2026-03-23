@@ -38,7 +38,7 @@ export default function NotFound() {
                     >
                         <Link
                             href="/"
-                            className="inline-flex items-center gap-3 px-8 py-4 bg-primary-500 text-black font-black uppercase tracking-widest rounded-2xl hover:bg-white transition-all duration-300 transform hover:scale-105 shadow-[0_0_30px_rgba(59,130,246,0.4)]"
+                            className="inline-flex items-center gap-3 px-8 py-4 bg-primary-500 text-black font-black uppercase tracking-widest rounded-2xl hover:bg-white transition-all duration-300 transform hover:scale-105 shadow-[0_0_30px_rgba(139,92,246,0.4)]"
                         >
                             <ArrowLeft size={18} />
                             Back to Home

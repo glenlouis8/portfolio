@@ -234,7 +234,7 @@ export function ChatWidget() {
                 transition={{ delay: 2.5, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => setOpen((o) => !o)}
                 aria-label="Open AI chat assistant"
-                className="fixed bottom-5 right-5 z-[800] w-14 h-14 rounded-full bg-primary-500 text-black flex items-center justify-center shadow-[0_0_30px_rgba(59,130,246,0.4)] hover:bg-white hover:scale-110 transition-all duration-300"
+                className="fixed bottom-5 right-5 z-[800] w-14 h-14 rounded-full bg-primary-500 text-black flex items-center justify-center shadow-[0_0_30px_rgba(139,92,246,0.4)] hover:bg-white hover:scale-110 transition-all duration-300"
             >
                 <AnimatePresence mode="wait">
                     {open ? (

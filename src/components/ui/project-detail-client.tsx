@@ -37,7 +37,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
 
             {/* Scroll Progress Bar */}
             <motion.div
-                className="fixed top-0 left-0 right-0 h-1 bg-primary-500 origin-left z-[60] shadow-[0_0_15px_rgba(59,130,246,0.5)]"
+                className="fixed top-0 left-0 right-0 h-1 bg-primary-500 origin-left z-[60] shadow-[0_0_15px_rgba(139,92,246,0.5)]"
                 style={{ scaleX }}
             />
 

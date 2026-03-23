@@ -61,7 +61,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
                         width: 500,
                         height: 500,
                         borderRadius: "50%",
-                        background: "rgba(59,130,246,0.08)",
+                        background: "rgba(139,92,246,0.08)",
                         filter: "blur(80px)",
                     }}
                 />
@@ -74,7 +74,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
                         top: 0,
                         bottom: 0,
                         width: 4,
-                        background: "linear-gradient(to bottom, #3b82f6, #F57F17)",
+                        background: "linear-gradient(to bottom, #8b5cf6, #22d3ee)",
                     }}
                 />
 
@@ -84,7 +84,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
                         style={{
                             fontSize: 13,
                             fontWeight: 900,
-                            color: "#3b82f6",
+                            color: "#8b5cf6",
                             letterSpacing: "0.3em",
                             textTransform: "uppercase",
                         }}
@@ -97,7 +97,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
                                 fontSize: 11,
                                 fontWeight: 900,
                                 color: "#000",
-                                background: "#3b82f6",
+                                background: "#8b5cf6",
                                 padding: "4px 14px",
                                 borderRadius: 100,
                                 letterSpacing: "0.2em",
@@ -154,8 +154,8 @@ export default async function Image({ params }: { params: Promise<{ id: string }
                                 style={{
                                     fontSize: 11,
                                     fontWeight: 700,
-                                    color: "#60a5fa",
-                                    border: "1px solid rgba(59,130,246,0.3)",
+                                    color: "#a78bfa",
+                                    border: "1px solid rgba(139,92,246,0.3)",
                                     padding: "5px 12px",
                                     borderRadius: 8,
                                     letterSpacing: "0.1em",

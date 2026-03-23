@@ -87,7 +87,7 @@ export function HeroSection({ data }: HeroSectionProps) {
     const spotBg = useTransform(
         [smoothX, smoothY],
         ([x, y]: number[]) =>
-            `radial-gradient(700px circle at ${x * 100}% ${y * 100}%, rgba(59,130,246,0.07), transparent 70%)`
+            `radial-gradient(700px circle at ${x * 100}% ${y * 100}%, rgba(139,92,246,0.07), transparent 70%)`
     );
 
     useEffect(() => {

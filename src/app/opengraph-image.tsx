@@ -41,7 +41,7 @@ export default async function Image() {
                     }}
                 />
 
-                {/* Blue glow */}
+                {/* Violet glow */}
                 <div
                     style={{
                         position: "absolute",
@@ -50,11 +50,11 @@ export default async function Image() {
                         width: 600,
                         height: 600,
                         borderRadius: "50%",
-                        background: "rgba(59,130,246,0.07)",
+                        background: "rgba(139,92,246,0.07)",
                         filter: "blur(100px)",
                     }}
                 />
-                {/* Orange glow */}
+                {/* Cyan glow */}
                 <div
                     style={{
                         position: "absolute",
@@ -63,7 +63,7 @@ export default async function Image() {
                         width: 400,
                         height: 400,
                         borderRadius: "50%",
-                        background: "rgba(245,127,23,0.06)",
+                        background: "rgba(34,211,238,0.06)",
                         filter: "blur(80px)",
                     }}
                 />
@@ -76,7 +76,7 @@ export default async function Image() {
                         top: 0,
                         bottom: 0,
                         width: 4,
-                        background: "linear-gradient(to bottom, #3b82f6, #F57F17)",
+                        background: "linear-gradient(to bottom, #8b5cf6, #22d3ee)",
                     }}
                 />
 
@@ -123,7 +123,7 @@ export default async function Image() {
                         marginBottom: 32,
                     }}
                 >
-                    <span style={{ color: "#3b82f6" }}>MARIAN</span>
+                    <span style={{ color: "#8b5cf6" }}>MARIAN</span>
                     {"\n"}GLEN LOUIS
                 </div>
 

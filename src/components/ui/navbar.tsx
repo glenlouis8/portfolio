@@ -177,7 +177,7 @@ export function Navbar() {
                         <Magnetic>
                             <Link
                                 href="/#contact"
-                                className="px-6 py-2 rounded-full bg-primary-500 text-black font-black text-sm uppercase tracking-wider hover:bg-white transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(59,130,246,0.5)]"
+                                className="px-6 py-2 rounded-full bg-primary-500 text-black font-black text-sm uppercase tracking-wider hover:bg-white transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(139,92,246,0.5)]"
                             >
                                 Let&apos;s Talk
                             </Link>
@@ -287,7 +287,7 @@ export function Navbar() {
                         >
                             <Link
                                 href="/#contact"
-                                className="w-full text-center px-6 py-4 rounded-full bg-primary-500 text-black font-black text-sm uppercase tracking-wider hover:bg-white transition-all duration-300 shadow-[0_0_20px_rgba(59,130,246,0.5)]"
+                                className="w-full text-center px-6 py-4 rounded-full bg-primary-500 text-black font-black text-sm uppercase tracking-wider hover:bg-white transition-all duration-300 shadow-[0_0_20px_rgba(139,92,246,0.5)]"
                                 onClick={() => setMobileMenuOpen(false)}
                             >
                                 Let&apos;s Talk

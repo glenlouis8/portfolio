@@ -64,7 +64,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                         className="absolute inset-[-60%] origin-center spin-border"
                         style={{
                             background:
-                                "conic-gradient(from 0deg, transparent 0%, rgba(59,130,246,0.5) 15%, rgba(59,130,246,0.15) 25%, transparent 40%, rgba(245,127,23,0.3) 60%, transparent 75%)",
+                                "conic-gradient(from 0deg, transparent 0%, rgba(139,92,246,0.5) 15%, rgba(139,92,246,0.15) 25%, transparent 40%, rgba(34,211,238,0.3) 60%, transparent 75%)",
                         }}
                     />
                 </div>
@@ -128,7 +128,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                     <motion.div
                         initial={{ x: -20, opacity: 0 }}
                         whileInView={{ x: 0, opacity: 1 }}
-                        className="absolute top-8 left-8 px-5 py-2 bg-primary-500 text-black font-black text-[10px] uppercase tracking-[0.2em] rounded-full shadow-[0_0_30px_rgba(59,130,246,0.6)] z-20"
+                        className="absolute top-8 left-8 px-5 py-2 bg-primary-500 text-black font-black text-[10px] uppercase tracking-[0.2em] rounded-full shadow-[0_0_30px_rgba(139,92,246,0.6)] z-20"
                     >
                         Featured Project
                     </motion.div>
