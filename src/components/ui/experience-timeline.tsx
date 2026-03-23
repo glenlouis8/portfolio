@@ -2,18 +2,11 @@
 
 import { motion } from "framer-motion";
 import { PortfolioData } from "@/types";
-import { BentoGrid, BentoGridItem } from "./bento-grid";
 import { Briefcase, Calendar, Building2 } from "lucide-react";
 
 interface ExperienceProps {
     data: PortfolioData["experience"];
 }
-
-const Skeleton = ({ children }: { children: React.ReactNode }) => (
-    <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-neutral-900 to-neutral-800 border border-white/5 p-4">
-        {children}
-    </div>
-);
 
 export function ExperienceTimeline({ data }: ExperienceProps) {
     return (

@@ -158,6 +158,7 @@ export function Navbar() {
                             <Link
                                 href="https://github.com/glenlouis8"
                                 target="_blank"
+                                aria-label="GitHub profile"
                                 className="p-2 text-slate-400 hover:text-white transition-colors"
                             >
                                 <Github size={20} />
@@ -167,6 +168,7 @@ export function Navbar() {
                             <Link
                                 href="https://linkedin.com/in/marian-glen-louis"
                                 target="_blank"
+                                aria-label="LinkedIn profile"
                                 className="p-2 text-slate-400 hover:text-white transition-colors"
                             >
                                 <Linkedin size={20} />
@@ -294,6 +296,7 @@ export function Navbar() {
                                 <Link
                                     href="https://github.com/glenlouis8"
                                     target="_blank"
+                                    aria-label="GitHub profile"
                                     className="text-slate-400 hover:text-white transition-colors"
                                 >
                                     <Github size={24} />
@@ -301,12 +304,14 @@ export function Navbar() {
                                 <Link
                                     href="https://linkedin.com/in/marian-glen-louis"
                                     target="_blank"
+                                    aria-label="LinkedIn profile"
                                     className="text-slate-400 hover:text-white transition-colors"
                                 >
                                     <Linkedin size={24} />
                                 </Link>
                                 <Link
                                     href="mailto:glen.louis08@gmail.com"
+                                    aria-label="Send email"
                                     className="text-slate-400 hover:text-white transition-colors"
                                 >
                                     <Mail size={24} />

@@ -1,7 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { PortfolioData } from "@/types";
 import { ProjectCard } from "./project-card";
+import { motion, AnimatePresence } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 interface ProjectsSectionProps {
     data: PortfolioData["projects"];
@@ -13,8 +16,17 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
         return categoryOrder.indexOf(a) - categoryOrder.indexOf(b);
     });
 
-    const groupedProjects = categories.reduce((acc, category) => {
-        acc[category] = data
+    const [activeFilter, setActiveFilter] = useState<string>("All");
+    const filters = ["All", ...categories];
+
+    const filteredProjects = activeFilter === "All"
+        ? data
+        : data.filter((p) => p.category === activeFilter);
+
+    // Group filtered projects by category for display
+    const visibleCategories = activeFilter === "All" ? categories : [activeFilter];
+    const groupedProjects = visibleCategories.reduce((acc, category) => {
+        acc[category] = filteredProjects
             .filter((p) => p.category === category)
             .sort((a, b) => {
                 if (a.isMain && !b.isMain) return -1;
@@ -27,7 +39,7 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
     return (
         <section id="projects" className="py-24 relative">
             <div className="container px-6 mx-auto">
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
                     <div>
                         <h2 className="text-4xl md:text-6xl font-black font-oswald text-white uppercase tracking-tighter mb-4">
                             Technical <span className="text-primary-500 italic">Work</span>
@@ -39,22 +51,53 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
                     </p>
                 </div>
 
-                <div className="flex flex-col gap-24 max-w-7xl mx-auto">
-                    {categories.map((category) => (
-                        <div key={category} className="flex flex-col gap-12">
-                            <div className="flex items-center gap-4">
-                                <h3 className="text-2xl md:text-3xl font-black font-oswald text-white/40 uppercase tracking-[0.2em]">
-                                    {category}
-                                </h3>
-                                <div className="h-px flex-1 bg-white/5"></div>
-                            </div>
-                            <div className="grid grid-cols-1 gap-16">
-                                {groupedProjects[category].map((project, index) => (
-                                    <ProjectCard key={project.id} project={project} index={index} />
-                                ))}
-                            </div>
-                        </div>
+                {/* Filter Buttons */}
+                <div className="flex flex-wrap gap-3 mb-16">
+                    {filters.map((filter) => (
+                        <button
+                            key={filter}
+                            onClick={() => setActiveFilter(filter)}
+                            className={cn(
+                                "px-5 py-2 rounded-full text-xs font-black uppercase tracking-widest border transition-all duration-300",
+                                activeFilter === filter
+                                    ? "bg-primary-500 text-black border-primary-500 shadow-[0_0_20px_rgba(59,130,246,0.4)]"
+                                    : "border-white/10 text-slate-400 hover:text-white hover:border-white/20 glass"
+                            )}
+                        >
+                            {filter}
+                        </button>
                     ))}
+                </div>
+
+                <div className="flex flex-col gap-24 max-w-7xl mx-auto">
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={activeFilter}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -20 }}
+                            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                            className="flex flex-col gap-24"
+                        >
+                            {visibleCategories.map((category) => (
+                                groupedProjects[category]?.length > 0 && (
+                                    <div key={category} className="flex flex-col gap-12">
+                                        <div className="flex items-center gap-4">
+                                            <h3 className="text-2xl md:text-3xl font-black font-oswald text-white/40 uppercase tracking-[0.2em]">
+                                                {category}
+                                            </h3>
+                                            <div className="h-px flex-1 bg-white/5"></div>
+                                        </div>
+                                        <div className="grid grid-cols-1 gap-16">
+                                            {groupedProjects[category].map((project, index) => (
+                                                <ProjectCard key={project.id} project={project} index={index} />
+                                            ))}
+                                        </div>
+                                    </div>
+                                )
+                            ))}
+                        </motion.div>
+                    </AnimatePresence>
                 </div>
             </div>
         </section>

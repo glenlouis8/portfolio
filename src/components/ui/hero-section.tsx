@@ -1,11 +1,32 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useInView, animate } from "framer-motion";
 import { ArrowRight, Download, Terminal } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import Magnetic from "./magnetic";
 import { RevealText } from "./reveal-text";
+import { useEffect, useRef } from "react";
+
+function AnimatedCounter({ to, suffix = "" }: { to: number; suffix?: string }) {
+    const ref = useRef<HTMLSpanElement>(null);
+    const motionVal = useMotionValue(0);
+    const isInView = useInView(ref, { once: true });
+
+    useEffect(() => {
+        if (!isInView) return;
+        const controls = animate(motionVal, to, {
+            duration: 2,
+            ease: "easeOut",
+            onUpdate(v) {
+                if (ref.current) ref.current.textContent = Math.round(v) + suffix;
+            },
+        });
+        return controls.stop;
+    }, [isInView, motionVal, to, suffix]);
+
+    return <span ref={ref}>0{suffix}</span>;
+}
 
 
 
@@ -189,6 +210,28 @@ export function HeroSection({ data }: HeroSectionProps) {
                         </motion.div>
                     </motion.div>
                 </div>
+
+                {/* Stats Bar */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1, delay: 1.0 }}
+                    className="mt-14 flex flex-wrap justify-center lg:justify-start gap-x-10 gap-y-6"
+                >
+                    {[
+                        { value: 6, suffix: "", label: "Projects" },
+                        { value: 3, suffix: "+", label: "Years Experience" },
+                        { value: 100, suffix: "%", label: "Faithfulness (RAGAS)" },
+                        { value: 85, suffix: "%", label: "Latency Reduction" },
+                    ].map((stat) => (
+                        <div key={stat.label} className="flex flex-col items-center lg:items-start gap-1">
+                            <span className="text-2xl md:text-3xl font-black font-oswald text-white">
+                                <AnimatedCounter to={stat.value} suffix={stat.suffix} />
+                            </span>
+                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">{stat.label}</span>
+                        </div>
+                    ))}
+                </motion.div>
 
                 {/* Tech Banner (Hidden on small mobile) */}
                 <motion.div
