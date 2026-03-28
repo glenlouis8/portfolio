@@ -254,6 +254,19 @@
     ],
     "experience": [
         {
+            "company": "University at Buffalo — Visual Computing Lab",
+            "position": "Volunteer Research Assistant",
+            "location": "Buffalo, NY",
+            "startDate": "Mar 2026",
+            "endDate": "Present",
+            "highlights": [
+                "Conducting applied research on time series trend prediction and root-cause analysis for power industry datasets under Dr. Junsong Yuan (IEEE Fellow, Director — Visual Computing Lab, UB CSE), targeting submission to a reputable conference or journal.",
+                "Designing and benchmarking forecasting pipelines to model temporal patterns in power consumption data, evaluating statistical and ML baselines for predictive accuracy and interpretability of identified trend drivers.",
+                "Collaborating with PhD researcher Ziqing Zhang to structure the data analysis workflow, define evaluation criteria, and build reproducible experiment pipelines for academic publication."
+            ],
+            "logo": "/logos/ub.svg"
+        },
+        {
             "company": "Nissha Medical Technologies",
             "position": "Data Scientist Intern",
             "location": "Buffalo, NY",

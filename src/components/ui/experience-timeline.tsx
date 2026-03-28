@@ -35,7 +35,7 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
                             <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
                                 <div className="flex items-center gap-4">
                                     {job.logo && (
-                                        <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 p-2 flex items-center justify-center overflow-hidden shrink-0 group-hover:border-primary-500/30 transition-colors duration-500">
+                                        <div className="w-16 h-16 rounded-xl bg-white/90 border border-white/10 p-2 flex items-center justify-center overflow-hidden shrink-0 group-hover:border-primary-500/30 transition-colors duration-500">
                                             <img src={job.logo} alt={job.company} className="w-full h-full object-contain" />
                                         </div>
                                     )}
