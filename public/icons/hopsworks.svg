@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Hopsworks hop plant / cluster icon approximation -->
+  <!-- Outer ring of 6 petals + center -->
+  <circle cx="50" cy="50" r="13" fill="#40B581"/>
+  <!-- Top -->
+  <ellipse cx="50" cy="24" rx="10" ry="14" fill="#40B581"/>
+  <!-- Top-right -->
+  <ellipse cx="73" cy="37" rx="10" ry="14" fill="#40B581" transform="rotate(60 73 37)"/>
+  <!-- Bottom-right -->
+  <ellipse cx="73" cy="63" rx="10" ry="14" fill="#40B581" transform="rotate(-60 73 63)"/>
+  <!-- Bottom -->
+  <ellipse cx="50" cy="76" rx="10" ry="14" fill="#40B581"/>
+  <!-- Bottom-left -->
+  <ellipse cx="27" cy="63" rx="10" ry="14" fill="#40B581" transform="rotate(60 27 63)"/>
+  <!-- Top-left -->
+  <ellipse cx="27" cy="37" rx="10" ry="14" fill="#40B581" transform="rotate(-60 27 37)"/>
+</svg>

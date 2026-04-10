@@ -2,109 +2,284 @@
 
 import { motion } from "framer-motion";
 import { PortfolioData } from "@/types";
+import { useState } from "react";
+import Image from "next/image";
 
 interface SkillsProps {
     data: PortfolioData["skills"];
 }
 
-export function SkillsSection({ data }: SkillsProps) {
-    const { categories } = data;
+// Map skill names to Simple Icons slugs + display labels
+const SKILL_META: Record<string, { icon?: string; localIcon?: string; color?: string; label?: string; initials?: string }> = {
+    "Python":                         { icon: "python",           color: "#3776AB", label: "Python" },
+    "Pandas (PyArrow)":               { icon: "pandas",           color: "#150458", label: "Pandas" },
+    "SQL":                            { icon: "postgresql",       color: "#4169E1", label: "SQL" },
+    "LangGraph":                      { initials: "LG",           color: "#1C3A5E", label: "LangGraph" },
+    "LangChain":                      { icon: "langchain",        color: "#1C3A5E", label: "LangChain" },
+    "Agentic RAG":                    { initials: "RAG",          color: "#7c3aed", label: "Agentic RAG" },
+    "Model Context Protocol (MCP)":   { initials: "MCP",          color: "#0891b2", label: "MCP" },
+    "OpenAI GPT-4o":                  { localIcon: "/icons/openai.svg",   color: "#10a37f", label: "GPT-4o" },
+    "Google Gemini":                  { icon: "googlegemini",     color: "#4285F4", label: "Gemini" },
+    "PyTorch":                        { icon: "pytorch",          color: "#EE4C2C", label: "PyTorch" },
+    "YOLOv8":                         { initials: "YOLOv8",       color: "#00FFBE", label: "YOLOv8" },
+    "OpenCV":                         { icon: "opencv",           color: "#5C3EE8", label: "OpenCV" },
+    "Hugging Face":                   { icon: "huggingface",      color: "#FFD21E", label: "Hugging Face" },
+    "LightGBM":                       { initials: "LGBM",         color: "#2ecc71", label: "LightGBM" },
+    "FastAPI":                        { icon: "fastapi",          color: "#009688", label: "FastAPI" },
+    "Streamlit":                      { icon: "streamlit",        color: "#FF4B4B", label: "Streamlit" },
+    "Docker":                         { icon: "docker",           color: "#2496ED", label: "Docker" },
+    "AWS (S3, EC2, IAM, VPC, RDS, Lambda, CloudTrail)": { icon: "amazonwebservices", color: "#FF9900", label: "AWS" },
+    "CloudFormation":                 { icon: "awscloudformation", color: "#FF4F8B", label: "CloudFormation" },
+    "Terraform":                      { icon: "terraform",        color: "#844FBA", label: "Terraform" },
+    "GitHub Actions (CI/CD)":         { icon: "githubactions",    color: "#2088FF", label: "GitHub Actions" },
+    "Qdrant Cloud":                   { icon: "qdrant",           color: "#DC244C", label: "Qdrant" },
+    "Supabase":                       { icon: "supabase",         color: "#3ECF8E", label: "Supabase" },
+    "MLflow":                         { initials: "MLf",          color: "#0194E2", label: "MLflow" },
+    "Pandera":                        { initials: "Pan",          color: "#e5b228", label: "Pandera" },
+    "Prefect":                        { icon: "prefect",          color: "#024DFD", label: "Prefect" },
+    "Hopsworks":                      { localIcon: "/icons/hopsworks.svg", color: "#40B581", label: "Hopsworks" },
+    "Evidently AI":                   { initials: "Evd",          color: "#a855f7", label: "Evidently AI" },
+    "Snowflake":                      { icon: "snowflake",        color: "#29B5E8", label: "Snowflake" },
+    "Scikit-learn":                   { icon: "scikitlearn",      color: "#F7931E", label: "Scikit-learn" },
+    "Anthropic API":                  { icon: "anthropic",        color: "#D4A98A", label: "Anthropic" },
+    "Claude Code":                    { icon: "anthropic",        color: "#D4A98A", label: "Claude" },
+    "OpenAI API":                     { localIcon: "/icons/openai.svg",   color: "#10a37f", label: "OpenAI" },
+    "React":                          { icon: "react",            color: "#61DAFB", label: "React" },
+    "Next.js":                        { icon: "nextdotjs",        color: "#ffffff", label: "Next.js" },
+    "TailwindCSS":                    { icon: "tailwindcss",      color: "#06B6D4", label: "Tailwind" },
+};
+
+// Category groupings for label display
+const CATEGORY_GROUPS = [
+    {
+        label: "AI / Agents",
+        skills: ["Python", "LangGraph", "LangChain", "Agentic RAG", "Model Context Protocol (MCP)", "OpenAI GPT-4o", "Google Gemini", "Anthropic API", "Claude Code", "OpenAI API"],
+    },
+    {
+        label: "ML / Deep Learning",
+        skills: ["PyTorch", "YOLOv8", "OpenCV", "Hugging Face", "LightGBM", "Scikit-learn"],
+    },
+    {
+        label: "Data & Backend",
+        skills: ["Pandas (PyArrow)", "SQL", "FastAPI", "Streamlit", "Supabase", "Snowflake", "Qdrant Cloud"],
+    },
+    {
+        label: "MLOps / Infra",
+        skills: ["Docker", "Terraform", "AWS (S3, EC2, IAM, VPC, RDS, Lambda, CloudTrail)", "CloudFormation", "GitHub Actions (CI/CD)", "MLflow", "Pandera", "Prefect", "Hopsworks", "Evidently AI"],
+    },
+    {
+        label: "Frontend",
+        skills: ["React", "Next.js", "TailwindCSS"],
+    },
+];
+
+function SkillIcon({ skillName }: { skillName: string }) {
+    const meta = SKILL_META[skillName];
+    const [imgError, setImgError] = useState(false);
+
+    if (meta?.localIcon) {
+        return (
+            <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center">
+                <img
+                    src={meta.localIcon}
+                    alt={meta.label ?? skillName}
+                    width={28}
+                    height={28}
+                    className="w-[28px] h-[28px] object-contain"
+                />
+            </div>
+        );
+    }
+
+    if (meta?.icon && !imgError) {
+        return (
+            <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center">
+                <img
+                    src={`https://cdn.simpleicons.org/${meta.icon}/ffffff`}
+                    alt={meta.label ?? skillName}
+                    width={28}
+                    height={28}
+                    className="w-[28px] h-[28px] object-contain"
+                    onError={() => setImgError(true)}
+                />
+            </div>
+        );
+    }
+
+    // Fallback: initials circle
+    const initials = meta?.initials ?? skillName.slice(0, 2).toUpperCase();
+    return (
+        <div
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-black font-mono text-white"
+            style={{ background: `${meta?.color ?? "#334155"}33`, border: `1px solid ${meta?.color ?? "#334155"}55` }}
+        >
+            {initials}
+        </div>
+    );
+}
+
+function SkillBadge({ skillName }: { skillName: string }) {
+    const meta = SKILL_META[skillName] ?? {};
+    const displayLabel = meta.label ?? skillName;
 
     return (
-        <section id="skills" className="py-32 bg-slate-950 relative overflow-hidden border-y border-white/5">
+        <motion.div
+            whileHover={{ y: -2, scale: 1.02 }}
+            transition={{ duration: 0.2 }}
+            className="group flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900/50 border border-white/5 hover:border-white/15 hover:bg-slate-800/60 transition-all duration-300 cursor-default"
+            title={skillName}
+        >
+            <SkillIcon skillName={skillName} />
+            <span className="text-xs font-semibold text-slate-300 group-hover:text-white transition-colors whitespace-nowrap">
+                {displayLabel}
+            </span>
+        </motion.div>
+    );
+}
+
+export function SkillsSection({ data }: SkillsProps) {
+    const [activeGroup, setActiveGroup] = useState<string>("All");
+
+    const filteredGroups = activeGroup === "All"
+        ? CATEGORY_GROUPS
+        : CATEGORY_GROUPS.filter(g => g.label === activeGroup);
+
+    const skillsInView = filteredGroups.flatMap(g =>
+        g.skills.filter(s => data.technical.includes(s))
+    );
+
+    return (
+        <section id="skills" className="py-28 bg-slate-950 relative overflow-hidden border-y border-white/5">
+            {/* Subtle grid */}
             <div className="absolute inset-0 bg-grid-white opacity-20 pointer-events-none" />
 
-            {/* Ambient Background Glows */}
-            <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary-500/10 blur-[120px] rounded-full pointer-events-none" />
-            <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[400px] h-[400px] bg-accent-500/5 blur-[100px] rounded-full pointer-events-none" />
+            {/* Ambient glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-primary-500/5 blur-[140px] rounded-full pointer-events-none" />
 
             <div className="container mx-auto px-6 relative z-10">
-                <div className="text-center mb-20">
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                        whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                        className="inline-flex items-center gap-4 px-6 py-2 rounded-full glass border border-white/10 mb-6"
-                    >
-                        <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary-400">Technical Arsenal</span>
-                    </motion.div>
-                    <motion.h2
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                        className="text-3xl md:text-6xl font-black font-oswald text-white uppercase tracking-tighter"
-                    >
-                        STRATEGIC <span className="text-primary-500 italic">TOOLKIT</span>
-                    </motion.h2>
+                {/* Header */}
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+                    <div>
+                        <motion.p
+                            initial={{ opacity: 0, y: 10 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="text-[11px] font-black uppercase tracking-[0.3em] text-primary-500 mb-3"
+                        >
+                            Technical Arsenal
+                        </motion.p>
+                        <motion.h2
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.1 }}
+                            className="text-4xl md:text-6xl font-black font-oswald text-white uppercase tracking-tighter"
+                        >
+                            Skills &amp; <span className="text-primary-500 italic">Stack</span>
+                        </motion.h2>
+                        <motion.div
+                            initial={{ width: 0 }}
+                            whileInView={{ width: 96 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.3, duration: 0.6 }}
+                            className="h-1.5 bg-primary-500 rounded-full mt-4"
+                        />
+                    </div>
+
                     <motion.p
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        className="mt-6 text-slate-400 max-w-2xl mx-auto font-medium leading-relaxed"
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        viewport={{ once: true }}
+                        className="text-slate-400 max-w-xs text-sm leading-relaxed"
                     >
-                        Four specialized pillars designed for production-grade AI systems,
-                        focusing on autonomous intelligence, robust infrastructure, and data integrity.
+                        {data.technical.length} tools and frameworks used in production AI systems.
                     </motion.p>
                 </div>
 
+                {/* Filter tabs */}
                 <motion.div
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
-                    variants={{
-                        hidden: { opacity: 0 },
-                        visible: {
-                            opacity: 1,
-                            transition: {
-                                staggerChildren: 0.15,
-                                delayChildren: 0.3
-                            }
-                        }
-                    }}
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="flex flex-wrap gap-2 mb-10"
                 >
-                    {categories.map((category, idx) => (
-                        <motion.div
-                            key={category.name}
-                            variants={{
-                                hidden: { opacity: 0, y: 40, scale: 0.95 },
-                                visible: { opacity: 1, y: 0, scale: 1 }
-                            }}
-                            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                            whileHover={{ y: -8 }}
-                            className="group relative h-full"
+                    {["All", ...CATEGORY_GROUPS.map(g => g.label)].map((group) => (
+                        <button
+                            key={group}
+                            onClick={() => setActiveGroup(group)}
+                            className={`px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-widest border transition-all duration-300 ${
+                                activeGroup === group
+                                    ? "bg-primary-500 text-black border-primary-500 shadow-[0_0_15px_rgba(139,92,246,0.35)]"
+                                    : "border-white/10 text-slate-400 hover:text-white hover:border-white/20 glass"
+                            }`}
                         >
-                            <div className="h-full p-8 rounded-[2.5rem] bg-slate-900/40 backdrop-blur-xl border border-white/5 hover:border-primary-500/30 transition-all duration-500 flex flex-col shadow-2xl">
-                                <div className="mb-10">
-                                    <div className="w-14 h-14 rounded-3xl bg-slate-950 border border-white/10 flex items-center justify-center text-primary-500 mb-8 group-hover:bg-primary-500 group-hover:text-black transition-all duration-500 transform group-hover:-rotate-12">
-                                        <span className="font-oswald font-black text-xl">0{idx + 1}</span>
-                                    </div>
-                                    <h3 className="text-2xl font-black font-oswald text-white uppercase tracking-tighter leading-none mb-6">
-                                        {category.name.split(' & ').map((part, i) => (
-                                            <span key={i} className="block">
-                                                {part.trim()} {i === 0 && category.name.includes('&') && <span className="text-primary-500">&</span>}
-                                            </span>
-                                        ))}
-                                    </h3>
-                                </div>
-
-                                <div className="flex flex-wrap gap-2.5 mt-auto">
-                                    {category.items.map((skill) => (
-                                        <motion.span
-                                            key={skill}
-                                            whileHover={{ scale: 1.05, borderColor: "rgba(59, 130, 246, 0.5)", color: "#fff" }}
-                                            className="text-[10px] font-black uppercase tracking-widest text-slate-400 px-4 py-2 rounded-xl bg-slate-950 border border-white/5 transition-all duration-300 cursor-default"
-                                        >
-                                            {skill}
-                                        </motion.span>
-                                    ))}
-                                </div>
-
-                                {/* Hover Glow Accent */}
-                                <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-primary-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-                            </div>
-                        </motion.div>
+                            {group}
+                        </button>
                     ))}
+                </motion.div>
+
+                {/* Skills grid */}
+                {activeGroup === "All" ? (
+                    <div className="flex flex-col gap-10">
+                        {CATEGORY_GROUPS.map((group, gi) => {
+                            const groupSkills = group.skills.filter(s => data.technical.includes(s));
+                            if (!groupSkills.length) return null;
+                            return (
+                                <motion.div
+                                    key={group.label}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, margin: "-60px" }}
+                                    transition={{ delay: gi * 0.07 }}
+                                >
+                                    {/* Category label */}
+                                    <div className="flex items-center gap-3 mb-4">
+                                        <span className="text-[10px] font-black uppercase tracking-[0.25em] text-slate-500">
+                                            {group.label}
+                                        </span>
+                                        <div className="h-px flex-1 bg-white/5" />
+                                    </div>
+
+                                    <div className="flex flex-wrap gap-2">
+                                        {groupSkills.map((skill) => (
+                                            <SkillBadge key={skill} skillName={skill} />
+                                        ))}
+                                    </div>
+                                </motion.div>
+                            );
+                        })}
+                    </div>
+                ) : (
+                    <motion.div
+                        key={activeGroup}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="flex flex-wrap gap-2"
+                    >
+                        {skillsInView.map((skill) => (
+                            <SkillBadge key={skill} skillName={skill} />
+                        ))}
+                    </motion.div>
+                )}
+
+                {/* Total count strip */}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.5 }}
+                    className="mt-14 pt-8 border-t border-white/5 flex items-center justify-between"
+                >
+                    <p className="text-xs text-slate-600 font-mono">
+                        // {data.technical.length} skills · {CATEGORY_GROUPS.length} categories
+                    </p>
+                    <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">
+                            Production Ready
+                        </span>
+                    </div>
                 </motion.div>
             </div>
         </section>

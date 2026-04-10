@@ -24,83 +24,78 @@
         }
     ],
     "skills": {
-        "categories": [
-            {
-                "name": "Agentic AI & Orchestration",
-                "items": [
-                    "LangGraph",
-                    "LangChain",
-                    "Model Context Protocol (MCP)",
-                    "Advanced RAG (CRAG, Self-RAG)",
-                    "Semantic Routing",
-                    "OpenAI GPT-4o",
-                    "Llama 3.3 (Groq)"
-                ]
-            },
-            {
-                "name": "Vision & Deep Learning",
-                "items": [
-                    "PyTorch",
-                    "YOLOv8 & OpenCV",
-                    "Hugging Face Transformers",
-                    "Multimodal Pipelines",
-                    "Computer Vision Intelligence"
-                ]
-            },
-            {
-                "name": "MLOps & Cloud Infrastructure",
-                "items": [
-                    "AWS (S3, EC2, IAM, VPC)",
-                    "Terraform & Docker",
-                    "GitHub Actions (CI/CD)",
-                    "Qdrant Vector Cloud",
-                    "MLflow & DagsHub"
-                ]
-            },
-            {
-                "name": "Data Reliability & Engineering",
-                "items": [
-                    "Snowflake",
-                    "Great Expectations",
-                    "Pandera Data Contracts",
-                    "Evidently AI (Drift/Observability)",
-                    "Prefect Orchestration",
-                    "Python (PyArrow)"
-                ]
-            }
+        "technical": [
+            "Python",
+            "Pandas (PyArrow)",
+            "SQL",
+            "LangGraph",
+            "LangChain",
+            "Agentic RAG",
+            "Model Context Protocol (MCP)",
+            "OpenAI GPT-4o",
+            "Google Gemini",
+            "PyTorch",
+            "YOLOv8",
+            "OpenCV",
+            "Hugging Face",
+            "LightGBM",
+            "FastAPI",
+            "Streamlit",
+            "Docker",
+            "AWS (S3, EC2, IAM, VPC, RDS, Lambda, CloudTrail)",
+            "CloudFormation",
+            "Terraform",
+            "GitHub Actions (CI/CD)",
+            "Qdrant Cloud",
+            "Supabase",
+            "MLflow",
+            "Pandera",
+            "Prefect",
+            "Hopsworks",
+            "Evidently AI",
+            "Snowflake",
+            "Scikit-learn",
+            "Anthropic API",
+            "Claude Code",
+            "OpenAI API",
+            "React",
+            "Next.js",
+            "TailwindCSS"
         ]
     },
     "projects": [
         {
             "id": "p1",
-            "name": "Aegis-Flow: Multi-Agent Cloud Security Orchestrator",
-            "description": "Architected an Autonomous Security Orchestration System (AEGIS-FLOW) using LangGraph, implementing a multi-agent workflow for automated AWS infrastructure auditing and remediation with a human-in-the-loop (HITL) safety gate.",
+            "name": "REMEDI: Agentic AWS Security & Remediation Platform",
+            "description": "A full-stack agentic security platform that scans an AWS account across 8 services, generates a findings report, waits for human approval, auto-remediates every vulnerability, then runs a verification pass — all orchestrated by a 5-stage LangGraph pipeline with 8 parallel specialist sub-agents.",
             "skills": [
                 "LangGraph",
-                "Google Gemini",
-                "AWS (IAM, VPC, EC2, S3, CloudTrail)",
+                "Google Gemini 2.0 Flash",
+                "Model Context Protocol (MCP)",
+                "AWS (IAM, S3, EC2, VPC, RDS, Lambda, CloudTrail)",
                 "Terraform",
-                "MCP",
-                "Next.js",
-                "Python",
-                "Docker",
                 "FastAPI",
+                "Python",
+                "Next.js 15",
                 "TypeScript",
-                "WebSockets"
+                "PostgreSQL",
+                "Docker",
+                "Railway",
+                "Clerk"
             ],
             "highlights": [
-                "Engineered a multi-agent LLM pipeline (LangGraph + Claude Sonnet) that autonomously detects and remediates AWS security misconfigurations with a 100% remediation success rate and post-fix verification pass rate across all completed scans.",
-                "Reduced Mean Time to Detect (TTD) to 34s and Mean Time to Remediate (MTTR) to 83s by designing a stateful agent graph with parallel audit nodes, structured tool dispatch, and a recursion limit guard to prevent runaway inference loops.",
-                "Optimized LLM inference cost to ~$0.04 per full security scan (27K tokens) by engineering targeted system prompts, filtering tool arguments against live MCP schema to eliminate hallucinated parameters, and adding explicit tool-to-action mappings to prevent the model from inventing non-existent function names.",
-                "Implemented a human-in-the-loop safety gate within the agent loop that intercepts the model's remediation plan pre-execution, surfaces structured approval context to operators, and resumes the agent via stdin signal — achieving 100% operator-reviewed fix rate with zero unauthorized automated changes."
+                "Built an agentic AI security scanner that audits 8 AWS services in parallel using LangGraph and 8 concurrent specialist sub-agents (ThreadPoolExecutor), completing full infrastructure audits in under 5 minutes.",
+                "Designed a 5-stage human-in-the-loop pipeline (Orchestrator → Report Generator → Safety Gate → Remediator → Verifier) with LangGraph interrupt checkpoints, ensuring no AWS change is made without explicit operator approval.",
+                "Implemented 21 MCP-compliant AWS security tools (boto3) spanning IAM, S3, EC2, VPC, RDS, Lambda, and CloudTrail, with deterministic regex-based tool dispatch that eliminates LLM hallucination in remediation decisions.",
+                "Mapped 8 CIS AWS Foundations Benchmark controls to automated scan checks with real-time compliance scoring stored in PostgreSQL and visualized in a live dashboard."
             ],
-            "summary": "Architected an Autonomous Security Orchestration System using LangGraph and MCP for automated AWS auditing and remediation. Developed a forensics-driven remediation engine and a real-time observability dashboard with Next.js.",
-            "demoLink": "https://aegis-frontend-4wot3ljcaq-uc.a.run.app",
-            "githubLink": "https://github.com/glenlouis8/ageis-flow",
+            "summary": "A full-stack agentic security platform orchestrated by a 5-stage LangGraph pipeline with 8 parallel specialist sub-agents. Scans an AWS account across 8 services, auto-remediates vulnerabilities after human approval, and verifies fixes — backed by 21 MCP-compliant boto3 tools and a Next.js 15 dashboard.",
+            "demoLink": "",
+            "githubLink": "",
             "isMain": true,
             "image": "/projects/aegis-flow-v3.png",
             "category": "Agentic AI & RAG",
-            "keyOutcome": "Achieved real-time security auditing and automated remediation for AWS environments with a Human-in-the-Loop safety gate."
+            "keyOutcome": "Audits 8 AWS services in parallel in under 5 minutes with zero unauthorized changes via a LangGraph human-in-the-loop safety gate and deterministic MCP tool dispatch."
         },
         {
             "id": "p2",

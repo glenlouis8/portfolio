@@ -11,7 +11,7 @@ export interface PortfolioData {
   };
   education: Education[];
   skills: {
-    categories: SkillCategory[];
+    technical: string[];
   };
   projects: Project[];
   experience: Experience[];
