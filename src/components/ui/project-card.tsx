@@ -102,14 +102,14 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <Link href={`/projects/${project.id}`} data-cursor="project" className="relative w-full md:w-[40%] aspect-[16/10] md:aspect-auto overflow-hidden block">
                 {project.image ? (
                     <motion.div
-                        className="relative w-full h-full scale-[1.2]"
+                        className="relative w-full h-full"
                         style={{ y: yParallax }}
                     >
                         <Image
                             src={project.image}
                             alt={project.name}
                             fill
-                            className="object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105"
+                            className="object-contain scale-[1.2] transition-transform duration-[1.5s] ease-out group-hover:scale-[1.25]"
                             priority={project.isMain}
                         />
                     </motion.div>
@@ -188,7 +188,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-2 text-white/50 font-black text-[10px] md:text-xs uppercase tracking-[0.2em] hover:text-white transition-all duration-300"
                             >
-                                <ExternalLink size={16} className="text-primary-500 md:w-[18px] md:h-[18px]" /> Review
+                                <ExternalLink size={16} className="text-primary-500 md:w-[18px] md:h-[18px]" /> Visit
                             </a>
                         )}
                     </div>
