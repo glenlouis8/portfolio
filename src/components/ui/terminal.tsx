@@ -91,11 +91,8 @@ function processCommand(raw: string): { lines: OutputLine[]; shouldClose?: boole
             return {
                 lines: [
                     { type: "info", content: "TECHNICAL SKILLS:" },
-                    ...data.skills.categories.flatMap((cat) => [
-                        { type: "blank" as LineType, content: "" },
-                        { type: "success" as LineType, content: `  ${cat.name}` },
-                        { type: "output" as LineType, content: "  " + cat.items.join("  ·  ") },
-                    ]),
+                    { type: "blank" as LineType, content: "" },
+                    { type: "output" as LineType, content: "  " + data.skills.technical.join("  ·  ") },
                 ],
             };
 
