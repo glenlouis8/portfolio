@@ -38,7 +38,6 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${oswald.variable} antialiased`}
       >
-        <div className="noise" />
         <Terminal />
         <SmoothScroll>
           {children}
