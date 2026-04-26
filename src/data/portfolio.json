@@ -245,8 +245,8 @@
         "Automated Hub publishing pipeline — injects real eval metrics into model card README before upload, ensuring published numbers always match actual results."
       ],
       "isMain": false,
-      "githubLink": "https://github.com/glenlouis8/llama-3.2-3b-alpaca-qlora",
-      "demoLink": "https://huggingface.co/glen-louis/llama-3.2-3b-alpaca-qlora",
+      "githubLink": "https://github.com/glenlouis8/llama-3.2-3b-sql-qlora",
+      "demoLink": "https://llama-3-2-3b-sql-qlora.vercel.app/",
       "image": "/projects/llama-qlora-4k1.png",
       "category": "Computer Vision & Deep Learning",
       "keyOutcome": "94.6% perplexity drop (35.1 → 1.88) and ROUGE-L 0.909 → 0.986 on SQL generation by fine-tuning only 0.67% of parameters via QLoRA."
@@ -296,7 +296,10 @@
   "certifications": [
     { "name": "Claude 101", "issuer": "Anthropic" },
     { "name": "AI Engineering Core Track", "issuer": "Udemy" },
-    { "name": "AI Engineer Agentic Track: The Complete Agent & MCP Course", "issuer": "Udemy" },
+    {
+      "name": "AI Engineer Agentic Track: The Complete Agent & MCP Course",
+      "issuer": "Udemy"
+    },
     { "name": "Machine Learning A-Z: Hands-On Python & R", "issuer": "Udemy" }
   ]
 }
