@@ -15,7 +15,7 @@ export interface PortfolioData {
   };
   projects: Project[];
   experience: Experience[];
-  certifications: string[];
+  certifications: Certification[];
 }
 
 export interface Education {
@@ -48,6 +48,11 @@ export interface Experience {
   endDate: string;
   highlights: string[];
   logo?: string;
+}
+
+export interface Certification {
+  name: string;
+  issuer: string;
 }
 
 export interface SkillCategory {

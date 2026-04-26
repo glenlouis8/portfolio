@@ -75,12 +75,17 @@ export function EducationSection({ data, certifications }: EducationProps) {
                                     className="p-6 rounded-2xl glass-card group hover:bg-slate-900/60 transition-all duration-300"
                                 >
                                     <div className="flex items-center gap-4">
-                                        <div className="w-10 h-10 rounded-xl bg-accent-500/10 flex items-center justify-center text-accent-500 group-hover:bg-accent-500 group-hover:text-black transition-colors">
+                                        <div className="w-10 h-10 shrink-0 rounded-xl bg-accent-500/10 flex items-center justify-center text-accent-500 group-hover:bg-accent-500 group-hover:text-black transition-colors">
                                             <ShieldCheck size={20} />
                                         </div>
-                                        <p className="text-slate-300 font-bold text-sm tracking-wide group-hover:text-white transition-colors">
-                                            {cert}
-                                        </p>
+                                        <div>
+                                            <p className="text-slate-300 font-bold text-sm tracking-wide group-hover:text-white transition-colors leading-snug">
+                                                {cert.name}
+                                            </p>
+                                            <p className="text-accent-500/70 text-xs font-semibold uppercase tracking-widest mt-1">
+                                                {cert.issuer}
+                                            </p>
+                                        </div>
                                     </div>
                                 </motion.div>
                             ))}

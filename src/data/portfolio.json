@@ -91,7 +91,7 @@
       ],
       "summary": "A full-stack agentic security platform orchestrated by a 5-stage LangGraph pipeline with 8 parallel specialist sub-agents. Scans an AWS account across 8 services, auto-remediates vulnerabilities after human approval, and verifies fixes — backed by 21 MCP-compliant boto3 tools and a Next.js 15 dashboard.",
       "demoLink": "https://remedi-kohl-seven.vercel.app/",
-      "githubLink": "",
+      "githubLink": "https://github.com/glenlouis8/remedi",
       "isMain": true,
       "image": "/projects/remedi.jpeg",
       "category": "Agentic AI & RAG",
@@ -215,36 +215,41 @@
       "isMain": true,
       "demoLink": "https://bike-taxi.vercel.app",
       "githubLink": "https://github.com/glenlouis8/bike_Taxi",
-      "image": "/projects/citibike-forecaster-4k.png",
+      "image": "/projects/citibike-forecaster-4k-1.png",
       "category": "MLOps & Infrastructure",
       "keyOutcome": "Engineered a high-precision recursive forecasting engine with automated drift detection and Champion/Challenger model promotion."
     },
     {
       "id": "p13",
-      "name": "llama-3.2-3b-alpaca-qlora",
-      "description": "QLoRA fine-tune of Llama-3.2-3B-Instruct on 52K instruction examples with an end-to-end training, evaluation, and HuggingFace Hub deployment pipeline.",
+      "name": "llama-3.2-3b-sql-qlora",
+      "description": "QLoRA fine-tune of Llama-3.2-3B on 19K+ SQL samples with end-to-end training, evaluation, vLLM inference server, and automated HuggingFace Hub deployment pipeline.",
       "skills": [
         "QLoRA",
         "LoRA (PEFT)",
         "Llama-3.2",
         "BitsAndBytes",
         "SFTTrainer",
+        "vLLM",
+        "Modal",
         "PyTorch",
+        "Next.js",
         "Hugging Face",
         "HuggingFace Hub"
       ],
       "highlights": [
-        "Fine-tuned Llama-3.2-3B-Instruct on 52K Alpaca instruction examples via **QLoRA** (4-bit NF4 + double quantization, **LoRA** r=16 α=32 across all 7 attention/MLP projections), reducing perplexity **81.3%** (25.84→4.82) and improving ROUGE-L **+36.3%** (0.259→0.353) on a 2,601-example held-out split.",
-        "Reduced GPU memory **~40%** by combining 4-bit NF4 double quantization (~0.4 bits/param savings via nested quant), gradient checkpointing, and paged **AdamW-8bit** — fine-tuning only **20M of 3B parameters (0.67%)** on a single 24GB RTX 4090 in ~2.5 hours.",
-        "Implemented correct SFT loss masking by applying the model's native chat template via **apply_chat_template** and routing through **SFTTrainer**'s formatting_func, ensuring causal LM loss is computed only over assistant tokens — a common pitfall in instruction tuning pipelines.",
-        "Built an end-to-end MLOps pipeline with deterministic before/after evaluation (shared seed=42 split across train/eval scripts, perplexity via teacher-forcing + ROUGE-L via greedy decoding), versioned JSON result artifacts, and automated **HuggingFace Hub** deployment with real eval numbers injected into the model card."
+        "Fine-tuned Llama-3.2-3B on 19,000+ SQL samples via **QLoRA** (4-bit NF4), achieving a **94.6% perplexity drop** (35.1 → 1.88) while training only **0.67% of model weights (~20M of 3B params)**.",
+        "ROUGE-L improved **0.909 → 0.986** on a 200-sample held-out test, indicating near-exact SQL query generation vs. ground truth.",
+        "Designed reproducible eval harness with locked data split (seed=42) ensuring identical train/eval sets across all runs; stored before/after results as versioned JSON artifacts.",
+        "Built full inference stack: CLI tool with interactive REPL, base model comparison mode, and remote adapter loading from HuggingFace Hub.",
+        "Deployed production inference server on **Modal** using **vLLM** for optimized throughput; built **Next.js** frontend for live query generation demos.",
+        "Automated Hub publishing pipeline — injects real eval metrics into model card README before upload, ensuring published numbers always match actual results."
       ],
       "isMain": false,
       "githubLink": "https://github.com/glenlouis8/llama-3.2-3b-alpaca-qlora",
       "demoLink": "https://huggingface.co/glen-louis/llama-3.2-3b-alpaca-qlora",
-      "image": "/projects/llama-qlora-4k.png",
+      "image": "/projects/llama-qlora-4k1.png",
       "category": "Computer Vision & Deep Learning",
-      "keyOutcome": "Reduced perplexity by 81.3% (25.84→4.82) and improved ROUGE-L by 36.3% by fine-tuning only 0.67% of parameters via QLoRA on a single 24GB GPU."
+      "keyOutcome": "94.6% perplexity drop (35.1 → 1.88) and ROUGE-L 0.909 → 0.986 on SQL generation by fine-tuning only 0.67% of parameters via QLoRA."
     }
   ],
   "experience": [
@@ -289,8 +294,9 @@
     }
   ],
   "certifications": [
-    "AI Engineering Core Track - Udemy",
-    "AI Engineer Agentic Track: The Complete Agent & MCP Course - Udemy",
-    "Machine Learning A-Z: Hands-On Python & R — Udemy"
+    { "name": "Claude 101", "issuer": "Anthropic" },
+    { "name": "AI Engineering Core Track", "issuer": "Udemy" },
+    { "name": "AI Engineer Agentic Track: The Complete Agent & MCP Course", "issuer": "Udemy" },
+    { "name": "Machine Learning A-Z: Hands-On Python & R", "issuer": "Udemy" }
   ]
 }

@@ -10,8 +10,8 @@ type Message = { role: "user" | "assistant"; content: string };
 const GREETING = "Hi! I'm Glen's AI. Ask me anything about his projects, experience, or skills.";
 
 const SUGGESTIONS = [
-    "Tell me about Aegis-Flow",
-    "What are Glen's skills?",
+    "Tell me about REMEDI",
+    "What are Glen's top AI projects?",
     "Is Glen available for work?",
 ];
 
