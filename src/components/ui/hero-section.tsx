@@ -261,6 +261,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                                     className="object-cover z-20"
                                     priority
                                 />
+                                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(8,8,20,0.8)_100%)] z-30 pointer-events-none" />
                             </div>
                             <div className="absolute -inset-[2px] bg-gradient-to-tr from-primary-500/40 via-transparent to-accent-500/40 opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
                         </div>

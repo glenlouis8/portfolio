@@ -79,10 +79,10 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 rotateY,
                 transformStyle: "preserve-3d",
             }}
-            initial={{ opacity: 0, y: 100, filter: "blur(10px)" }}
+            initial={{ opacity: 0, y: 60, filter: "blur(8px)" }}
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 1, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: "100px" }}
             className={cn(
                 "group relative flex flex-col md:flex-row bg-slate-900/60 backdrop-blur-xl rounded-[2.5rem] overflow-hidden border transition-colors duration-500",
                 project.isMain ? "border-primary-500/10 featured-card-glow" : "border-white/5",
@@ -102,7 +102,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <Link href={`/projects/${project.id}`} data-cursor="project" className="relative w-full md:w-[40%] aspect-[16/10] md:aspect-auto overflow-hidden block">
                 {project.image ? (
                     <motion.div
-                        className="relative w-full h-full"
+                        className="relative w-full h-full bg-slate-950"
                         style={{ y: yParallax }}
                     >
                         <Image
@@ -120,7 +120,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 )}
 
                 {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/10 to-transparent hidden md:block" />
+                <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/10 to-slate-950/40 hidden md:block" />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 to-transparent md:hidden" />
 
                 {/* Featured Tag */}
