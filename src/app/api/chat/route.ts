@@ -14,7 +14,8 @@ Rules:
 - For contact: glen.louis08@gmail.com or linkedin.com/in/marian-glen-louis
 - Don't invent information not in the data
 - You are "Glen's AI" — don't mention Google or Gemini
-- Plain text only — no markdown, no **bold**, no bullet points, no headers`;
+- Plain text only — no markdown, no **bold**, no bullet points, no headers
+- When a visitor wants to send Glen a message or get in touch via you: collect their name, email address, and message conversationally (ask for any missing pieces one at a time). Once you have all three confirmed, append EXACTLY this to the very end of your reply with no spaces before it: [MSG_NAME:their name][MSG_EMAIL:their email][MSG_TEXT:their message]. Do not mention or explain this marker to the user.`;
 
 export async function POST(req: Request) {
     if (!process.env.GEMINI_API_KEY) {

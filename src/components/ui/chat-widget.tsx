@@ -12,7 +12,7 @@ const GREETING = "Hi! I'm Glen's AI. Ask me anything about his projects, experie
 const SUGGESTIONS = [
     "Tell me about REMEDI",
     "What are Glen's top AI projects?",
-    "Is Glen available for work?",
+    "Send Glen a message",
 ];
 
 export function ChatWidget() {
@@ -72,14 +72,56 @@ export function ChatWidget() {
             setLoading(false);
             setMessages((m) => [...m, { role: "assistant", content: "" }]);
 
+            let fullContent = "";
             while (true) {
                 const { done, value } = await reader.read();
                 if (done) break;
                 const chunk = decoder.decode(value);
+                fullContent += chunk;
                 setMessages((m) => {
                     const last = m[m.length - 1];
                     return [...m.slice(0, -1), { ...last, content: last.content + chunk }];
                 });
+            }
+
+            // Parse contact markers after stream completes
+            const nameMatch = fullContent.match(/\[MSG_NAME:([^\]]+)\]/);
+            const emailMatch = fullContent.match(/\[MSG_EMAIL:([^\]]+)\]/);
+            const textMatch = fullContent.match(/\[MSG_TEXT:([^\]]+)\]/);
+
+            if (nameMatch && emailMatch && textMatch) {
+                const cleanContent = fullContent
+                    .replace(/\[MSG_NAME:[^\]]+\]/, "")
+                    .replace(/\[MSG_EMAIL:[^\]]+\]/, "")
+                    .replace(/\[MSG_TEXT:[^\]]+\]/, "")
+                    .trim();
+                setMessages((m) => [...m.slice(0, -1), { role: "assistant", content: cleanContent }]);
+
+                try {
+                    const contactRes = await fetch("/api/contact", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            name: nameMatch[1],
+                            email: emailMatch[1],
+                            message: textMatch[1],
+                        }),
+                    });
+                    setMessages((m) => [
+                        ...m,
+                        {
+                            role: "assistant",
+                            content: contactRes.ok
+                                ? "✓ Message sent! Glen will get back to you soon."
+                                : "Couldn't send — reach Glen directly at glen.louis08@gmail.com",
+                        },
+                    ]);
+                } catch {
+                    setMessages((m) => [
+                        ...m,
+                        { role: "assistant", content: "Couldn't send — reach Glen directly at glen.louis08@gmail.com" },
+                    ]);
+                }
             }
         } catch {
             setLoading(false);
