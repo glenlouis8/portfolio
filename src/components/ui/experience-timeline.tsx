@@ -4,6 +4,13 @@ import { motion } from "framer-motion";
 import { PortfolioData } from "@/types";
 import { Briefcase, Calendar, Building2 } from "lucide-react";
 
+function renderBold(text: string) {
+    const parts = text.split(/\*\*(.*?)\*\*/g);
+    return parts.map((part, i) =>
+        i % 2 === 1 ? <strong key={i} className="text-white font-bold">{part}</strong> : part
+    );
+}
+
 interface ExperienceProps {
     data: PortfolioData["experience"];
 }
@@ -62,7 +69,7 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
                             <div className="space-y-6">
                                 {job.highlights.map((h, idx) => (
                                     <p key={idx} className="text-slate-300 leading-relaxed font-normal tracking-wide opacity-90">
-                                        {h}
+                                        {renderBold(h)}
                                     </p>
                                 ))}
                             </div>

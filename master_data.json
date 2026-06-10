@@ -1,0 +1,299 @@
+{
+  "basics": {
+    "name": "Marian Glen Louis",
+    "email": "glen.louis08@gmail.com",
+    "phone": "716-709-1834",
+    "linkedin": "linkedin.com/in/marian-glen-louis",
+    "github": "github.com/glenlouis08",
+    "portfolio": "glen-louis.vercel.app",
+    "location": "Buffalo, NY"
+  },
+  "education": [
+    {
+      "institution": "University at Buffalo, SUNY",
+      "area": "Data Science",
+      "studyType": "Master of Science",
+      "endDate": "Dec 2025"
+    },
+    {
+      "institution": "Visvesvaraya Technological University",
+      "area": "Electronics & Communication",
+      "studyType": "Bachelor of Technology",
+      "endDate": "June 2022"
+    }
+  ],
+  "skills": {
+    "technical": [
+      "Python",
+      "Pandas (PyArrow)",
+      "SQL",
+      "LangGraph",
+      "LangChain",
+      "Agentic RAG",
+      "Model Context Protocol (MCP)",
+      "OpenAI GPT-4o",
+      "Google Gemini",
+      "PyTorch",
+      "YOLOv8",
+      "OpenCV",
+      "Hugging Face",
+      "LightGBM",
+      "FastAPI",
+      "Streamlit",
+      "Docker",
+      "AWS (S3, EC2, IAM, VPC, RDS, Lambda, CloudTrail)",
+      "CloudFormation",
+      "Terraform",
+      "GitHub Actions (CI/CD)",
+      "Qdrant Cloud",
+      "Supabase",
+      "MLflow",
+      "Pandera",
+      "Prefect",
+      "Hopsworks",
+      "Evidently AI",
+      "Snowflake",
+      "Scikit-learn",
+      "Anthropic API",
+      "Claude Code",
+      "LangSmith",
+      "OpenAI API",
+      "React",
+      "Next.js",
+      "TailwindCSS"
+    ]
+  },
+  "projects": [
+    {
+      "id": "p1",
+      "name": "Remedi: Agentic AWS Security Scanner & Auto-Remediator",
+      "description": "A full-stack agentic security platform that scans an AWS account across 8 services, generates a findings report, waits for human approval, auto-remediates every vulnerability, then runs a verification pass — all orchestrated by a 5-stage LangGraph pipeline with 8 parallel specialist sub-agents.",
+      "skills": [
+        "LangGraph",
+        "Google Gemini",
+        "AWS (IAM, S3, EC2, VPC, RDS, Lambda, CloudTrail)",
+        "Model Context Protocol (MCP)",
+        "Next.js",
+        "FastAPI",
+        "Python",
+        "PostgreSQL",
+        "Terraform",
+        "CloudFormation",
+        "TypeScript"
+      ],
+      "highlights": [
+        "Architected 8-parallel-agent orchestration layer using **LangGraph** and **ThreadPoolExecutor** — spawning one specialist sub-agent per AWS service (IAM, S3, EC2, VPC, RDS, Lambda, CloudTrail, Security Groups) with isolated tool sets and LLM loops; parallel execution cuts scan time **~8x** vs. sequential.",
+        "Implemented 5-stage interrupt-based state machine (Orchestrator → Report Generator → Safety Gate → Remediator → Verifier) with **LangGraph's `interrupt_before`** checkpoint — zero AWS changes execute without explicit operator approval; agent auto-remediates **100% of detected vulnerabilities** after single sign-off.",
+        "Engineered custom **MCP server** subprocess (JSON-RPC over stdio) isolating all boto3 calls from LangGraph; background asyncio event loop bridges async MCP protocol to synchronous **LangGraph ToolNode** — prevents event-loop conflicts across 8 concurrent agent threads.",
+        "Built real-time streaming dashboard — **Next.js** frontend consumes **StreamingResponse** events, parsing `[SCAN]` / `[EXEC]` / `[ACTION_REQUIRED]` tokens across 5 distinct UI states for live scan progress.",
+        "Implemented 3-layer credential security: **Fernet** encryption at rest, 30-min inactivity purge (background thread, 5-min sweep interval), explicit wipe on sign-out — zero plaintext credentials touch disk.",
+        "Mapped **8 CIS AWS Foundations Benchmark controls** to automated scan checks with per-control pass/fail and aggregate compliance scoring stored in **PostgreSQL**; reduced per-scan LLM cost to ~$0.02 using **Gemini 2.0 Flash**.",
+        "Built multi-tenant SaaS with **Clerk JWT** (RS256, JWKS-cached) auth, per-user encrypted credentials in **PostgreSQL**, and 3-concurrent-scan cap — deployed on **Railway**.",
+        "Wrote Pytest suite across 3 test files: boto3 remediators with **moto `@mock_aws`**, Fernet encryption roundtrips, and regex parser correctness against live report format.",
+        "Provisioned infrastructure-as-code test environment via **Terraform** (8 deliberately vulnerable AWS resources for end-to-end validation) and **CloudFormation** least-privilege IAM template for production deployments."
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "AuditAI: Agentic RAG Compliance Engine",
+      "description": "A production agentic compliance engine using LangGraph and Corrective RAG (CRAG) to audit organizational policies against 4 major cybersecurity frameworks simultaneously: NIST CSF 2.0, NIST SP 800-53 Rev 5, ISO 27001:2022, and SOC 2 Trust Services Criteria.",
+      "skills": [
+        "LangGraph",
+        "LangChain",
+        "Google Gemini API",
+        "Google Gemini Embeddings",
+        "Corrective RAG (CRAG)",
+        "Semantic Routing",
+        "Semantic Cache",
+        "FastAPI",
+        "Server-Sent Events (SSE)",
+        "Qdrant Cloud",
+        "RAGAS",
+        "asyncio",
+        "ThreadPoolExecutor",
+        "Render.com",
+        "Vercel",
+        "Docker",
+        "docker-compose",
+        "NIST CSF 2.0",
+        "NIST SP 800-53",
+        "ISO 27001:2022",
+        "SOC 2"
+      ],
+      "highlights": [
+        "Engineered Corrective RAG pipeline using **LangGraph** state machine with LLM-as-judge document grading and autonomous query reformulation loop (up to 3 retries before fallback), auditing policies simultaneously against **NIST CSF 2.0**, **NIST SP 800-53**, **ISO 27001:2022**, and **SOC 2**.",
+        "Parallelized retrieval across all 4 framework indexes via **ThreadPoolExecutor** and document grading via **asyncio.gather** — worst-case grading latency equals 1 LLM call regardless of chunk count; equal framework representation guaranteed.",
+        "Built semantic cache in second **Qdrant Cloud** collection at cosine similarity threshold 0.93 — near-duplicate queries skip the full graph, delivering near-instant response at zero LLM cost.",
+        "Implemented intent-based semantic router classifying conversational vs. compliance queries before vector store access, bypassing retrieval on non-compliance traffic and reducing unnecessary LLM calls by **~40%**.",
+        "Streamed token-by-token responses via **FastAPI** SSE (NDJSON), filtering internal grader/rewriter signals from user-facing output using `langgraph_node` metadata — users see answers build word-by-word.",
+        "Engineered page-level citation system linking every answer to exact source document and page number from official PDFs — zero phantom citations via 6-pattern refusal-phrase detection on low-confidence generations.",
+        "Built automated **RAGAS** evaluation harness across 33 adversarial questions spanning all 4 frameworks — Faithfulness **96.7%**, Context Recall **100%**, Context Precision **79.4%**, Answer Relevancy **77.6%**.",
+        "Deployed backend on **Render.com** and frontend on **Vercel**, containerized with **Docker** Compose for local/prod parity; cold-start UX handled gracefully in frontend with progressive loading states."
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "FinBuddy: AI-Powered Personal Finance Tracker",
+      "description": "Full-stack AI platform with OpenAI GPT-4, OCR, and predictive analytics.",
+      "skills": [
+        "Next.js",
+        "Supabase",
+        "OpenAI GPT-4o",
+        "OCR.space",
+        "Asynchronous Worker Patterns",
+        "Serverless Functions",
+        "Optimistic UI"
+      ],
+      "highlights": [
+        "Built a **GPT-4o Vision** receipt intelligence pipeline at temperature=0 for deterministic extraction of amount, category, date, and itemized line items; ran a separate **GPT-4o-mini** pass on raw OCR text to generate per-receipt insights (store name, unusual spend flag, category guess) stored in `expenses.insights_json` for zero-latency display.",
+        "Engineered semantic search using **1536-dim** embeddings via `text-embedding-3-small` stored in **pgvector**, with a `match_expenses` cosine similarity RPC and 600ms client-side debounce — enabling natural language retrieval (\"coffee last week\", \"anything from Whole Foods\") ranked by intent rather than keyword.",
+        "Reduced LLM API costs ~**90%** via **SHA-256** hashing of the current expense snapshot, short-circuiting summary generation on cache hits before any OpenAI call.",
+        "Designed Budget Shield (velocity-based spend/day × days_in_month projection, zero LLM, instant response) and Smart Switch (50-transaction **GPT-4o-mini** pass returning one high-impact savings recommendation, e.g. \"switch Disney+ to annual — saves $24/year\").",
+        "Architected multi-tenant row-level security enforced at the **Supabase** database layer via RLS policies, and secured receipt storage with server-generated signed URLs (1-hour expiry) via an ownership-verifying API route — preventing unauthorized access regardless of client-side logic.",
+        "Delivered full-stack **Next.js 15** App Router with **SWR** data fetching, **Framer Motion** animations, dark mode via Tailwind + localStorage, and Supabase Realtime-ready architecture — surfacing live spend breakdowns, trend forecasts, and AI-generated category summaries."
+      ]
+    },
+    {
+      "id": "p5",
+      "name": "F1 Apex Guardian: Real-Time Telemetry Monitoring & Anomaly Detection",
+      "description": "A cloud-native MLOps system that monitors live F1 telemetry across 22 concurrent streams, using automated drift detection and unsupervised anomaly detection to flag electrical and thermal failures in real time.",
+      "skills": [
+        "GitHub Actions",
+        "AWS S3",
+        "DagsHub",
+        "MLflow",
+        "Isolation Forest",
+        "KS-Test (SciPy)",
+        "FastF1",
+        "Docker",
+        "uv",
+        "Streamlit",
+        "Plotly"
+      ],
+      "highlights": [
+        "Architected a cloud-native monitoring system for F1 telemetry, integrating **GitHub Actions** for CI/CD automation and **AWS S3** as a centralized Feature Store and Model Registry.",
+        "Engineered a weekly Challenger pipeline that automates data ingestion via **FastF1** API, executes Kolmogorov-Smirnov statistical drift detection, and promotes high-performing models to production using **DagsHub/MLflow** for full lineage tracking.",
+        "Developed and deployed an unsupervised **Isolation Forest** model to identify high-speed electrical derating and thermal anomalies, achieving real-time diagnostic classification across **22+** concurrent telemetry streams.",
+        "Launched a high-concurrency **Streamlit** dashboard on Hugging Face Spaces, optimized with custom **Docker** containers and multi-layer resource caching (`@st.cache_resource`) to reduce dashboard latency and S3 data-pull times by **85%**."
+      ]
+    },
+    {
+      "id": "p6",
+      "name": "Citi Bike Demand Forecaster: Live 24-Hour Prediction & Automated MLOps Pipeline",
+      "description": "A production-grade MLOps pipeline for live 24-hour Citi Bike demand forecasting using a recursive LightGBM engine, automated Champion/Challenger model promotion, and a full-stack Next.js visualization dashboard.",
+      "skills": [
+        "LightGBM",
+        "GitHub Actions",
+        "Evidently AI",
+        "MLflow",
+        "DagsHub",
+        "Hopsworks",
+        "AWS S3",
+        "PyArrow",
+        "Next.js",
+        "Leaflet",
+        "Docker"
+      ],
+      "highlights": [
+        "Architected production MLOps system on **GitHub Actions** with 3 independent scheduled pipelines (feature engineering, training, hourly inference) forecasting NYC Citi Bike demand across top-3 stations — zero manual ops, runs continuously in CI.",
+        "Engineered recursive bridge algorithm to overcome ~20-day Citi Bike publication lag — walks 480+ hourly steps via 28 autoregressive lag features, achieving **MAE of 2.94 trips/hour** on 24h **LightGBM** demand forecasts.",
+        "Built Champion/Challenger model registry on **Hopsworks** + **MLflow** (DagsHub) with automated promotion gating (challenger promoted only on strict MAE improvement) — full experiment lineage, zero manual deployments.",
+        "Designed disk-efficient streaming ETL for **GitHub Actions** runners — processes 12 months of Citi Bike CSVs one month at a time (download → engineer → delete), staying within 14GB runner disk limit while building versioned **Hopsworks** Feature Store.",
+        "Deployed versioned feature store on **Hopsworks** with 12 months of hourly engineered features (28 lags, temporal cyclicals, per-station aggregates) shared across training and inference pipelines — single source of truth, no data leakage.",
+        "Eliminated Python backend by building zero-server **Next.js** frontend — API routes parse S3 Parquet directly via **hyparquet**, cutting infrastructure cost to $0 beyond Vercel and S3.",
+        "Implemented monthly drift monitoring with **Evidently AI** — auto-generates train vs. holdout distribution reports each retraining cycle, surfacing feature and target drift without manual inspection.",
+        "Built interactive demand dashboard with **recharts** time-series forecasts and **react-leaflet** heatmap — displays real-time 24h predictions per station, updated every hour from S3 Parquet.",
+        "Resolved S3 + hyparquet ArrayBuffer bug — `GetObjectCommand` returns `Uint8Array` with shared buffer offset; implemented `.buffer.slice(byteOffset, byteOffset + byteLength)` fix that prevented silent wrong-byte reads in production.",
+        "Modeled multi-station demand jointly using **LightGBM** with `station_rank` as native categorical feature — single model covers all 3 stations, reducing maintenance vs. per-station models while preserving station-specific patterns."
+      ]
+    },
+    {
+      "id": "p8",
+      "name": "LLaMA 3.2 3B SQL Fine-Tune (QLoRA)",
+      "description": "Fine-tuned Meta's Llama 3.2 3B on SQL generation using 4-bit QLoRA. Built full pipeline from data prep through eval, inference CLI, and Hub deployment.",
+      "skills": [
+        "QLoRA",
+        "LoRA (PEFT)",
+        "Llama-3.2",
+        "BitsAndBytes",
+        "SFTTrainer",
+        "PyTorch",
+        "Hugging Face",
+        "HuggingFace Hub",
+        "vLLM",
+        "Modal",
+        "Next.js",
+        "Weights & Biases"
+      ],
+      "highlights": [
+        "Fine-tuned Llama-3.2-3B on 19,000+ SQL samples via **QLoRA** (4-bit NF4 + double quantization, **LoRA** r=16 α=32 across all 7 attention/MLP projections) — **94.6% perplexity drop** (35.1→1.88) while training only **0.67% of model weights** (~20M of 3B params).",
+        "ROUGE-L improved **0.909→0.986** on 200-sample held-out test, indicating near-exact SQL query generation vs. ground truth.",
+        "Designed reproducible eval harness with locked data split (seed=42) ensuring identical train/eval sets across all runs; stored before/after results as versioned JSON artifacts.",
+        "Built full inference stack: CLI tool with interactive REPL, base model comparison mode, and remote adapter loading from **HuggingFace Hub**.",
+        "Deployed production inference server on **Modal** using **vLLM** for optimized throughput; built **Next.js** frontend for live query generation demos.",
+        "Automated Hub publishing pipeline — injects real eval metrics into model card README before upload, ensuring published numbers always match actual results."
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "The Josh James Team — Keller Williams",
+      "position": "AI Engineer",
+      "startDate": "Apr 2026",
+      "endDate": "Present",
+      "place": "Buffalo, NY",
+      "highlights": [
+        "Automated real estate contract data extraction — built **Gemini** multimodal OCR pipeline (**FastAPI** on Render) parsing property PDFs into Google Sheets, eliminating manual data entry for the KW transaction coordinator team.",
+        "Designed AI lead automation system connecting Brivity, Fello, and Mojo with AI-driven text follow-up — covering lead intake, re-engagement flows, and TCPA-compliant deduplication logic."
+      ]
+    },
+    {
+      "company": "University at Buffalo — Visual Computing Lab",
+      "position": "Volunteer Research Assistant",
+      "startDate": "Mar 2026",
+      "endDate": "Present",
+      "place": "Buffalo, NY",
+      "highlights": [
+        "Engineered Pearson correlation pipeline across **2.1M** DAM price rows and 26,304 weather records for NYPA's Virtual Power Plant research — identified transmission congestion as dominant LBMP driver (r=0.89–0.95 across all 5 nodes, both seasons), outweighing temperature by 3×; finding validated by project lead.",
+        "Implemented percentile-based outlier detection (p1/p99) across **32** Long Island transmission nodes — flagged **1,312** high-price hours averaging $292–$492/MWh (peak **$1,323** at Huntington), attributing spikes to east-end transmission bottleneck and hour-of-day capacity constraints.",
+        "Built RTM resampling pipeline converting **2.19M** 5-min interval records to hourly aggregates across 3 spot months — produced hour-of-day correlation analysis revealing morning ramp (hours 8–10) as peak weather-price coupling window for VPP dispatch targeting."
+      ]
+    },
+    {
+      "company": "Nissha Medical Technologies",
+      "position": "Data Scientist Intern (Capstone)",
+      "startDate": "Aug 2025",
+      "endDate": "Dec 2025",
+      "place": "Buffalo, NY",
+      "highlights": [
+        "Engineered a real-time Computer Vision quality control system using **YOLOv8 Nano** and **OpenCV** to inspect **30M+ daily tickets**, achieving **88.1% mAP** and **sub-100ms inference** to eliminate high-speed production bottlenecks.",
+        "Developed a defect analysis pipeline evaluating pixel color intensity and bounding box dimensions, capturing **86.67%** of critical micro-defects while maintaining **88.45% precision** to ensure no good material was wasted.",
+        "Built a predictive maintenance module tracking dimensional drift and color deviation over time, establishing warning thresholds (**Delta E > 15**) to proactively alert operators before production failures occurred."
+      ]
+    },
+    {
+      "company": "Wipro Technologies",
+      "position": "Lead Data Reliability Engineer",
+      "startDate": "May 2022",
+      "endDate": "Aug 2024",
+      "place": "Bengaluru, India",
+      "highlights": [
+        "Engineered Python automation suite replacing manual auditing — programmatic validation of row counts, schema parity, and type consistency across SQL Server → Snowflake migrations feeding downstream ML pipelines.",
+        "Implemented source-to-target data integrity checks ensuring **100%** structural accuracy across full pipeline; reconciled Power BI KPIs against Snowflake ground truth to validate ML-consumed aggregates.",
+        "Validated transformation outputs in SQL and Python against data modeler specifications, catching schema and logic deviations before corrupted records reached model training inputs.",
+        "Directed sub-team of 2 on SQL development and validation methodology; conducted technical reviews of test scenarios and automated validation scripts."
+      ]
+    }
+  ],
+  "certifications": [
+    { "name": "Introduction to Model Context Protocol", "issuer": "Anthropic" },
+    { "name": "Claude 101", "issuer": "Anthropic" },
+    { "name": "Claude Code 101", "issuer": "Anthropic" },
+    { "name": "AI Engineering Core Track", "issuer": "Udemy" },
+    {
+      "name": "AI Engineer Agentic Track: The Complete Agent & MCP Course",
+      "issuer": "Udemy"
+    },
+    { "name": "Machine Learning A-Z: Hands-On Python & R", "issuer": "Udemy" }
+  ]
+}
