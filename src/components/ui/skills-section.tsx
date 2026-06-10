@@ -43,6 +43,7 @@ const SKILL_META: Record<string, { icon?: string; localIcon?: string; color?: st
     "Scikit-learn":                   { icon: "scikitlearn",      color: "#F7931E", label: "Scikit-learn" },
     "Anthropic API":                  { icon: "anthropic",        color: "#D4A98A", label: "Anthropic" },
     "Claude Code":                    { icon: "anthropic",        color: "#D4A98A", label: "Claude" },
+    "LangSmith":                      { initials: "LS",           color: "#1C3A5E", label: "LangSmith" },
     "OpenAI API":                     { localIcon: "/icons/openai.svg",   color: "#10a37f", label: "OpenAI" },
     "React":                          { icon: "react",            color: "#61DAFB", label: "React" },
     "Next.js":                        { icon: "nextdotjs",        color: "#ffffff", label: "Next.js" },
@@ -53,7 +54,7 @@ const SKILL_META: Record<string, { icon?: string; localIcon?: string; color?: st
 const CATEGORY_GROUPS = [
     {
         label: "AI / Agents",
-        skills: ["Python", "LangGraph", "LangChain", "Agentic RAG", "Model Context Protocol (MCP)", "OpenAI GPT-4o", "Google Gemini", "Anthropic API", "Claude Code", "OpenAI API"],
+        skills: ["Python", "LangGraph", "LangChain", "LangSmith", "Agentic RAG", "Model Context Protocol (MCP)", "OpenAI GPT-4o", "Google Gemini", "Anthropic API", "Claude Code", "OpenAI API"],
     },
     {
         label: "ML / Deep Learning",
