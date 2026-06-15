@@ -226,6 +226,38 @@
       "keyOutcome": "Engineered a high-precision recursive forecasting engine with automated drift detection and Champion/Challenger model promotion."
     },
     {
+      "id": "p14",
+      "name": "FinReason: Financial QA LLM (SFT + DPO)",
+      "description": "Fine-tuned Qwen2.5-7B-Instruct on FinQA (SEC filings) using QLoRA SFT followed by DPO alignment, targeting multi-step numerical reasoning over financial tables. Model published to HuggingFace Hub with automated eval metrics injected into the model card.",
+      "skills": [
+        "QLoRA",
+        "DPO (TRL DPOTrainer)",
+        "Qwen2.5-7B-Instruct",
+        "SFTTrainer",
+        "LoRA (PEFT)",
+        "BitsAndBytes",
+        "PyTorch",
+        "Weights & Biases",
+        "HuggingFace Hub",
+        "AWS SageMaker",
+        "Python"
+      ],
+      "highlights": [
+        "Fine-tuned **Qwen2.5-7B-Instruct** on **8K FinQA** SEC earnings samples via **QLoRA** (NF4 4-bit, double quant, LoRA r=16 α=32 across all 7 projections) — accuracy jumped **0.3% → 56.5%** (+56.2pp) while training only **0.67% of parameters**.",
+        "Perplexity dropped **6.46 → 1.71** (base → SFT) on FinQA test set (313 examples), indicating strong adaptation to multi-step arithmetic reasoning over financial tables.",
+        "Built **DPO alignment** stage using **TRL DPOTrainer** with synthetic preference pairs on top of SFT checkpoint — win rate parity confirmed SFT had already internalized correct reasoning patterns.",
+        "Automated **HuggingFace Hub** publishing pipeline — injects real eval metrics (accuracy, perplexity) into model card README before upload, ensuring published numbers always match actual results.",
+        "Implemented **AWS SageMaker** training job scripts for both SFT and DPO stages plus endpoint deployment to `ml.g5.2xlarge` — full production inference path beyond Colab."
+      ],
+      "summary": "Fine-tuned Qwen2.5-7B-Instruct on FinQA (SEC filings) via QLoRA SFT + DPO alignment. Achieved 0.3% → 56.5% accuracy and 6.46 → 1.71 perplexity drop while training only 0.67% of parameters. Published to HuggingFace Hub with automated metric injection and AWS SageMaker deployment scripts.",
+      "githubLink": "https://github.com/glenlouis8/finreason",
+      "demoLink": "https://huggingface.co/glen-louis/finreason-qwen2.5-7b-dpo",
+      "isMain": true,
+      "image": null,
+      "category": "Computer Vision & Deep Learning",
+      "keyOutcome": "0.3% → 56.5% accuracy and 6.46 → 1.71 perplexity drop on FinQA SEC earnings via QLoRA SFT + DPO, training only 0.67% of Qwen2.5-7B parameters."
+    },
+    {
       "id": "p13",
       "name": "llama-3.2-3b-sql-qlora",
       "description": "QLoRA fine-tune of Llama-3.2-3B on 19K+ SQL samples with end-to-end training, evaluation, vLLM inference server, and automated HuggingFace Hub deployment pipeline.",
