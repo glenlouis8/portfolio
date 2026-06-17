@@ -150,7 +150,7 @@ export function SkillsSection({ data }: SkillsProps) {
     );
 
     return (
-        <section id="skills" className="py-28 bg-slate-950 relative overflow-hidden border-y border-white/5">
+        <section id="skills" className="py-20 md:py-28 bg-slate-950 relative overflow-hidden border-y border-white/5">
             {/* Subtle grid */}
             <div className="absolute inset-0 bg-grid-white opacity-20 pointer-events-none" />
 

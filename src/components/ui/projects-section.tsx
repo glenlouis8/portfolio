@@ -69,7 +69,7 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
                     ))}
                 </div>
 
-                <div className="flex flex-col gap-24 max-w-7xl mx-auto">
+                <div className="flex flex-col gap-16 md:gap-24 max-w-7xl mx-auto">
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={activeFilter}
@@ -77,7 +77,7 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -20 }}
                             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                            className="flex flex-col gap-24"
+                            className="flex flex-col gap-16 md:gap-24"
                         >
                             {visibleCategories.map((category) => (
                                 groupedProjects[category]?.length > 0 && (
@@ -88,7 +88,7 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
                                             </h3>
                                             <div className="h-px flex-1 bg-white/5"></div>
                                         </div>
-                                        <div className="grid grid-cols-1 gap-16">
+                                        <div className="grid grid-cols-1 gap-10 md:gap-16">
                                             {groupedProjects[category].map((project, index) => (
                                                 <ProjectCard key={project.id} project={project} index={index} />
                                             ))}

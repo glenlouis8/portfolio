@@ -57,22 +57,22 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                        className="flex items-center gap-3 mb-16"
+                        className="flex items-center gap-3 mb-12 md:mb-16 overflow-x-auto"
                     >
                         <Link
                             href="/#projects"
-                            className="inline-flex items-center gap-3 px-6 py-2 rounded-full glass border border-white/10 text-slate-400 hover:text-white hover:border-primary-500/30 transition-all duration-300 group"
+                            className="inline-flex items-center gap-3 px-4 md:px-6 py-2 rounded-full glass border border-white/10 text-slate-400 hover:text-white hover:border-primary-500/30 transition-all duration-300 group shrink-0"
                         >
                             <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
-                            <span className="text-[10px] font-black uppercase tracking-[0.3em]">Back to Projects</span>
+                            <span className="text-[10px] font-black uppercase tracking-[0.3em]">Back</span>
                         </Link>
-                        <span className="text-slate-700 text-sm">/</span>
-                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">{project.category}</span>
-                        <span className="text-slate-700 text-sm">/</span>
-                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white/60 truncate max-w-[200px]">{project.name.split(':')[0]}</span>
+                        <span className="text-slate-700 text-sm hidden sm:block">/</span>
+                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 hidden sm:block">{project.category}</span>
+                        <span className="text-slate-700 text-sm hidden sm:block">/</span>
+                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white/60 truncate max-w-[200px] hidden sm:block">{project.name.split(':')[0]}</span>
                     </motion.div>
 
-                    <div className="flex flex-col lg:flex-row gap-20 items-center">
+                    <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-center">
                         <div className="flex-1">
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}

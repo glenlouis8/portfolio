@@ -63,7 +63,7 @@ export function ContactSection({ data }: ContactProps) {
                         <p className="text-slate-400 text-lg">Have a project in mind? Send me a message.</p>
                     </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+                    <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 md:gap-12 items-start">
                         {/* Contact Form */}
                         <div className="lg:col-span-3">
                             <AnimatePresence mode="wait">
@@ -177,7 +177,7 @@ export function ContactSection({ data }: ContactProps) {
 
                         {/* Social Links */}
                         <div className="lg:col-span-2 flex flex-col gap-4">
-                            <a href={`mailto:${data.email}`} className="group p-6 rounded-3xl glass-card flex items-center gap-5 hover:bg-slate-900/80 transition-all duration-500 border border-white/5 hover:border-primary-500/20">
+                            <a href={`mailto:${data.email}`} className="group p-4 md:p-6 rounded-3xl glass-card flex items-center gap-4 md:gap-5 hover:bg-slate-900/80 transition-all duration-500 border border-white/5 hover:border-primary-500/20">
                                 <div className="w-12 h-12 shrink-0 rounded-2xl bg-slate-950 border border-white/10 text-white flex items-center justify-center group-hover:bg-primary-500 group-hover:text-black group-hover:border-primary-500 transition-all duration-500 transform group-hover:-rotate-12">
                                     <Mail size={20} />
                                 </div>
@@ -186,7 +186,7 @@ export function ContactSection({ data }: ContactProps) {
                                     <p className="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">{data.email}</p>
                                 </div>
                             </a>
-                            <a href={`https://${data.linkedin}`} target="_blank" rel="noopener noreferrer" className="group p-6 rounded-3xl glass-card flex items-center gap-5 hover:bg-slate-900/80 transition-all duration-500 border border-white/5 hover:border-[#0077b5]/30">
+                            <a href={`https://${data.linkedin}`} target="_blank" rel="noopener noreferrer" className="group p-4 md:p-6 rounded-3xl glass-card flex items-center gap-4 md:gap-5 hover:bg-slate-900/80 transition-all duration-500 border border-white/5 hover:border-[#0077b5]/30">
                                 <div className="w-12 h-12 shrink-0 rounded-2xl bg-slate-950 border border-white/10 text-white flex items-center justify-center group-hover:bg-[#0077b5] group-hover:text-white group-hover:border-[#0077b5] transition-all duration-500 transform group-hover:-rotate-12">
                                     <Linkedin size={20} />
                                 </div>
@@ -195,7 +195,7 @@ export function ContactSection({ data }: ContactProps) {
                                     <p className="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">marian-glen-louis</p>
                                 </div>
                             </a>
-                            <a href={`https://${data.github}`} target="_blank" rel="noopener noreferrer" className="group p-6 rounded-3xl glass-card flex items-center gap-5 hover:bg-slate-900/80 transition-all duration-500 border border-white/5 hover:border-white/20">
+                            <a href={`https://${data.github}`} target="_blank" rel="noopener noreferrer" className="group p-4 md:p-6 rounded-3xl glass-card flex items-center gap-4 md:gap-5 hover:bg-slate-900/80 transition-all duration-500 border border-white/5 hover:border-white/20">
                                 <div className="w-12 h-12 shrink-0 rounded-2xl bg-slate-950 border border-white/10 text-white flex items-center justify-center group-hover:bg-white group-hover:text-black group-hover:border-white transition-all duration-500 transform group-hover:-rotate-12">
                                     <Github size={20} />
                                 </div>
@@ -204,7 +204,7 @@ export function ContactSection({ data }: ContactProps) {
                                     <p className="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">glenlouis8</p>
                                 </div>
                             </a>
-                            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="group p-6 rounded-3xl glass-card flex items-center gap-5 hover:bg-slate-900/80 transition-all duration-500 border border-white/5 hover:border-accent-500/30">
+                            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="group p-4 md:p-6 rounded-3xl glass-card flex items-center gap-4 md:gap-5 hover:bg-slate-900/80 transition-all duration-500 border border-white/5 hover:border-accent-500/30">
                                 <div className="w-12 h-12 shrink-0 rounded-2xl bg-slate-950 border border-white/10 text-white flex items-center justify-center group-hover:bg-accent-500 group-hover:text-black group-hover:border-accent-500 transition-all duration-500 transform group-hover:-rotate-12">
                                     <ArrowUpRight size={20} />
                                 </div>
