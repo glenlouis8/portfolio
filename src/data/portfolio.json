@@ -342,6 +342,25 @@
       "logo": "/logos/wipro.png"
     }
   ],
+  "oss_contributions": [
+    {
+      "repo": "langchain-ai/langchain-mcp-adapters",
+      "repoUrl": "https://github.com/langchain-ai/langchain-mcp-adapters",
+      "issue": 524,
+      "issueUrl": "https://github.com/langchain-ai/langchain-mcp-adapters/issues/524",
+      "pr": 538,
+      "prUrl": "https://github.com/langchain-ai/langchain-mcp-adapters/pull/538",
+      "status": "open",
+      "date": "Jun 2026",
+      "title": "Fix: sync invocation for async-only MCP tools in LangGraph",
+      "description": "Identified a critical flaw in the existing fix for StructuredTool._run() — it rejected sync calls from inside a running event loop, the exact LangGraph case it was meant to solve. Proposed the correct two-path ThreadPoolExecutor pattern; author adopted it in a same-day force-push.",
+      "highlights": [
+        "Diagnosed that PR #538's approach raised **RuntimeError** when called from inside a running event loop — failing silently in **LangGraph**'s async context, the most common production use case.",
+        "Proposed two-path fix: `asyncio.run()` when no loop is running, **ThreadPoolExecutor** spawning a clean thread when one is — pattern derived from production bridge code in Remedi.",
+        "Author adopted the approach in force-push commit `734e08f` the same day; fix enables **LangGraph** `ToolNode` to invoke async-only **MCP** tools synchronously without blocking or loop nesting."
+      ]
+    }
+  ],
   "certifications": [
     { "name": "Introduction to Model Context Protocol", "issuer": "Anthropic" },
     { "name": "Claude 101", "issuer": "Anthropic" },
