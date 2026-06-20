@@ -60,7 +60,7 @@ export function ContactSection({ data }: ContactProps) {
                         <h2 className="text-4xl md:text-7xl font-black font-oswald text-white uppercase tracking-tighter mb-4 px-4">
                             LET&apos;S <span className="text-primary-500 italic">TALK</span>
                         </h2>
-                        <p className="text-slate-400 text-lg">Have a project in mind? Send me a message.</p>
+                        <p className="text-slate-400 text-lg">Looking to hire or have a project in mind? Send me a message.</p>
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 md:gap-12 items-start">

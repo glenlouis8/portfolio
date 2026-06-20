@@ -110,7 +110,7 @@ export function HeroSection({ data }: HeroSectionProps) {
     }, []);
 
     return (
-        <section ref={sectionRef} className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20">
+        <section ref={sectionRef} className="relative min-h-[90vh] min-h-[90dvh] flex items-center justify-center overflow-hidden pt-20">
             {/* Dynamic Background Elements */}
             <div className="absolute inset-0 bg-grid-white pointer-events-none" />
             <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950/80 to-slate-950 pointer-events-none" />
@@ -238,7 +238,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                         initial={{ opacity: 0, x: 40, rotate: 10 }}
                         animate={{ opacity: 1, x: 0, rotate: 0 }}
                         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-                        className="relative w-full max-w-[min(450px,75vw)] aspect-square order-1 lg:order-2 flex items-center justify-center"
+                        className="relative w-full max-w-[min(400px,62vw)] aspect-square order-1 lg:order-2 flex items-center justify-center"
                     >
                         <motion.div
                             animate={{ rotate: [6, 8, 6], scale: [0.95, 0.98, 0.95] }}
@@ -288,7 +288,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, delay: 1.0 }}
-                    className="mt-10 md:mt-14 flex flex-wrap justify-center lg:justify-start gap-x-6 sm:gap-x-10 gap-y-4 sm:gap-y-6"
+                    className="mt-10 md:mt-14 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-x-10 justify-items-center lg:justify-items-start"
                 >
                     {[
                         { value: 6, suffix: "", label: "Projects" },

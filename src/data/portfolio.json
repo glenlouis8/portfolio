@@ -82,7 +82,8 @@
         "TypeScript",
         "PostgreSQL",
         "Docker",
-        "Railway",
+        "Render",
+        "Langfuse",
         "Clerk"
       ],
       "highlights": [
@@ -90,7 +91,8 @@
         "Implemented 5-stage interrupt-based state machine (Orchestrator → Report Generator → Safety Gate → Remediator → Verifier) with **LangGraph's `interrupt_before`** checkpoint — zero AWS changes execute without explicit operator approval; agent auto-remediates **100% of detected vulnerabilities** after single sign-off.",
         "Engineered custom **MCP server** subprocess (JSON-RPC over stdio) isolating all boto3 calls from LangGraph; background asyncio event loop bridges async MCP protocol to synchronous **LangGraph ToolNode** — prevents event-loop conflicts across 8 concurrent agent threads.",
         "Implemented 3-layer credential security: **Fernet** encryption at rest, 30-min inactivity purge (background thread, 5-min sweep interval), explicit wipe on sign-out — zero plaintext credentials touch disk.",
-        "Mapped **8 CIS AWS Foundations Benchmark controls** to automated scan checks with per-control pass/fail and aggregate compliance scoring stored in **PostgreSQL**; reduced per-scan LLM cost to ~$0.02 using **Gemini 2.0 Flash**."
+        "Mapped **8 CIS AWS Foundations Benchmark controls** to automated scan checks with per-control pass/fail and aggregate compliance scoring stored in **PostgreSQL**; reduced per-scan LLM cost to ~$0.02 using **Gemini 2.0 Flash**.",
+        "Instrumented end-to-end observability via **Langfuse** — every LLM call, tool invocation, and latency across all 5 pipeline phases captured as structured traces; 25-test suite (24 passed, 1 xfailed/moto limitation) covers credential encryption, remediation tools, and report parser."
       ],
       "summary": "A full-stack agentic security platform orchestrated by a 5-stage LangGraph pipeline with 8 parallel specialist sub-agents. Scans an AWS account across 8 services, auto-remediates vulnerabilities after human approval, and verifies fixes — backed by 21 MCP-compliant boto3 tools and a Next.js 15 dashboard.",
       "demoLink": "https://remedi-kohl-seven.vercel.app/",
@@ -107,7 +109,7 @@
       "skills": [
         "LangGraph",
         "LangChain",
-        "Llama-3.3 70B (Groq)",
+        "Google Gemini 2.5 Flash Lite",
         "Google Gemini Embeddings",
         "Corrective RAG (CRAG)",
         "Semantic Routing",
@@ -142,7 +144,6 @@
         "Next.js",
         "Supabase",
         "OpenAI GPT-4o",
-        "OCR.space",
         "Asynchronous Worker Patterns",
         "Serverless Functions",
         "Optimistic UI"
@@ -196,7 +197,7 @@
     {
       "id": "p12",
       "name": "CitiBike Demand Forecaster: Recursive ML & MLOps Pipeline",
-      "description": "End-to-end ML system for 24-hour City Bike demand forecasting using LightGBM with a recursive multi-step prediction engine, automated Champion/Challenger MLOps pipeline, and a full-stack Next.js dashboard.",
+      "description": "End-to-end ML system for 28-hour City Bike demand forecasting using LightGBM with a recursive multi-step prediction engine, automated Champion/Challenger MLOps pipeline, and a full-stack Next.js dashboard.",
       "skills": [
         "LightGBM",
         "MLflow",
@@ -212,12 +213,12 @@
       ],
       "highlights": [
         "Architected production MLOps system on **GitHub Actions** with 3 independent scheduled pipelines (feature engineering, training, hourly inference) forecasting NYC Citi Bike demand across top-3 stations — zero manual ops, runs continuously in CI.",
-        "Engineered recursive bridge algorithm to overcome ~20-day Citi Bike publication lag — walks 480+ hourly steps via 28 autoregressive lag features, achieving **MAE of 2.94 trips/hour** on 24h **LightGBM** demand forecasts.",
+        "Engineered recursive bridge algorithm to overcome ~20-day Citi Bike publication lag — walks 480+ hourly steps via 28 autoregressive lag features, achieving **MAE of 2.94 trips/hour** on 28h **LightGBM** demand forecasts.",
         "Built Champion/Challenger model registry on **Hopsworks** + **MLflow** (DagsHub) with automated promotion gating (challenger promoted only on strict MAE improvement) — full experiment lineage, zero manual deployments.",
         "Eliminated Python backend by building zero-server **Next.js** frontend — API routes parse S3 Parquet directly via **hyparquet**, cutting infrastructure cost to **$0** beyond Vercel and S3.",
         "Implemented monthly drift monitoring with **Evidently AI** — auto-generates train vs. holdout distribution reports each retraining cycle, surfacing feature and target drift without manual inspection."
       ],
-      "summary": "Built an end-to-end ML system for 24-hour City Bike demand forecasting with a recursive LightGBM engine and automated Champion/Challenger MLOps pipeline. Deployed a full-stack Next.js dashboard with geospatial visualization and AWS S3 data infrastructure.",
+      "summary": "Built an end-to-end ML system for 28-hour City Bike demand forecasting with a recursive LightGBM engine and automated Champion/Challenger MLOps pipeline. Deployed a full-stack Next.js dashboard with geospatial visualization and AWS S3 data infrastructure.",
       "isMain": true,
       "demoLink": "https://bike-taxi.vercel.app",
       "githubLink": "https://github.com/glenlouis8/bike_Taxi",
@@ -259,8 +260,8 @@
     },
     {
       "id": "p13",
-      "name": "llama-3.2-3b-sql-qlora",
-      "description": "QLoRA fine-tune of Llama-3.2-3B on 19K+ SQL samples with end-to-end training, evaluation, vLLM inference server, and automated HuggingFace Hub deployment pipeline.",
+      "name": "SQLora: Llama-3.2-3B Text-to-SQL Fine-Tune",
+      "description": "QLoRA fine-tune of Llama-3.2-3B on 78K+ Text-to-SQL samples with end-to-end training, execution accuracy evaluation via Modal/SQLite, vLLM inference server, and automated HuggingFace Hub deployment pipeline.",
       "skills": [
         "QLoRA",
         "LoRA (PEFT)",
@@ -275,9 +276,9 @@
         "HuggingFace Hub"
       ],
       "highlights": [
-        "Fine-tuned Llama-3.2-3B on 19,000+ SQL samples via **QLoRA** (4-bit NF4 + double quantization, **LoRA** r=16 α=32 across all 7 attention/MLP projections) — **94.6% perplexity drop** (35.1→1.88) while training only **0.67% of model weights** (~20M of 3B params).",
-        "ROUGE-L improved **0.909→0.986** on 200-sample held-out test, indicating near-exact SQL query generation vs. ground truth.",
-        "Built full inference stack: CLI tool with interactive REPL, base model comparison mode, and remote adapter loading from **HuggingFace Hub**.",
+        "Fine-tuned Llama-3.2-3B on **78K+** Text-to-SQL samples (b-mc2/sql-create-context) via **QLoRA** (4-bit NF4 + double quantization, **LoRA** r=16 α=32 across all 7 attention/MLP projections) — **81.3% perplexity drop** (25.84→4.82) while training only **0.67% of model weights** (~20M of 3B params).",
+        "Achieved **95.9% Execution Accuracy** (47/49) on held-out samples evaluated via **Modal** inference — runs model-generated SQL and reference SQL against in-memory SQLite populated with synthetic data, comparing result sets to catch logic errors string-similarity metrics miss.",
+        "ROUGE-L improved **0.259→0.353** (+36.3%) on 200-sample held-out test; built full inference stack with CLI REPL, base model comparison mode, and remote adapter loading from **HuggingFace Hub**.",
         "Deployed production inference server on **Modal** using **vLLM** for optimized throughput; built **Next.js** frontend for live query generation demos.",
         "Automated Hub publishing pipeline — injects real eval metrics into model card README before upload, ensuring published numbers always match actual results."
       ],
@@ -286,7 +287,7 @@
       "demoLink": "https://llama-3-2-3b-sql-qlora.vercel.app/",
       "image": "/projects/llama-qlora-4k1.png",
       "category": "Computer Vision & Deep Learning",
-      "keyOutcome": "94.6% perplexity drop (35.1 → 1.88) and ROUGE-L 0.909 → 0.986 on SQL generation by fine-tuning only 0.67% of parameters via QLoRA."
+      "keyOutcome": "95.9% Execution Accuracy and 81.3% perplexity drop (25.84→4.82) on Text-to-SQL generation by fine-tuning only 0.67% of Llama-3.2-3B parameters via QLoRA."
     }
   ],
   "experience": [

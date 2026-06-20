@@ -161,7 +161,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                     </p>
 
                     {project.keyOutcome && (
-                        <div className="mb-8 p-5 rounded-2xl bg-white/5 border-l-2 border-primary-500 max-w-[90%] md:max-w-md">
+                        <div className="mb-8 p-5 rounded-2xl bg-white/5 border-l-2 border-primary-500 w-full md:max-w-md">
                             <h4 className="text-[9px] font-black uppercase tracking-[0.2em] text-primary-500 mb-1">Key Impact</h4>
                             <p className="text-white text-xs md:text-sm font-medium italic opacity-90 leading-relaxed">
                                 "{project.keyOutcome}"
