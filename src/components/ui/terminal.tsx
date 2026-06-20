@@ -53,7 +53,7 @@ function processCommand(raw: string): { lines: OutputLine[]; shouldClose?: boole
                     p.name.toLowerCase().replace(/[^a-z0-9]/g, "").includes(id.replace(/[^a-z0-9]/g, ""))
             );
             if (!project)
-                return { lines: [{ type: "error", content: `Not found: "${id}"  —  run 'ls' to list projects` }] };
+                return { lines: [{ type: "error", content: `Not found: "${id}". Run 'ls' to list projects` }] };
             return {
                 lines: [
                     { type: "success", content: `━━ ${project.name} ━━` },
@@ -100,7 +100,7 @@ function processCommand(raw: string): { lines: OutputLine[]; shouldClose?: boole
             return {
                 lines: data.experience.flatMap((exp) => [
                     { type: "blank" as LineType, content: "" },
-                    { type: "success" as LineType, content: `${exp.company}  —  ${exp.position}` },
+                    { type: "success" as LineType, content: `${exp.company}  ·  ${exp.position}` },
                     { type: "info" as LineType, content: `${exp.startDate} → ${exp.endDate}  ·  ${exp.location}` },
                     ...exp.highlights.map((h) => ({ type: "output" as LineType, content: `  · ${h.slice(0, 120)}${h.length > 120 ? "..." : ""}` })),
                 ]),
@@ -143,7 +143,7 @@ const COLOR: Record<LineType, string> = {
 };
 
 const WELCOME: OutputLine[] = [
-    { type: "success", content: "GLEN-OS v2.0.0  —  Portfolio Terminal" },
+    { type: "success", content: "GLEN-OS v2.0.0  ·  Portfolio Terminal" },
     { type: "info", content: "Type 'help' for commands.  Press ESC or click backdrop to close." },
     { type: "blank", content: "" },
 ];

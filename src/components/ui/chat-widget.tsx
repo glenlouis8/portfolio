@@ -113,13 +113,13 @@ export function ChatWidget() {
                             role: "assistant",
                             content: contactRes.ok
                                 ? "✓ Message sent! Glen will get back to you soon."
-                                : "Couldn't send — reach Glen directly at glen.louis08@gmail.com",
+                                : "Couldn't send. Reach Glen directly at glen.louis08@gmail.com",
                         },
                     ]);
                 } catch {
                     setMessages((m) => [
                         ...m,
-                        { role: "assistant", content: "Couldn't send — reach Glen directly at glen.louis08@gmail.com" },
+                        { role: "assistant", content: "Couldn't send. Reach Glen directly at glen.louis08@gmail.com" },
                     ]);
                 }
             }

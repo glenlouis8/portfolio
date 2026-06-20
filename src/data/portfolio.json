@@ -69,7 +69,7 @@
     {
       "id": "p1",
       "name": "REMEDI: Agentic AWS Security & Remediation Platform",
-      "description": "A full-stack agentic security platform that scans an AWS account across 8 services, generates a findings report, waits for human approval, auto-remediates every vulnerability, then runs a verification pass — all orchestrated by a 5-stage LangGraph pipeline with 8 parallel specialist sub-agents.",
+      "description": "A full-stack agentic security platform that scans an AWS account across 8 services, generates a findings report, waits for human approval, auto-remediates every vulnerability, then runs a verification pass, all orchestrated by a 5-stage LangGraph pipeline with 8 parallel specialist sub-agents.",
       "skills": [
         "LangGraph",
         "Google Gemini 2.0 Flash",
@@ -88,20 +88,32 @@
         "Clerk"
       ],
       "highlights": [
-        "Architected 8-parallel-agent orchestration layer using **LangGraph** and **ThreadPoolExecutor** — spawning one specialist sub-agent per AWS service (IAM, S3, EC2, VPC, RDS, Lambda, CloudTrail, Security Groups) with isolated tool sets and LLM loops; parallel execution cuts scan time **~8x** vs. sequential.",
-        "Implemented 5-stage interrupt-based state machine (Orchestrator → Report Generator → Safety Gate → Remediator → Verifier) with **LangGraph's `interrupt_before`** checkpoint — zero AWS changes execute without explicit operator approval; agent auto-remediates **100% of detected vulnerabilities** after single sign-off.",
-        "Engineered custom **MCP server** subprocess (JSON-RPC over stdio) isolating all boto3 calls from LangGraph; background asyncio event loop bridges async MCP protocol to synchronous **LangGraph ToolNode** — prevents event-loop conflicts across 8 concurrent agent threads.",
-        "Implemented 3-layer credential security: **Fernet** encryption at rest, 30-min inactivity purge (background thread, 5-min sweep interval), explicit wipe on sign-out — zero plaintext credentials touch disk.",
+        "Architected 8-parallel-agent orchestration layer using **LangGraph** and **ThreadPoolExecutor**, spawning one specialist sub-agent per AWS service (IAM, S3, EC2, VPC, RDS, Lambda, CloudTrail, Security Groups) with isolated tool sets and LLM loops; parallel execution cuts scan time **~8x** vs. sequential.",
+        "Implemented 5-stage interrupt-based state machine (Orchestrator → Report Generator → Safety Gate → Remediator → Verifier) with **LangGraph's `interrupt_before`** checkpoint. Zero AWS changes execute without explicit operator approval; agent auto-remediates **100% of detected vulnerabilities** after single sign-off.",
+        "Engineered custom **MCP server** subprocess (JSON-RPC over stdio) isolating all boto3 calls from LangGraph; background asyncio event loop bridges async MCP protocol to synchronous **LangGraph ToolNode**, preventing event-loop conflicts across 8 concurrent agent threads.",
+        "Implemented 3-layer credential security: **Fernet** encryption at rest, 30-min inactivity purge (background thread, 5-min sweep interval), explicit wipe on sign-out. Zero plaintext credentials touch disk.",
         "Mapped **8 CIS AWS Foundations Benchmark controls** to automated scan checks with per-control pass/fail and aggregate compliance scoring stored in **PostgreSQL**; reduced per-scan LLM cost to ~$0.02 using **Gemini 2.0 Flash**.",
-        "Instrumented end-to-end observability via **Langfuse** — every LLM call, tool invocation, and latency across all 5 pipeline phases captured as structured traces; 25-test suite (24 passed, 1 xfailed/moto limitation) covers credential encryption, remediation tools, and report parser."
+        "Instrumented end-to-end observability via **Langfuse**. Every LLM call, tool invocation, and latency across all 5 pipeline phases captured as structured traces; 25-test suite (24 passed, 1 xfailed/moto limitation) covers credential encryption, remediation tools, and report parser."
       ],
-      "summary": "A full-stack agentic security platform orchestrated by a 5-stage LangGraph pipeline with 8 parallel specialist sub-agents. Scans an AWS account across 8 services, auto-remediates vulnerabilities after human approval, and verifies fixes — backed by 21 MCP-compliant boto3 tools and a Next.js 15 dashboard.",
+      "summary": "A full-stack agentic security platform orchestrated by a 5-stage LangGraph pipeline with 8 parallel specialist sub-agents. Scans an AWS account across 8 services, auto-remediates vulnerabilities after human approval, and verifies fixes, backed by 21 MCP-compliant boto3 tools and a Next.js 15 dashboard.",
       "demoLink": "https://remedi-kohl-seven.vercel.app/",
       "githubLink": "https://github.com/glenlouis8/remedi",
       "isMain": true,
       "image": "/projects/remedi.jpeg",
       "category": "Agentic AI & RAG",
-      "keyOutcome": "Audits 8 AWS services in parallel in under 5 minutes with zero unauthorized changes via a LangGraph human-in-the-loop safety gate and deterministic MCP tool dispatch."
+      "keyOutcome": "Audits 8 AWS services in parallel in under 5 minutes with zero unauthorized changes via a LangGraph human-in-the-loop safety gate and deterministic MCP tool dispatch.",
+      "problem": "Checking an AWS account for security holes used to mean opening eight different service consoles by hand: IAM, S3, EC2, VPC, RDS, Lambda, CloudTrail, Security Groups. You need to know what to look for in each one, then fix every problem yourself. It's slow, you miss things, and the audit goes stale the moment you finish. I wanted something that scans all eight at once, shows me every fix before it touches anything, and does the work itself once I approve.",
+      "metrics": [
+        { "value": "8", "label": "AWS services audited in parallel" },
+        { "value": "$0.02", "label": "Cost per full account scan" },
+        { "value": "100%", "label": "Findings auto-fixed after one approval" }
+      ],
+      "approach": [
+        { "title": "Why eight parallel agents", "body": "Each AWS service gets its own agent with its own tools and its own LLM loop, and they all run at the same time through a ThreadPoolExecutor. Running eight services one after another is slow. Running them together drops the whole scan to about the time one service takes, so a full audit feels instant instead of a coffee break." },
+        { "title": "Why a human-in-the-loop gate", "body": "Nothing touches your account without you saying yes. The pipeline is a LangGraph state machine with an interrupt_before checkpoint that stops right after it builds the report. Every change it wants to make shows up in the dashboard first, and it only starts fixing things once you approve." },
+        { "title": "Why isolate boto3 behind MCP", "body": "All the AWS calls live in a separate process that talks over stdio, so your credentials never even enter the agent. A background asyncio loop connects that process to LangGraph's synchronous ToolNode. That bridge is the reason eight agents can share one pipe at the same time without their event loops colliding." },
+        { "title": "Why no LLM in the remediation step", "body": "The remediator reads the report with plain regex instead of asking the model what to fix. No extra wait, no malformed JSON, no chance of the model inventing a fix that doesn't exist. Each finding maps straight to the one tool that resolves it." }
+      ]
     },
     {
       "id": "p2",
@@ -124,10 +136,10 @@
       ],
       "highlights": [
         "Engineered Corrective RAG pipeline using **LangGraph** state machine with LLM-as-judge document grading and autonomous query reformulation loop (up to 3 retries before fallback), auditing policies simultaneously against **NIST CSF 2.0**, **NIST SP 800-53**, **ISO 27001:2022**, and **SOC 2**.",
-        "Parallelized retrieval across all 4 framework indexes via **ThreadPoolExecutor** and document grading via **asyncio.gather** — worst-case grading latency equals 1 LLM call regardless of chunk count; equal framework representation guaranteed.",
-        "Built semantic cache in second **Qdrant Cloud** collection at cosine similarity threshold 0.93 — near-duplicate queries skip the full graph, delivering near-instant response at zero LLM cost.",
-        "Engineered page-level citation system linking every answer to exact source document and page number from official PDFs — zero phantom citations via 6-pattern refusal-phrase detection on low-confidence generations.",
-        "Built automated **RAGAS** evaluation harness across 33 adversarial questions spanning all 4 frameworks — Faithfulness **96.7%**, Context Recall **100%**, Context Precision **79.4%**, Answer Relevancy **77.6%**."
+        "Parallelized retrieval across all 4 framework indexes via **ThreadPoolExecutor** and document grading via **asyncio.gather**. Worst-case grading latency equals 1 LLM call regardless of chunk count; equal framework representation guaranteed.",
+        "Built semantic cache in second **Qdrant Cloud** collection at cosine similarity threshold 0.93. Near-duplicate queries skip the full graph, delivering near-instant response at zero LLM cost.",
+        "Engineered page-level citation system linking every answer to exact source document and page number from official PDFs. Zero phantom citations via 6-pattern refusal-phrase detection on low-confidence generations.",
+        "Built automated **RAGAS** evaluation harness across 33 adversarial questions spanning all 4 frameworks: Faithfulness **96.7%**, Context Recall **100%**, Context Precision **79.4%**, Answer Relevancy **77.6%**."
       ],
       "summary": "Architected an Agentic RAG system using LangGraph and CRAG to audit organizational policies against 4 major cybersecurity frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2). Optimized with parallelized retrieval, semantic routing, and real-time FastAPI SSE streaming.",
       "demoLink": "https://audit-ai-neon.vercel.app/",
@@ -135,7 +147,7 @@
       "isMain": true,
       "image": "/projects/audit-ai.png",
       "category": "Agentic AI & RAG",
-      "keyOutcome": "Audits policies against 4 frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2) simultaneously — achieving 96.7% RAGAS Faithfulness and 100% Context Recall via Corrective RAG with LLM-as-judge grading."
+      "keyOutcome": "Audits policies against 4 frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2) simultaneously, achieving 96.7% RAGAS Faithfulness and 100% Context Recall via Corrective RAG with LLM-as-judge grading."
     },
     {
       "id": "p3",
@@ -151,10 +163,10 @@
       ],
       "highlights": [
         "Built a **GPT-4o Vision** receipt intelligence pipeline at temperature=0 for deterministic extraction of amount, category, date, and itemized line items; ran a separate **GPT-4o-mini** pass on raw OCR text to generate per-receipt insights (store name, unusual spend flag, category guess) stored in `expenses.insights_json` for zero-latency display.",
-        "Engineered semantic search using **1536-dim** embeddings via `text-embedding-3-small` stored in **pgvector**, with a `match_expenses` cosine similarity RPC and 600ms client-side debounce — enabling natural language retrieval (\"coffee last week\", \"anything from Whole Foods\") ranked by intent rather than keyword.",
+        "Engineered semantic search using **1536-dim** embeddings via `text-embedding-3-small` stored in **pgvector**, with a `match_expenses` cosine similarity RPC and 600ms client-side debounce, enabling natural language retrieval (\"coffee last week\", \"anything from Whole Foods\") ranked by intent rather than keyword.",
         "Reduced LLM API costs **~90%** via **SHA-256** hashing of the current expense snapshot, short-circuiting summary generation on cache hits before any OpenAI call.",
-        "Designed Budget Shield (velocity-based spend/day × days_in_month projection, zero LLM, instant response) and Smart Switch (50-transaction **GPT-4o-mini** pass returning one high-impact savings recommendation, e.g. \"switch Disney+ to annual — saves $24/year\").",
-        "Architected multi-tenant row-level security enforced at the **Supabase** database layer via RLS policies, and secured receipt storage with server-generated signed URLs (1-hour expiry) via an ownership-verifying API route — preventing unauthorized access regardless of client-side logic."
+        "Designed Budget Shield (velocity-based spend/day × days_in_month projection, zero LLM, instant response) and Smart Switch (50-transaction **GPT-4o-mini** pass returning one high-impact savings recommendation, e.g. \"switch Disney+ to annual, saves $24/year\").",
+        "Architected multi-tenant row-level security enforced at the **Supabase** database layer via RLS policies, and secured receipt storage with server-generated signed URLs (1-hour expiry) via an ownership-verifying API route, preventing unauthorized access regardless of client-side logic."
       ],
       "summary": "Developed a full-stack AI platform for personal finance tracking using GPT-4o Vision and OCR. Engineered a vector search architecture with pgvector and Supabase, and implemented an asynchronous insights engine for automated financial intelligence.",
       "demoLink": "https://finbuddy-flame.vercel.app",
@@ -213,11 +225,11 @@
         "Vercel"
       ],
       "highlights": [
-        "Architected production MLOps system on **GitHub Actions** with 3 independent scheduled pipelines (feature engineering, training, hourly inference) forecasting NYC Citi Bike demand across top-3 stations — zero manual ops, runs continuously in CI.",
-        "Engineered recursive bridge algorithm to overcome ~20-day Citi Bike publication lag — walks 480+ hourly steps via 28 autoregressive lag features, achieving **MAE of 2.94 trips/hour** on 28h **LightGBM** demand forecasts.",
-        "Built Champion/Challenger model registry on **Hopsworks** + **MLflow** (DagsHub) with automated promotion gating (challenger promoted only on strict MAE improvement) — full experiment lineage, zero manual deployments.",
-        "Eliminated Python backend by building zero-server **Next.js** frontend — API routes parse S3 Parquet directly via **hyparquet**, cutting infrastructure cost to **$0** beyond Vercel and S3.",
-        "Implemented monthly drift monitoring with **Evidently AI** — auto-generates train vs. holdout distribution reports each retraining cycle, surfacing feature and target drift without manual inspection."
+        "Architected production MLOps system on **GitHub Actions** with 3 independent scheduled pipelines (feature engineering, training, hourly inference) forecasting NYC Citi Bike demand across top-3 stations. Zero manual ops, runs continuously in CI.",
+        "Engineered recursive bridge algorithm to overcome ~20-day Citi Bike publication lag, walking 480+ hourly steps via 28 autoregressive lag features, achieving **MAE of 2.94 trips/hour** on 28h **LightGBM** demand forecasts.",
+        "Built Champion/Challenger model registry on **Hopsworks** + **MLflow** (DagsHub) with automated promotion gating (challenger promoted only on strict MAE improvement). Full experiment lineage, zero manual deployments.",
+        "Eliminated Python backend by building zero-server **Next.js** frontend. API routes parse S3 Parquet directly via **hyparquet**, cutting infrastructure cost to **$0** beyond Vercel and S3.",
+        "Implemented monthly drift monitoring with **Evidently AI** that auto-generates train vs. holdout distribution reports each retraining cycle, surfacing feature and target drift without manual inspection."
       ],
       "summary": "Built an end-to-end ML system for 28-hour City Bike demand forecasting with a recursive LightGBM engine and automated Champion/Challenger MLOps pipeline. Deployed a full-stack Next.js dashboard with geospatial visualization and AWS S3 data infrastructure.",
       "isMain": true,
@@ -245,11 +257,11 @@
         "Python"
       ],
       "highlights": [
-        "Fine-tuned **Qwen2.5-7B-Instruct** on **8K FinQA** SEC earnings samples via **QLoRA** (NF4 4-bit, double quant, LoRA r=16 α=32 across all 7 projections) — accuracy jumped **0.3% → 56.5%** (+56.2pp) while training only **0.67% of parameters**.",
+        "Fine-tuned **Qwen2.5-7B-Instruct** on **8K FinQA** SEC earnings samples via **QLoRA** (NF4 4-bit, double quant, LoRA r=16 α=32 across all 7 projections). Accuracy jumped **0.3% → 56.5%** (+56.2pp) while training only **0.67% of parameters**.",
         "Perplexity dropped **6.46 → 1.71** (base → SFT) on FinQA test set (313 examples), indicating strong adaptation to multi-step arithmetic reasoning over financial tables.",
-        "Built **DPO alignment** stage using **TRL DPOTrainer** with synthetic preference pairs on top of SFT checkpoint — win rate parity confirmed SFT had already internalized correct reasoning patterns.",
-        "Automated **HuggingFace Hub** publishing pipeline — injects real eval metrics (accuracy, perplexity) into model card README before upload, ensuring published numbers always match actual results.",
-        "Implemented **AWS SageMaker** training job scripts for both SFT and DPO stages plus endpoint deployment to `ml.g5.2xlarge` — full production inference path beyond Colab."
+        "Built **DPO alignment** stage using **TRL DPOTrainer** with synthetic preference pairs on top of SFT checkpoint. Win rate parity confirmed SFT had already internalized correct reasoning patterns.",
+        "Automated **HuggingFace Hub** publishing pipeline that injects real eval metrics (accuracy, perplexity) into model card README before upload, ensuring published numbers always match actual results.",
+        "Implemented **AWS SageMaker** training job scripts for both SFT and DPO stages plus endpoint deployment to `ml.g5.2xlarge`, a full production inference path beyond Colab."
       ],
       "summary": "Fine-tuned Qwen2.5-7B-Instruct on FinQA (SEC filings) via QLoRA SFT + DPO alignment. Achieved 0.3% → 56.5% accuracy and 6.46 → 1.71 perplexity drop while training only 0.67% of parameters. Published to HuggingFace Hub with automated metric injection and AWS SageMaker deployment scripts.",
       "githubLink": "https://github.com/glenlouis8/finreason",
@@ -277,11 +289,11 @@
         "HuggingFace Hub"
       ],
       "highlights": [
-        "Fine-tuned Llama-3.2-3B on **78K+** Text-to-SQL samples (b-mc2/sql-create-context) via **QLoRA** (4-bit NF4 + double quantization, **LoRA** r=16 α=32 across all 7 attention/MLP projections) — **81.3% perplexity drop** (25.84→4.82) while training only **0.67% of model weights** (~20M of 3B params).",
-        "Achieved **95.9% Execution Accuracy** (47/49) on held-out samples evaluated via **Modal** inference — runs model-generated SQL and reference SQL against in-memory SQLite populated with synthetic data, comparing result sets to catch logic errors string-similarity metrics miss.",
+        "Fine-tuned Llama-3.2-3B on **78K+** Text-to-SQL samples (b-mc2/sql-create-context) via **QLoRA** (4-bit NF4 + double quantization, **LoRA** r=16 α=32 across all 7 attention/MLP projections). Perplexity dropped **81.3%** (25.84→4.82) while training only **0.67% of model weights** (~20M of 3B params).",
+        "Achieved **95.9% Execution Accuracy** (47/49) on held-out samples evaluated via **Modal** inference. It runs model-generated SQL and reference SQL against in-memory SQLite populated with synthetic data, comparing result sets to catch logic errors string-similarity metrics miss.",
         "ROUGE-L improved **0.259→0.353** (+36.3%) on 200-sample held-out test; built full inference stack with CLI REPL, base model comparison mode, and remote adapter loading from **HuggingFace Hub**.",
         "Deployed production inference server on **Modal** using **vLLM** for optimized throughput; built **Next.js** frontend for live query generation demos.",
-        "Automated Hub publishing pipeline — injects real eval metrics into model card README before upload, ensuring published numbers always match actual results."
+        "Automated Hub publishing pipeline that injects real eval metrics into model card README before upload, ensuring published numbers always match actual results."
       ],
       "isMain": false,
       "githubLink": "https://github.com/glenlouis8/llama-3.2-3b-sql-qlora",
@@ -293,26 +305,26 @@
   ],
   "experience": [
     {
-      "company": "The Josh James Team — Keller Williams",
+      "company": "The Josh James Team, Keller Williams",
       "position": "AI Engineer",
       "location": "Buffalo, NY",
       "startDate": "Apr 2026",
       "endDate": "Present",
       "highlights": [
-        "Automated real estate contract data extraction — built **Gemini** multimodal OCR pipeline (**FastAPI** on Render) parsing property PDFs into Google Sheets, eliminating manual data entry for the KW transaction coordinator team.",
-        "Designed AI lead automation system connecting Brivity, Fello, and Mojo with AI-driven text follow-up — covering lead intake, re-engagement flows, and TCPA-compliant deduplication logic."
+        "Automated real estate contract data extraction by building a **Gemini** multimodal OCR pipeline (**FastAPI** on Render) parsing property PDFs into Google Sheets, eliminating manual data entry for the KW transaction coordinator team.",
+        "Designed AI lead automation system connecting Brivity, Fello, and Mojo with AI-driven text follow-up, covering lead intake, re-engagement flows, and TCPA-compliant deduplication logic."
       ]
     },
     {
-      "company": "University at Buffalo — Visual Computing Lab",
+      "company": "University at Buffalo, Visual Computing Lab",
       "position": "Volunteer Research Assistant",
       "location": "Buffalo, NY",
       "startDate": "Mar 2026",
       "endDate": "Present",
       "highlights": [
-        "Engineered Pearson correlation pipeline across **2.1M** DAM price rows and 26,304 weather records for NYPA's Virtual Power Plant research — identified transmission congestion as dominant LBMP driver (r=0.89–0.95 across all 5 nodes, both seasons), outweighing temperature by 3×; finding validated by project lead.",
-        "Implemented percentile-based outlier detection (p1/p99) across **32** Long Island transmission nodes — flagged **1,312** high-price hours averaging $292–$492/MWh (peak **$1,323** at Huntington), attributing spikes to east-end transmission bottleneck and hour-of-day capacity constraints.",
-        "Built RTM resampling pipeline converting **2.19M** 5-min interval records to hourly aggregates across 3 spot months — produced hour-of-day correlation analysis revealing morning ramp (hours 8–10) as peak weather-price coupling window for VPP dispatch targeting."
+        "Engineered Pearson correlation pipeline across **2.1M** DAM price rows and 26,304 weather records for NYPA's Virtual Power Plant research. Identified transmission congestion as the dominant LBMP driver (r=0.89–0.95 across all 5 nodes, both seasons), outweighing temperature by 3×; finding validated by project lead.",
+        "Implemented percentile-based outlier detection (p1/p99) across **32** Long Island transmission nodes, flagging **1,312** high-price hours averaging $292–$492/MWh (peak **$1,323** at Huntington), attributing spikes to east-end transmission bottleneck and hour-of-day capacity constraints.",
+        "Built RTM resampling pipeline converting **2.19M** 5-min interval records to hourly aggregates across 3 spot months, producing hour-of-day correlation analysis revealing morning ramp (hours 8–10) as peak weather-price coupling window for VPP dispatch targeting."
       ],
       "logo": "/logos/ub.svg"
     },
@@ -336,7 +348,7 @@
       "startDate": "May 2022",
       "endDate": "Aug 2024",
       "highlights": [
-        "Engineered Python automation suite replacing manual auditing — programmatic validation of row counts, schema parity, and type consistency across SQL Server → Snowflake migrations feeding downstream ML pipelines.",
+        "Engineered Python automation suite replacing manual auditing with programmatic validation of row counts, schema parity, and type consistency across SQL Server → Snowflake migrations feeding downstream ML pipelines.",
         "Implemented source-to-target data integrity checks ensuring **100%** structural accuracy across full pipeline; reconciled Power BI KPIs against Snowflake ground truth to validate ML-consumed aggregates.",
         "Validated transformation outputs in SQL and Python against data modeler specifications, catching schema and logic deviations before corrupted records reached model training inputs.",
         "Directed sub-team of 2 on SQL development and validation methodology; conducted technical reviews of test scenarios and automated validation scripts."
@@ -355,10 +367,10 @@
       "status": "open",
       "date": "Jun 2026",
       "title": "Fix: sync invocation for async-only MCP tools in LangGraph",
-      "description": "Identified a critical flaw in the existing fix for StructuredTool._run() — it rejected sync calls from inside a running event loop, the exact LangGraph case it was meant to solve. Proposed the correct two-path ThreadPoolExecutor pattern; author adopted it in a same-day force-push.",
+      "description": "Identified a critical flaw in the existing fix for StructuredTool._run(): it rejected sync calls from inside a running event loop, the exact LangGraph case it was meant to solve. Proposed the correct two-path ThreadPoolExecutor pattern; author adopted it in a same-day force-push.",
       "highlights": [
-        "Diagnosed that PR #538's approach raised **RuntimeError** when called from inside a running event loop — failing silently in **LangGraph**'s async context, the most common production use case.",
-        "Proposed two-path fix: `asyncio.run()` when no loop is running, **ThreadPoolExecutor** spawning a clean thread when one is — pattern derived from production bridge code in Remedi.",
+        "Diagnosed that PR #538's approach raised **RuntimeError** when called from inside a running event loop, failing silently in **LangGraph**'s async context, the most common production use case.",
+        "Proposed two-path fix: `asyncio.run()` when no loop is running, **ThreadPoolExecutor** spawning a clean thread when one is. Pattern derived from production bridge code in Remedi.",
         "Author adopted the approach in force-push commit `734e08f` the same day; fix enables **LangGraph** `ToolNode` to invoke async-only **MCP** tools synchronously without blocking or loop nesting."
       ]
     }

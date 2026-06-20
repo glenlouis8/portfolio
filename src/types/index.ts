@@ -53,6 +53,9 @@ export interface Project {
   image?: string;
   category: string;
   keyOutcome?: string;
+  problem?: string;
+  metrics?: { value: string; label: string }[];
+  approach?: { title: string; body: string }[];
 }
 
 export interface Experience {

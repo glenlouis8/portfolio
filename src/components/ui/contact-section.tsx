@@ -77,7 +77,7 @@ export function ContactSection({ data }: ContactProps) {
                                         <CheckCircle size={56} className="text-primary-500" />
                                         <div>
                                             <h3 className="text-2xl font-black font-oswald uppercase tracking-tight text-white mb-2">Message Sent!</h3>
-                                            <p className="text-slate-400">Got it — Glen has been notified and will get back to you soon.</p>
+                                            <p className="text-slate-400">Got it. Glen has been notified and will get back to you soon.</p>
                                         </div>
                                         <button
                                             onClick={() => setSubmitted(false)}

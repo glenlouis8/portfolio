@@ -191,8 +191,104 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                 </div>
             </section>
 
+            {/* Metric Band */}
+            {project.metrics && project.metrics.length > 0 && (
+                <section className="py-12 md:py-16 border-y border-white/5 bg-slate-900/20">
+                    <div className="container mx-auto px-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12 max-w-5xl mx-auto">
+                            {project.metrics.map((metric, idx) => (
+                                <motion.div
+                                    key={idx}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 0.6, delay: idx * 0.1 }}
+                                    className="text-center sm:text-left"
+                                >
+                                    <p className="text-4xl md:text-6xl font-black font-oswald text-primary-500 tracking-tighter mb-2">
+                                        {metric.value}
+                                    </p>
+                                    <p className="text-xs md:text-sm font-medium text-slate-400 leading-snug">
+                                        {metric.label}
+                                    </p>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
+
+            {/* The Problem */}
+            {project.problem && (
+                <section className="py-24 md:py-32 relative">
+                    <div className="container mx-auto px-6 relative z-10">
+                        <div className="max-w-4xl mx-auto">
+                            <motion.h2
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.7 }}
+                                className="text-sm font-black uppercase tracking-[0.3em] text-primary-500 mb-8"
+                            >
+                                The Problem
+                            </motion.h2>
+                            <motion.p
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.8, delay: 0.1 }}
+                                className="text-xl md:text-3xl text-slate-200 font-normal leading-relaxed tracking-wide"
+                            >
+                                {project.problem}
+                            </motion.p>
+                        </div>
+                    </div>
+                </section>
+            )}
+
+            {/* The Approach */}
+            {project.approach && project.approach.length > 0 && (
+                <section className="py-24 md:py-32 relative border-t border-white/5">
+                    <div className="container mx-auto px-6 relative z-10">
+                        <div className="max-w-5xl mx-auto">
+                            <motion.h2
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.7 }}
+                                className="text-sm font-black uppercase tracking-[0.3em] text-primary-500 mb-16"
+                            >
+                                The Approach
+                            </motion.h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                                {project.approach.map((item, idx) => (
+                                    <motion.div
+                                        key={idx}
+                                        initial={{ opacity: 0, y: 30 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{ once: true, margin: "-60px" }}
+                                        transition={{ duration: 0.7, delay: (idx % 2) * 0.1 }}
+                                        className="flex flex-col gap-4"
+                                    >
+                                        <div className="flex items-baseline gap-4">
+                                            <span className="text-primary-500/40 font-black font-oswald text-2xl shrink-0">0{idx + 1}</span>
+                                            <h3 className="text-xl md:text-2xl font-black font-oswald text-white uppercase tracking-tight leading-tight">
+                                                {item.title}
+                                            </h3>
+                                        </div>
+                                        <p className="text-base md:text-lg text-slate-400 leading-relaxed tracking-wide md:pl-10">
+                                            {item.body}
+                                        </p>
+                                    </motion.div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            )}
+
             {/* Highlights Section */}
-            <section className="py-32 relative">
+            <section className="py-32 relative border-t border-white/5">
                 <div className="container mx-auto px-6 relative z-10">
                     <div className="max-w-5xl mx-auto">
                         <motion.div
@@ -204,7 +300,11 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                         >
                             <div className="h-px flex-1 bg-white/10" />
                             <h2 className="text-2xl md:text-3xl font-black font-oswald uppercase tracking-[0.3em] text-slate-500">
-                                Architecture <span className="text-white">Breakdown</span>
+                                {project.approach && project.approach.length > 0 ? (
+                                    <>Technical <span className="text-white">Deep Dive</span></>
+                                ) : (
+                                    <>Architecture <span className="text-white">Breakdown</span></>
+                                )}
                             </h2>
                             <div className="h-px flex-1 bg-white/10" />
                         </motion.div>

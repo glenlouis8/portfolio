@@ -62,7 +62,7 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
                                     </div>
                                 </div>
                                 <span className="px-4 py-1.5 rounded-full glass border border-white/10 text-[10px] font-black uppercase tracking-widest text-slate-400">
-                                    {job.startDate} — {job.endDate}
+                                    {job.startDate} – {job.endDate}
                                 </span>
                             </div>
 
