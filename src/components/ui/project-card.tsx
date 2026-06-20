@@ -1,9 +1,9 @@
 "use client";
 
-import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Project } from "@/types";
 import { Github, ExternalLink, ChevronRight, Binary } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 
 
 import { cn } from "@/lib/utils";
@@ -26,33 +26,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
     const yParallax = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
 
-    // 3D Tilt Logic
-    const x = useMotionValue(0);
-    const y = useMotionValue(0);
-
-    const mouseXSpring = useSpring(x);
-    const mouseYSpring = useSpring(y);
-
-    const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["10deg", "-10deg"]);
-    const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-10deg", "10deg"]);
-
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (!containerRef.current) return;
-        const rect = containerRef.current.getBoundingClientRect();
-        const width = rect.width;
-        const height = rect.height;
-        const mouseX = e.clientX - rect.left;
-        const mouseY = e.clientY - rect.top;
-        const xPct = mouseX / width - 0.5;
-        const yPct = mouseY / height - 0.5;
-        x.set(xPct);
-        y.set(yPct);
-    };
-
     const handleMouseLeave = () => {
         setIsHovered(false);
-        x.set(0);
-        y.set(0);
     };
 
     return (
@@ -71,14 +46,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             )}
         <motion.div
             ref={containerRef}
-            onMouseMove={handleMouseMove}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={handleMouseLeave}
-            style={{
-                rotateX,
-                rotateY,
-                transformStyle: "preserve-3d",
-            }}
+            style={{ willChange: "transform" }}
             initial={{ opacity: 0, y: 60, filter: "blur(8px)" }}
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 1, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
@@ -164,7 +134,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                         <div className="mb-8 p-5 rounded-2xl bg-white/5 border-l-2 border-primary-500 w-full md:max-w-md">
                             <h4 className="text-[9px] font-black uppercase tracking-[0.2em] text-primary-500 mb-1">Key Impact</h4>
                             <p className="text-white text-xs md:text-sm font-medium italic opacity-90 leading-relaxed">
-                                "{project.keyOutcome}"
+                                &ldquo;{project.keyOutcome}&rdquo;
                             </p>
                         </div>
                     )}

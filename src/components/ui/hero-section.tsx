@@ -29,47 +29,6 @@ function AnimatedCounter({ to, suffix = "" }: { to: number; suffix?: string }) {
     return <span ref={ref}>0{suffix}</span>;
 }
 
-// Text scramble effect
-function ScrambleText({ text, delay = 0, className = "" }: { text: string; delay?: number; className?: string }) {
-    const [display, setDisplay] = useState(text);
-    const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
-
-    useEffect(() => {
-        let iter = 0;
-        let animFrame: number;
-
-        const start = () => {
-            const animate = () => {
-                iter += 0.6;
-                setDisplay(
-                    text
-                        .split("")
-                        .map((char, i) => {
-                            if (char === " ") return " ";
-                            if (i < iter) return text[i];
-                            return CHARS[Math.floor(Math.random() * CHARS.length)];
-                        })
-                        .join("")
-                );
-                if (iter < text.length) {
-                    animFrame = requestAnimationFrame(animate);
-                } else {
-                    setDisplay(text);
-                }
-            };
-            animFrame = requestAnimationFrame(animate);
-        };
-
-        const timer = setTimeout(start, delay * 1000);
-        return () => {
-            clearTimeout(timer);
-            cancelAnimationFrame(animFrame);
-        };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [text, delay]);
-
-    return <span className={className}>{display}</span>;
-}
 
 interface HeroSectionProps {
     data: { name: string; summary: string };
@@ -117,8 +76,8 @@ export function HeroSection({ data }: HeroSectionProps) {
             <div className="scanline" />
 
             {/* Animated Glow Blobs */}
-            <div className="absolute top-1/4 -left-20 w-96 h-96 bg-primary-500/10 rounded-full blur-[120px] animate-pulse-slow" />
-            <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-accent-500/10 rounded-full blur-[120px] animate-pulse-slow delay-1000" />
+            <div className="absolute top-1/4 -left-20 w-96 h-96 bg-primary-500/10 rounded-full blur-[60px] animate-pulse-slow" style={{ willChange: "transform", transform: "translateZ(0)" }} />
+            <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-accent-500/10 rounded-full blur-[60px] animate-pulse-slow delay-1000" style={{ willChange: "transform", transform: "translateZ(0)" }} />
 
             {/* Mouse spotlight */}
             {spotEnabled && (
@@ -165,12 +124,8 @@ export function HeroSection({ data }: HeroSectionProps) {
                                 transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                                 className="text-4xl sm:text-7xl md:text-9xl font-black font-oswald text-white leading-[0.85] uppercase tracking-tighter mb-6 md:mb-8"
                             >
-                                <span className="block text-primary-500">
-                                    <ScrambleText text="MARIAN" delay={0.6} />
-                                </span>
-                                <span className="block">
-                                    <ScrambleText text="GLEN LOUIS" delay={0.9} />
-                                </span>
+                                <span className="block text-primary-500">MARIAN</span>
+                                <span className="block">GLEN LOUIS</span>
                             </motion.h1>
 
                             <motion.div
