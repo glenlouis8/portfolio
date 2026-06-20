@@ -2,6 +2,7 @@
 
 import { Navbar } from "@/components/ui/navbar";
 import { HeroSection } from "@/components/ui/hero-section";
+import { AboutSection } from "@/components/ui/about-section";
 import { ProjectsSection } from "@/components/ui/projects-section";
 import { ExperienceTimeline } from "@/components/ui/experience-timeline";
 import { SkillsSection } from "@/components/ui/skills-section";
@@ -19,6 +20,7 @@ export default function Home() {
     <main className="min-h-screen bg-background selection:bg-primary-500/30">
       <Navbar />
       <HeroSection data={data.basics} />
+      <AboutSection data={data.basics} />
       <ProjectsSection data={data.projects} />
       <ExperienceTimeline data={data.experience} />
       <OSSSection data={data.oss_contributions} />

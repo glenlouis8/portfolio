@@ -7,7 +7,18 @@
     "github": "github.com/glenlouis8",
     "portfolio": "glen-louis.vercel.app",
     "location": "Buffalo, NY",
-    "summary": "I engineer Autonomous AI Agents and ML infrastructure, focusing on creating robust, audit-ready systems for the next generation of intelligent automation."
+    "summary": "I engineer Autonomous AI Agents and ML infrastructure, focusing on creating robust, audit-ready systems for the next generation of intelligent automation.",
+    "about": {
+      "headline": "Who I Am",
+      "body": "I build agentic AI systems and the ML infrastructure underneath them. The thread across my work is orchestration, fine-tuning, and refusing to ship a model I haven't measured. I care about systems that survive production, not ones that only work in a demo.",
+      "differentiators": [
+        "LangGraph + MCP agents",
+        "QLoRA SFT + DPO fine-tuning",
+        "RAGAS + perplexity eval culture",
+        "Claude Code daily driver"
+      ],
+      "status": "MS Data Science, University at Buffalo (Dec 2025). Open to ML, AI, and MLOps roles. On OPT, no sponsorship needed now."
+    }
   },
   "education": [
     {

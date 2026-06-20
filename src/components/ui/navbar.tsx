@@ -10,6 +10,7 @@ import Magnetic from "./magnetic";
 
 
 const navLinks = [
+    { name: "About", href: "/#about", id: "about" },
     { name: "Projects", href: "/#projects", id: "projects" },
     { name: "Experience", href: "/#experience", id: "experience" },
     { name: "Skills", href: "/#skills", id: "skills" },

@@ -22,6 +22,12 @@ export interface PortfolioData {
     portfolio: string;
     location: string;
     summary: string;
+    about?: {
+      headline: string;
+      body: string;
+      differentiators: string[];
+      status: string;
+    };
   };
   education: Education[];
   skills: {
