@@ -9,10 +9,12 @@ import { RevealText } from "./reveal-text";
 import { useEffect, useRef, useState } from "react";
 
 // Animated counter for stats
-function AnimatedCounter({ to, suffix = "" }: { to: number; suffix?: string }) {
+function AnimatedCounter({ to, prefix = "", suffix = "", decimals = 0 }: { to: number; prefix?: string; suffix?: string; decimals?: number }) {
     const ref = useRef<HTMLSpanElement>(null);
     const motionVal = useMotionValue(0);
     const isInView = useInView(ref, { once: true });
+
+    const format = (v: number) => prefix + v.toFixed(decimals) + suffix;
 
     useEffect(() => {
         if (!isInView) return;
@@ -20,13 +22,14 @@ function AnimatedCounter({ to, suffix = "" }: { to: number; suffix?: string }) {
             duration: 2,
             ease: "easeOut",
             onUpdate(v) {
-                if (ref.current) ref.current.textContent = Math.round(v) + suffix;
+                if (ref.current) ref.current.textContent = format(v);
             },
         });
         return controls.stop;
-    }, [isInView, motionVal, to, suffix]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isInView, motionVal, to, prefix, suffix, decimals]);
 
-    return <span ref={ref}>0{suffix}</span>;
+    return <span ref={ref}>{format(0)}</span>;
 }
 
 
@@ -246,14 +249,14 @@ export function HeroSection({ data }: HeroSectionProps) {
                     className="mt-10 md:mt-14 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-x-10 justify-items-center lg:justify-items-start"
                 >
                     {[
-                        { value: 6, suffix: "", label: "Projects" },
                         { value: 3, suffix: "+", label: "Years Experience" },
-                        { value: 100, suffix: "%", label: "RAGAS Faithfulness" },
-                        { value: 85, suffix: "%", label: "Latency Reduction" },
+                        { value: 6, suffix: "", label: "Production AI Systems" },
+                        { value: 0.02, prefix: "$", decimals: 2, label: "Cost Per AI Audit" },
+                        { value: 56.5, suffix: "%", decimals: 1, label: "Model Accuracy Gain" },
                     ].map((stat) => (
                         <div key={stat.label} className="flex flex-col items-center lg:items-start gap-1">
                             <span className="text-2xl md:text-3xl font-black font-oswald text-white">
-                                <AnimatedCounter to={stat.value} suffix={stat.suffix} />
+                                <AnimatedCounter to={stat.value} prefix={stat.prefix} suffix={stat.suffix} decimals={stat.decimals} />
                             </span>
                             <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">{stat.label}</span>
                         </div>
