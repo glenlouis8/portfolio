@@ -158,7 +158,19 @@
       "isMain": true,
       "image": "/projects/audit-ai.png",
       "category": "Agentic AI & RAG",
-      "keyOutcome": "Audits policies against 4 frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2) simultaneously, achieving 96.7% RAGAS Faithfulness and 100% Context Recall via Corrective RAG with LLM-as-judge grading."
+      "keyOutcome": "Audits policies against 4 frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2) simultaneously, achieving 96.7% RAGAS Faithfulness and 100% Context Recall via Corrective RAG with LLM-as-judge grading.",
+      "problem": "Compliance audits are slow, manual, and easy to get wrong. A single policy can satisfy NIST and quietly violate ISO, so someone has to read every policy against four separate frameworks by hand and hope they didn't miss anything. I wanted a system that checks a policy against all four at once, points to the exact page it based each answer on, and refuses to make things up when it isn't sure.",
+      "metrics": [
+        { "value": "4", "label": "Frameworks audited at the same time" },
+        { "value": "96.7%", "label": "RAGAS faithfulness, 100% context recall" },
+        { "value": "0", "label": "Phantom citations on low-confidence answers" }
+      ],
+      "approach": [
+        { "title": "Why corrective RAG", "body": "Plain RAG retrieves some chunks and hopes they're relevant. I added an LLM judge that grades every chunk first, and when the answer comes back weak, it rewrites the query in proper compliance language and tries again, up to three times before it gives up. That grading loop is what keeps the answers honest." },
+        { "title": "Why query all four frameworks in parallel", "body": "Each framework has its own index, and I query all of them at the same time through a ThreadPoolExecutor with grading batched through asyncio.gather. Worst-case latency is one LLM call no matter how many chunks come back, and every framework gets equal representation instead of whichever one happened to match first." },
+        { "title": "Why a semantic cache", "body": "A second Qdrant collection stores past questions by their embedding. Anything within 0.93 cosine similarity of an earlier question skips the entire graph and answers instantly at zero LLM cost, which matters when several people ask the same compliance question different ways." },
+        { "title": "Why page-level citations", "body": "Every claim links back to the framework name and the exact PDF page it came from. If the model isn't confident, six refusal-phrase patterns catch the low-confidence generation and it declines to answer instead of inventing a citation that looks real but isn't." }
+      ]
     },
     {
       "id": "p3",
@@ -185,7 +197,19 @@
       "isMain": false,
       "image": "/projects/finbuddy-v3.png",
       "category": "Agentic AI & RAG",
-      "keyOutcome": "Transformed raw financial visual data into semantically searchable assets with automated spending pattern analysis."
+      "keyOutcome": "Transformed raw financial visual data into semantically searchable assets with automated spending pattern analysis.",
+      "problem": "Most expense trackers make you type every purchase in by hand, and then they still can't answer a question like \"what did I spend on coffee last week\" because they match keywords, not meaning. I wanted to snap a photo of a receipt, have every line item pulled out automatically, search my spending by intent, and get the analysis done for me.",
+      "metrics": [
+        { "value": "~90%", "label": "Fewer LLM calls via caching" },
+        { "value": "1536-dim", "label": "Vector search over every expense" },
+        { "value": "temp=0", "label": "Deterministic receipt extraction" }
+      ],
+      "approach": [
+        { "title": "Why GPT-4o Vision at temperature 0", "body": "Receipts are messy and inconsistent. I run extraction at temperature 0 so the same receipt always returns the same amount, category, date, and itemized lines. I want it deterministic, not creative, because a finance tracker that guesses differently each time is useless." },
+        { "title": "Why pgvector semantic search", "body": "I embed every expense with text-embedding-3-small and search by cosine similarity, so \"coffee last week\" finds the cafe run even when the word coffee never appears on the receipt. It ranks by what you meant, not which keyword happened to match." },
+        { "title": "Why SHA-256 caching", "body": "Before any summary call, I hash the current expense snapshot and check the cache. Roughly 90% of requests hit and skip OpenAI completely. That short-circuit before the API call is where the cost savings actually come from." },
+        { "title": "Why row-level security at the database", "body": "Receipts are private financial data. I enforce ownership in Supabase RLS policies at the database layer and serve receipt images through signed URLs that expire in an hour, so nobody can reach another user's data even if the client-side logic is wrong." }
+      ]
     },
     {
       "id": "p11",
@@ -216,7 +240,19 @@
       "githubLink": "https://github.com/glenlouis8/f1_apex_guardian",
       "image": "/projects/f1-apex-guardian-ultra-4k.png",
       "category": "MLOps & Infrastructure",
-      "keyOutcome": "Optimized dashboard latency by 85% and enabled real-time anomaly detection for competitive racing telemetry."
+      "keyOutcome": "Optimized dashboard latency by 85% and enabled real-time anomaly detection for competitive racing telemetry.",
+      "problem": "F1 telemetry comes in fast and the failures that matter, like thermal spikes and high-speed electrical derating, hide inside the noise across dozens of concurrent streams. You can't watch all of that by hand in real time. I wanted a system that ingests race data on its own schedule, retrains itself, checks for drift, and flags the anomalies without me babysitting it.",
+      "metrics": [
+        { "value": "22+", "label": "Concurrent telemetry streams monitored" },
+        { "value": "85%", "label": "Lower dashboard latency via caching" },
+        { "value": "Weekly", "label": "Automated retrain and promotion" }
+      ],
+      "approach": [
+        { "title": "Why an unsupervised model", "body": "Telemetry anomalies aren't labeled, so I can't train a classifier on them. I used an Isolation Forest that finds the outliers without any labels, which is what lets it catch electrical derating and thermal spikes across 22+ streams at once instead of only the failures I already knew to look for." },
+        { "title": "Why a weekly Challenger pipeline", "body": "Every week GitHub Actions pulls fresh race data through the FastF1 API, runs a Kolmogorov-Smirnov test for distribution drift, and only promotes a new model if it beats the current champion. Full lineage is tracked in DagsHub and MLflow, and no step needs a human." },
+        { "title": "Why S3 as feature store and registry", "body": "Features, model artifacts, and metrics all live in one S3 bucket, so the training pipelines and the dashboard read from a single source of truth instead of drifting apart. It keeps the whole loop reproducible." },
+        { "title": "Why cache aggressively in the dashboard", "body": "The Streamlit app caches loaded models and S3 pulls, which cut dashboard latency and data-fetch time by about 85%. Under race-weekend load that's the difference between a tool people actually use and one that spins." }
+      ]
     },
     {
       "id": "p12",
@@ -248,7 +284,19 @@
       "githubLink": "https://github.com/glenlouis8/bike_Taxi",
       "image": "/projects/citibike-forecaster-4k-1.png",
       "category": "MLOps & Infrastructure",
-      "keyOutcome": "Engineered a high-precision recursive forecasting engine with automated drift detection and Champion/Challenger model promotion."
+      "keyOutcome": "Engineered a high-precision recursive forecasting engine with automated drift detection and Champion/Challenger model promotion.",
+      "problem": "Citi Bike's public data lags about 20 days, so you can't forecast today's demand from data that stops three weeks ago. And standing up a forecasting service usually means paying for a backend to keep running. I wanted accurate 28-hour forecasts with no server to maintain and no manual operations.",
+      "metrics": [
+        { "value": "2.94", "label": "MAE, trips per hour on 28h forecasts" },
+        { "value": "28h", "label": "Recursive forecast horizon" },
+        { "value": "$0", "label": "Backend cost beyond Vercel and S3" }
+      ],
+      "approach": [
+        { "title": "Why a recursive bridge", "body": "The public data ends about 20 days back, so I walk the model forward hour by hour, more than 480 steps, feeding each prediction back in through 28 lag features until it reaches the present. Without that bridge there is no way to forecast current demand at all, and it still lands at 2.94 MAE." },
+        { "title": "Why Champion/Challenger", "body": "A newly trained model only replaces the live one if it beats the current MAE on held-out data. Promotion runs automatically through Hopsworks and MLflow, so a worse model can never quietly ship just because it finished training." },
+        { "title": "Why a zero-server frontend", "body": "The Next.js app reads Parquet straight from S3 with hyparquet, so there's no API server in the loop. That single decision drops infrastructure cost to nothing beyond Vercel and S3." },
+        { "title": "Why monthly drift checks", "body": "Evidently compares each new training distribution against the holdout set and writes a report every cycle. Feature and target drift surface on their own instead of waiting for the forecasts to quietly get worse." }
+      ]
     },
     {
       "id": "p14",
@@ -280,7 +328,19 @@
       "isMain": true,
       "image": null,
       "category": "Computer Vision & Deep Learning",
-      "keyOutcome": "0.3% → 56.5% accuracy and 6.46 → 1.71 perplexity drop on FinQA SEC earnings via QLoRA SFT + DPO, training only 0.67% of Qwen2.5-7B parameters."
+      "keyOutcome": "0.3% → 56.5% accuracy and 6.46 → 1.71 perplexity drop on FinQA SEC earnings via QLoRA SFT + DPO, training only 0.67% of Qwen2.5-7B parameters.",
+      "problem": "General-purpose LLMs are bad at multi-step arithmetic over financial tables. Ask base Qwen2.5-7B a FinQA question about revenue growth across SEC filings and it gets 0.3% right. I wanted to teach a 7B model to actually reason over those tables without renting a giant frontier model to do it.",
+      "metrics": [
+        { "value": "0.3% → 56.5%", "label": "Accuracy after fine-tuning" },
+        { "value": "6.46 → 1.71", "label": "Perplexity drop on FinQA test set" },
+        { "value": "0.67%", "label": "Of model parameters trained" }
+      ],
+      "approach": [
+        { "title": "Why QLoRA", "body": "I fine-tuned in 4-bit with LoRA adapters on all seven projections, training only 0.67% of the weights. That's what let a 7B model fine-tune on a single A100 instead of a cluster, and it took accuracy from 0.3% to 56.5% on held-out FinQA questions." },
+        { "title": "Why add a DPO stage", "body": "After supervised fine-tuning I aligned the model with DPO on preference pairs. The win rate came back at parity, which told me SFT had already learned the correct reasoning. I kept that as an honest negative result rather than hiding a stage that didn't move the needle." },
+        { "title": "Why automate the model card", "body": "The publish script injects the real eval numbers into the README right before upload, so the accuracy and perplexity shown on HuggingFace always match what the evaluation actually produced. No stale numbers, no rounding up." },
+        { "title": "Why write SageMaker scripts", "body": "Beyond a Colab notebook, I wrote training-job and endpoint-deploy scripts targeting ml.g5.2xlarge so the model has a real production inference path. The point was a thing you could actually deploy, not just a notebook that ran once." }
+      ]
     },
     {
       "id": "p13",
@@ -311,7 +371,19 @@
       "demoLink": "https://llama-3-2-3b-sql-qlora.vercel.app/",
       "image": "/projects/llama-qlora-4k1.png",
       "category": "Computer Vision & Deep Learning",
-      "keyOutcome": "95.9% Execution Accuracy and 81.3% perplexity drop (25.84→4.82) on Text-to-SQL generation by fine-tuning only 0.67% of Llama-3.2-3B parameters via QLoRA."
+      "keyOutcome": "95.9% Execution Accuracy and 81.3% perplexity drop (25.84→4.82) on Text-to-SQL generation by fine-tuning only 0.67% of Llama-3.2-3B parameters via QLoRA.",
+      "problem": "Text-to-SQL models usually get judged on string similarity, which happily rewards a query that looks correct but returns the wrong rows. I wanted to fine-tune a small model that produces queries that actually run and return the right data, and I wanted to measure it the honest way, by executing the SQL.",
+      "metrics": [
+        { "value": "95.9%", "label": "Execution accuracy on held-out SQL" },
+        { "value": "81.3%", "label": "Perplexity drop (25.84 to 4.82)" },
+        { "value": "0.67%", "label": "Of model parameters trained" }
+      ],
+      "approach": [
+        { "title": "Why execution accuracy over ROUGE", "body": "String metrics miss logic errors, so I built an eval that runs both the generated SQL and the reference SQL against a real SQLite database and compares the result sets. That's how I can say it's 95.9% correct instead of 95.9% similar, which are very different claims." },
+        { "title": "Why QLoRA on a 3B model", "body": "I used 4-bit NF4 with LoRA adapters on all seven projections, around 20M trainable parameters. Small enough to fine-tune on a single GPU, and it dropped perplexity 81.3% across 78k Text-to-SQL examples." },
+        { "title": "Why Modal and vLLM for serving", "body": "I deployed the adapter behind vLLM on Modal for fast inference, then ran the execution eval against that live endpoint. The accuracy number comes from the real serving path, not a one-off local run that nobody else could reproduce." },
+        { "title": "Why automate Hub publishing", "body": "The publish script writes the real eval metrics into the model card before upload, so what's posted on HuggingFace always matches what was actually measured. Same discipline I hold across all my fine-tuning projects." }
+      ]
     }
   ],
   "experience": [
