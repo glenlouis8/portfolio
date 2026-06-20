@@ -3,7 +3,6 @@ import { Geist, Geist_Mono, Oswald } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/ui/smooth-scroll";
 import { Analytics } from "@vercel/analytics/react";
-import { Terminal } from "@/components/ui/terminal";
 import { ChatWidget } from "@/components/ui/chat-widget";
 
 const geistSans = Geist({
@@ -38,7 +37,6 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${oswald.variable} antialiased`}
       >
-        <Terminal />
         <SmoothScroll>
           {children}
         </SmoothScroll>

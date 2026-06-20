@@ -8,7 +8,7 @@ export default function NotFound() {
     return (
         <main className="min-h-screen bg-slate-950 text-white flex items-center justify-center relative overflow-hidden">
             <div className="absolute inset-0 bg-grid-white opacity-20 pointer-events-none" />
-            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary-500/5 blur-[180px] rounded-full pointer-events-none" />
+            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary-500/5 blur-[90px] rounded-full pointer-events-none" style={{ transform: "translate(-50%, 0) translateZ(0)" }} />
 
             <div className="container mx-auto px-6 text-center relative z-10">
                 <motion.div
@@ -18,11 +18,11 @@ export default function NotFound() {
                 >
                     <Terminal size={48} className="mx-auto text-primary-500/30 mb-10" />
 
-                    <h1 className="text-[10rem] md:text-[16rem] font-black font-oswald text-white/5 leading-none tracking-tighter select-none">
+                    <h1 className="text-7xl sm:text-9xl md:text-[16rem] font-black font-oswald text-white/5 leading-none tracking-tighter select-none">
                         404
                     </h1>
 
-                    <div className="-mt-16 md:-mt-24 mb-10">
+                    <div className="-mt-6 sm:-mt-16 md:-mt-24 mb-10">
                         <h2 className="text-3xl md:text-5xl font-black font-oswald uppercase tracking-tighter text-white mb-4">
                             Page <span className="text-primary-500 italic">Not Found</span>
                         </h2>

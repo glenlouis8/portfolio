@@ -156,7 +156,7 @@ export function SkillsSection({ data }: SkillsProps) {
             <div className="absolute inset-0 bg-grid-white opacity-20 pointer-events-none" />
 
             {/* Ambient glow */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-primary-500/5 blur-[140px] rounded-full pointer-events-none" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-primary-500/5 blur-[80px] rounded-full pointer-events-none" style={{ transform: "translate(-50%, -50%) translateZ(0)" }} />
 
             <div className="container mx-auto px-6 relative z-10">
                 {/* Header */}

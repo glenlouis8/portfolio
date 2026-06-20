@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Magnetic from "./magnetic";
 import { RevealText } from "./reveal-text";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useEffect, useRef, useState } from "react";
 
 // Animated counter for stats
@@ -45,6 +46,7 @@ export function HeroSection({ data }: HeroSectionProps) {
     const smoothX = useSpring(spotX, { stiffness: 60, damping: 20 });
     const smoothY = useSpring(spotY, { stiffness: 60, damping: 20 });
     const [spotEnabled, setSpotEnabled] = useState(false);
+    const reduced = useReducedMotion();
 
     const spotBg = useTransform(
         [smoothX, smoothY],
@@ -54,7 +56,8 @@ export function HeroSection({ data }: HeroSectionProps) {
 
     useEffect(() => {
         const hasPointer = window.matchMedia("(hover: hover)").matches;
-        if (!hasPointer) return;
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!hasPointer || prefersReduced) return;
 
         const el = sectionRef.current;
         if (!el) return;
@@ -199,19 +202,21 @@ export function HeroSection({ data }: HeroSectionProps) {
                         className="relative w-full max-w-[min(400px,62vw)] aspect-square order-1 lg:order-2 flex items-center justify-center"
                     >
                         <motion.div
-                            animate={{ rotate: [6, 8, 6], scale: [0.95, 0.98, 0.95] }}
-                            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                            animate={reduced ? { rotate: 6, scale: 0.96 } : { rotate: [6, 8, 6], scale: [0.95, 0.98, 0.95] }}
+                            transition={reduced ? { duration: 0 } : { duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                            style={{ willChange: "transform" }}
                             className="absolute inset-0 border border-white/5 rounded-[3rem]"
                         />
                         <motion.div
-                            animate={{ rotate: [-3, -5, -3], scale: [1, 1.02, 1] }}
-                            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+                            animate={reduced ? { rotate: -4, scale: 1.01 } : { rotate: [-3, -5, -3], scale: [1, 1.02, 1] }}
+                            transition={reduced ? { duration: 0 } : { duration: 10, repeat: Infinity, ease: "easeInOut" }}
+                            style={{ willChange: "transform" }}
                             className="absolute inset-0 border border-primary-500/20 rounded-[3rem]"
                         />
 
                         <div className="relative w-full h-full glass-card rounded-[3rem] overflow-hidden border border-white/10 group shadow-[0_0_50px_rgba(0,0,0,0.5)] z-10">
                             <div className="absolute inset-0 bg-slate-900 group-hover:bg-slate-800 transition-colors duration-700 flex items-center justify-center">
-                                <Terminal size={80} className="text-slate-800 group-hover:text-primary-500/20 transition-colors duration-700 animate-pulse absolute z-10" />
+                                <Terminal size={80} className={`text-slate-800 group-hover:text-primary-500/20 transition-colors duration-700 absolute z-10 ${reduced ? "" : "animate-pulse"}`} />
                                 <Image
                                     src="/photo.jpg"
                                     alt="Marian Glen Louis"
@@ -225,15 +230,15 @@ export function HeroSection({ data }: HeroSectionProps) {
                         </div>
 
                         <motion.div
-                            animate={{ y: [0, -10, 0] }}
-                            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                            animate={reduced ? { y: 0 } : { y: [0, -10, 0] }}
+                            transition={reduced ? { duration: 0 } : { duration: 4, repeat: Infinity, ease: "easeInOut" }}
                             className="absolute -top-4 -right-4 px-6 py-2 glass border border-white/10 rounded-full text-[10px] font-black uppercase tracking-widest text-primary-400 z-20"
                         >
                             Agentic AI
                         </motion.div>
                         <motion.div
-                            animate={{ y: [0, 10, 0] }}
-                            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                            animate={reduced ? { y: 0 } : { y: [0, 10, 0] }}
+                            transition={reduced ? { duration: 0 } : { duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
                             className="absolute -bottom-4 -left-4 px-6 py-2 glass border border-white/10 rounded-full text-[10px] font-black uppercase tracking-widest text-white/50 z-20"
                         >
                             MLOps

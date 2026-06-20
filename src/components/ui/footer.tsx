@@ -16,9 +16,6 @@ export function Footer({ data }: FooterProps) {
                 <p className="text-slate-600 text-[10px] font-black uppercase tracking-[0.3em]">
                     Engineered with Next.js, Tailwind v4 &amp; Framer Motion
                 </p>
-                <p className="text-slate-800 text-[10px] font-mono tracking-widest mt-3 hover:text-slate-600 transition-colors">
-                    Press / for terminal
-                </p>
             </div>
         </footer>
     );

@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Navbar } from "@/components/ui/navbar";
 import { Footer } from "@/components/ui/footer";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useState } from "react";
 
 function renderBold(text: string) {
@@ -23,6 +24,7 @@ interface ProjectDetailClientProps {
 
 export function ProjectDetailClient({ project, basics }: ProjectDetailClientProps) {
     const [lightboxOpen, setLightboxOpen] = useState(false);
+    const reduced = useReducedMotion();
 
     const { scrollYProgress } = useScroll();
     const scaleX = useSpring(scrollYProgress, {
@@ -46,9 +48,10 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                 {/* Background Accents */}
                 <div className="absolute inset-0 bg-grid-white opacity-20 pointer-events-none" />
                 <motion.div
-                    animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
-                    transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-primary-500/10 blur-[180px] rounded-full pointer-events-none"
+                    animate={reduced ? { scale: 1, opacity: 0.15 } : { scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
+                    transition={reduced ? { duration: 0 } : { duration: 10, repeat: Infinity, ease: "easeInOut" }}
+                    style={{ transform: "translate(-50%, 0) translateZ(0)" }}
+                    className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-primary-500/10 blur-[90px] rounded-full pointer-events-none"
                 />
 
                 <div className="container mx-auto px-6 relative z-10">
@@ -174,7 +177,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                                     src={project.image}
                                     alt={project.name}
                                     fill
-                                    className="object-cover transition-transform duration-[2s] group-hover:scale-105"
+                                    className="object-cover transition-transform duration-[1s] group-hover:scale-105"
                                     priority
                                 />
                             )}
@@ -322,7 +325,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                                     }
                                 }
                             }}
-                            className="grid grid-cols-1 gap-12"
+                            className="grid grid-cols-1 gap-6 md:gap-12"
                         >
                             {project.highlights.map((highlight, idx) => (
                                 <motion.div

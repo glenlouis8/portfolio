@@ -36,7 +36,7 @@ export function OSSSection({ data }: OSSProps) {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: i * 0.1 }}
                             viewport={{ once: true }}
-                            className="group glass-card rounded-2xl border border-white/10 p-8 hover:border-primary-500/30 transition-colors duration-500"
+                            className="group glass-card rounded-2xl border border-white/10 p-5 sm:p-8 hover:border-primary-500/30 transition-colors duration-500"
                         >
                             {/* Header */}
                             <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">

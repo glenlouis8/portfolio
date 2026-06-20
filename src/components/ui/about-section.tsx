@@ -15,7 +15,7 @@ export function AboutSection({ data }: AboutProps) {
     return (
         <section id="about" className="py-24 md:py-32 relative bg-slate-950 border-y border-white/5 overflow-hidden">
             <div className="absolute inset-0 bg-grid-white opacity-20 pointer-events-none" />
-            <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[400px] bg-primary-500/5 blur-[140px] rounded-full pointer-events-none" />
+            <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[400px] bg-primary-500/5 blur-[80px] rounded-full pointer-events-none" style={{ transform: "translate(0, -50%) translateZ(0)" }} />
 
             <div className="container mx-auto px-6 relative z-10">
                 <div className="max-w-4xl mx-auto">

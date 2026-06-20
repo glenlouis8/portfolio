@@ -55,7 +55,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
         >
             <div className="scanline absolute inset-0 pointer-events-none" />
             <div className="absolute inset-0 bg-grid-white opacity-10 pointer-events-none" />
-            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary-500/5 blur-[150px] rounded-full pointer-events-none" />
+            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary-500/5 blur-[80px] rounded-full pointer-events-none" />
 
             <div className="w-full max-w-md px-8 relative z-10">
                 {/* Terminal boot lines */}

@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { useIsTouch } from "@/lib/use-reduced-motion";
 
 export default function Magnetic({ children }: { children: React.ReactNode }) {
     const ref = useRef<HTMLDivElement>(null);
     const [position, setPosition] = useState({ x: 0, y: 0 });
+    const isTouch = useIsTouch();
 
     const handleMouse = (e: React.MouseEvent) => {
         const { clientX, clientY } = e;
@@ -23,6 +25,10 @@ export default function Magnetic({ children }: { children: React.ReactNode }) {
     };
 
     const { x, y } = position;
+
+    if (isTouch) {
+        return <div style={{ position: "relative" }}>{children}</div>;
+    }
 
     return (
         <motion.div

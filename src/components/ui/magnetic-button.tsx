@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useRef, ReactNode } from "react";
+import { useIsTouch } from "@/lib/use-reduced-motion";
 
 interface MagneticButtonProps {
     children: ReactNode;
@@ -11,6 +12,7 @@ interface MagneticButtonProps {
 
 export function MagneticButton({ children, className, onClick }: MagneticButtonProps) {
     const ref = useRef<HTMLButtonElement>(null);
+    const isTouch = useIsTouch();
 
     const x = useMotionValue(0);
     const y = useMotionValue(0);
@@ -36,6 +38,14 @@ export function MagneticButton({ children, className, onClick }: MagneticButtonP
     function handleMouseLeave() {
         x.set(0);
         y.set(0);
+    }
+
+    if (isTouch) {
+        return (
+            <button className={className} onClick={onClick}>
+                {children}
+            </button>
+        );
     }
 
     return (
