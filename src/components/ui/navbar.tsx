@@ -37,8 +37,8 @@ export function Navbar() {
     // Active section detection via IntersectionObserver (home page only)
     useEffect(() => {
         if (!isHomePage) {
-            setActiveSection(null);
-            return;
+            const id = setTimeout(() => setActiveSection(null), 0);
+            return () => clearTimeout(id);
         }
 
         const sectionIds = navLinks.map((l) => l.id);
