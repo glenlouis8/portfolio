@@ -99,12 +99,12 @@
         "Clerk"
       ],
       "highlights": [
-        "Architected 8-parallel-agent orchestration layer using **LangGraph** and **ThreadPoolExecutor**, spawning one specialist sub-agent per AWS service (IAM, S3, EC2, VPC, RDS, Lambda, CloudTrail, Security Groups) with isolated tool sets and LLM loops; parallel execution cuts scan time **~8x** vs. sequential.",
-        "Implemented 5-stage interrupt-based state machine (Orchestrator → Report Generator → Safety Gate → Remediator → Verifier) with **LangGraph's `interrupt_before`** checkpoint. Zero AWS changes execute without explicit operator approval; agent auto-remediates **100% of detected vulnerabilities** after single sign-off.",
-        "Engineered custom **MCP server** subprocess (JSON-RPC over stdio) isolating all boto3 calls from LangGraph; background asyncio event loop bridges async MCP protocol to synchronous **LangGraph ToolNode**, preventing event-loop conflicts across 8 concurrent agent threads.",
-        "Implemented 3-layer credential security: **Fernet** encryption at rest, 30-min inactivity purge (background thread, 5-min sweep interval), explicit wipe on sign-out. Zero plaintext credentials touch disk.",
-        "Mapped **8 CIS AWS Foundations Benchmark controls** to automated scan checks with per-control pass/fail and aggregate compliance scoring stored in **PostgreSQL**; reduced per-scan LLM cost to ~$0.02 using **Gemini 2.0 Flash**.",
-        "Instrumented end-to-end observability via **Langfuse**. Every LLM call, tool invocation, and latency across all 5 pipeline phases captured as structured traces; 25-test suite (24 passed, 1 xfailed/moto limitation) covers credential encryption, remediation tools, and report parser."
+        "Architected 8-parallel-agent orchestration layer using LangGraph and ThreadPoolExecutor, spawning one specialist sub-agent per AWS service (IAM, S3, EC2, VPC, RDS, Lambda, CloudTrail, Security Groups) with isolated tool sets and LLM loops; parallel execution cuts scan time **~8x** vs. sequential.",
+        "Implemented 5-stage interrupt-based state machine (Orchestrator → Report Generator → Safety Gate → Remediator → Verifier) with LangGraph's `interrupt_before` checkpoint. Zero AWS changes execute without explicit operator approval; agent auto-remediates **100% of detected vulnerabilities** after single sign-off.",
+        "Engineered custom MCP server subprocess (JSON-RPC over stdio) isolating all boto3 calls from LangGraph; background asyncio event loop bridges async MCP protocol to synchronous LangGraph ToolNode, preventing event-loop conflicts across 8 concurrent agent threads.",
+        "Implemented 3-layer credential security: Fernet encryption at rest, 30-min inactivity purge (background thread, 5-min sweep interval), explicit wipe on sign-out. Zero plaintext credentials touch disk.",
+        "Mapped **8 CIS AWS Foundations Benchmark controls** to automated scan checks with per-control pass/fail and aggregate compliance scoring stored in PostgreSQL; reduced per-scan LLM cost to ~$0.02 using **Gemini 2.0 Flash**.",
+        "Instrumented end-to-end observability via Langfuse. Every LLM call, tool invocation, and latency across all 5 pipeline phases captured as structured traces; 25-test suite (24 passed, 1 xfailed/moto limitation) covers credential encryption, remediation tools, and report parser."
       ],
       "summary": "A full-stack agentic security platform orchestrated by a 5-stage LangGraph pipeline with 8 parallel specialist sub-agents. Scans an AWS account across 8 services, auto-remediates vulnerabilities after human approval, and verifies fixes, backed by 21 MCP-compliant boto3 tools and a Next.js 15 dashboard.",
       "demoLink": "https://remedi-kohl-seven.vercel.app/",
@@ -146,11 +146,11 @@
         "uv"
       ],
       "highlights": [
-        "Engineered Corrective RAG pipeline using **LangGraph** state machine with LLM-as-judge document grading and autonomous query reformulation loop (up to 3 retries before fallback), auditing policies simultaneously against **NIST CSF 2.0**, **NIST SP 800-53**, **ISO 27001:2022**, and **SOC 2**.",
-        "Parallelized retrieval across all 4 framework indexes via **ThreadPoolExecutor** and document grading via **asyncio.gather**. Worst-case grading latency equals 1 LLM call regardless of chunk count; equal framework representation guaranteed.",
-        "Built semantic cache in second **Qdrant Cloud** collection at cosine similarity threshold 0.93. Near-duplicate queries skip the full graph, delivering near-instant response at zero LLM cost.",
+        "Engineered Corrective RAG pipeline using LangGraph state machine with LLM-as-judge document grading and autonomous query reformulation loop (up to 3 retries before fallback), auditing policies simultaneously against **NIST CSF 2.0**, **NIST SP 800-53**, **ISO 27001:2022**, and **SOC 2**.",
+        "Parallelized retrieval across all 4 framework indexes via ThreadPoolExecutor and document grading via asyncio.gather. Worst-case grading latency equals 1 LLM call regardless of chunk count; equal framework representation guaranteed.",
+        "Built semantic cache in second Qdrant Cloud collection at cosine similarity threshold 0.93. Near-duplicate queries skip the full graph, delivering near-instant response at zero LLM cost.",
         "Engineered page-level citation system linking every answer to exact source document and page number from official PDFs. Zero phantom citations via 6-pattern refusal-phrase detection on low-confidence generations.",
-        "Built automated **RAGAS** evaluation harness across 33 adversarial questions spanning all 4 frameworks: Faithfulness **96.7%**, Context Recall **100%**, Context Precision **79.4%**, Answer Relevancy **77.6%**."
+        "Built automated RAGAS evaluation harness across 33 adversarial questions spanning all 4 frameworks: Faithfulness **96.7%**, Context Recall **100%**, Context Precision **79.4%**, Answer Relevancy **77.6%**."
       ],
       "summary": "Architected an Agentic RAG system using LangGraph and CRAG to audit organizational policies against 4 major cybersecurity frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2). Optimized with parallelized retrieval, semantic routing, and real-time FastAPI SSE streaming.",
       "demoLink": "https://audit-ai-neon.vercel.app/",
@@ -186,10 +186,10 @@
       ],
       "highlights": [
         "Built a **GPT-4o Vision** receipt intelligence pipeline at temperature=0 for deterministic extraction of amount, category, date, and itemized line items; ran a separate **GPT-4o-mini** pass on raw OCR text to generate per-receipt insights (store name, unusual spend flag, category guess) stored in `expenses.insights_json` for zero-latency display.",
-        "Engineered semantic search using **1536-dim** embeddings via `text-embedding-3-small` stored in **pgvector**, with a `match_expenses` cosine similarity RPC and 600ms client-side debounce, enabling natural language retrieval (\"coffee last week\", \"anything from Whole Foods\") ranked by intent rather than keyword.",
+        "Engineered semantic search using **1536-dim** embeddings via `text-embedding-3-small` stored in pgvector, with a `match_expenses` cosine similarity RPC and 600ms client-side debounce, enabling natural language retrieval (\"coffee last week\", \"anything from Whole Foods\") ranked by intent rather than keyword.",
         "Reduced LLM API costs **~90%** via **SHA-256** hashing of the current expense snapshot, short-circuiting summary generation on cache hits before any OpenAI call.",
         "Designed Budget Shield (velocity-based spend/day × days_in_month projection, zero LLM, instant response) and Smart Switch (50-transaction **GPT-4o-mini** pass returning one high-impact savings recommendation, e.g. \"switch Disney+ to annual, saves $24/year\").",
-        "Architected multi-tenant row-level security enforced at the **Supabase** database layer via RLS policies, and secured receipt storage with server-generated signed URLs (1-hour expiry) via an ownership-verifying API route, preventing unauthorized access regardless of client-side logic."
+        "Architected multi-tenant row-level security enforced at the Supabase database layer via RLS policies, and secured receipt storage with server-generated signed URLs (1-hour expiry) via an ownership-verifying API route, preventing unauthorized access regardless of client-side logic."
       ],
       "summary": "Developed a full-stack AI platform for personal finance tracking using GPT-4o Vision and OCR. Engineered a vector search architecture with pgvector and Supabase, and implemented an asynchronous insights engine for automated financial intelligence.",
       "demoLink": "https://finbuddy-flame.vercel.app",
@@ -229,10 +229,10 @@
         "Plotly"
       ],
       "highlights": [
-        "Architected a cloud-native monitoring system for F1 telemetry, integrating **GitHub Actions** for CI/CD automation and **AWS S3** as a centralized Feature Store and Model Registry.",
-        "Engineered a weekly Challenger pipeline that automates data ingestion via **FastF1** API, executes Kolmogorov-Smirnov statistical drift detection, and promotes high-performing models to production using **DagsHub/MLflow** for full lineage tracking.",
-        "Developed and deployed an unsupervised **Isolation Forest** model to identify high-speed electrical derating and thermal anomalies, achieving real-time diagnostic classification across **22+** concurrent telemetry streams.",
-        "Launched a high-concurrency **Streamlit** dashboard on Hugging Face Spaces, optimized with custom **Docker** containers and multi-layer resource caching (`@st.cache_resource`) to reduce dashboard latency and S3 data-pull times by **85%**."
+        "Architected a cloud-native monitoring system for F1 telemetry, integrating GitHub Actions for CI/CD automation and **AWS S3** as a centralized Feature Store and Model Registry.",
+        "Engineered a weekly Challenger pipeline that automates data ingestion via **FastF1** API, executes Kolmogorov-Smirnov statistical drift detection, and promotes high-performing models to production using DagsHub/MLflow for full lineage tracking.",
+        "Developed and deployed an unsupervised Isolation Forest model to identify high-speed electrical derating and thermal anomalies, achieving real-time diagnostic classification across **22+** concurrent telemetry streams.",
+        "Launched a high-concurrency Streamlit dashboard on Hugging Face Spaces, optimized with custom Docker containers and multi-layer resource caching (`@st.cache_resource`) to reduce dashboard latency and S3 data-pull times by **85%**."
       ],
       "summary": "Architected a cloud-native MLOps system for real-time F1 2026 telemetry monitoring using unsupervised Isolation Forest models for anomaly detection. Built a GitHub Actions-orchestrated 'Challenger' pipeline with automated KS-Test drift detection, AWS S3 feature storage, and a high-performance Streamlit dashboard.",
       "isMain": true,
@@ -272,11 +272,11 @@
         "Vercel"
       ],
       "highlights": [
-        "Architected production MLOps system on **GitHub Actions** with 3 independent scheduled pipelines (feature engineering, training, hourly inference) forecasting NYC Citi Bike demand across top-3 stations. Zero manual ops, runs continuously in CI.",
-        "Engineered recursive bridge algorithm to overcome ~20-day Citi Bike publication lag, walking 480+ hourly steps via 28 autoregressive lag features, achieving **MAE of 2.94 trips/hour** on 28h **LightGBM** demand forecasts.",
-        "Built Champion/Challenger model registry on **Hopsworks** + **MLflow** (DagsHub) with automated promotion gating (challenger promoted only on strict MAE improvement). Full experiment lineage, zero manual deployments.",
-        "Eliminated Python backend by building zero-server **Next.js** frontend. API routes parse S3 Parquet directly via **hyparquet**, cutting infrastructure cost to **$0** beyond Vercel and S3.",
-        "Implemented monthly drift monitoring with **Evidently AI** that auto-generates train vs. holdout distribution reports each retraining cycle, surfacing feature and target drift without manual inspection."
+        "Architected production MLOps system on GitHub Actions with 3 independent scheduled pipelines (feature engineering, training, hourly inference) forecasting NYC Citi Bike demand across top-3 stations. Zero manual ops, runs continuously in CI.",
+        "Engineered recursive bridge algorithm to overcome ~20-day Citi Bike publication lag, walking 480+ hourly steps via 28 autoregressive lag features, achieving **MAE of 2.94 trips/hour** on 28h LightGBM demand forecasts.",
+        "Built Champion/Challenger model registry on Hopsworks + MLflow (DagsHub) with automated promotion gating (challenger promoted only on strict MAE improvement). Full experiment lineage, zero manual deployments.",
+        "Eliminated Python backend by building zero-server Next.js frontend. API routes parse S3 Parquet directly via hyparquet, cutting infrastructure cost to **$0** beyond Vercel and S3.",
+        "Implemented monthly drift monitoring with Evidently AI that auto-generates train vs. holdout distribution reports each retraining cycle, surfacing feature and target drift without manual inspection."
       ],
       "summary": "Built an end-to-end ML system for 28-hour City Bike demand forecasting with a recursive LightGBM engine and automated Champion/Challenger MLOps pipeline. Deployed a full-stack Next.js dashboard with geospatial visualization and AWS S3 data infrastructure.",
       "isMain": true,
@@ -316,11 +316,11 @@
         "Python"
       ],
       "highlights": [
-        "Fine-tuned **Qwen2.5-7B-Instruct** on **8K FinQA** SEC earnings samples via **QLoRA** (NF4 4-bit, double quant, LoRA r=16 α=32 across all 7 projections). Accuracy jumped **0.3% → 56.5%** (+56.2pp) while training only **0.67% of parameters**.",
+        "Fine-tuned **Qwen2.5-7B-Instruct** on **8K FinQA** SEC earnings samples via QLoRA (NF4 4-bit, double quant, LoRA r=16 α=32 across all 7 projections). Accuracy jumped **0.3% → 56.5%** (+56.2pp) while training only **0.67% of parameters**.",
         "Perplexity dropped **6.46 → 1.71** (base → SFT) on FinQA test set (313 examples), indicating strong adaptation to multi-step arithmetic reasoning over financial tables.",
-        "Built **DPO alignment** stage using **TRL DPOTrainer** with synthetic preference pairs on top of SFT checkpoint. Win rate parity confirmed SFT had already internalized correct reasoning patterns.",
-        "Automated **HuggingFace Hub** publishing pipeline that injects real eval metrics (accuracy, perplexity) into model card README before upload, ensuring published numbers always match actual results.",
-        "Implemented **AWS SageMaker** training job scripts for both SFT and DPO stages plus endpoint deployment to `ml.g5.2xlarge`, a full production inference path beyond Colab."
+        "Built DPO alignment stage using TRL DPOTrainer with synthetic preference pairs on top of SFT checkpoint. Win rate parity confirmed SFT had already internalized correct reasoning patterns.",
+        "Automated HuggingFace Hub publishing pipeline that injects real eval metrics (accuracy, perplexity) into model card README before upload, ensuring published numbers always match actual results.",
+        "Implemented AWS SageMaker training job scripts for both SFT and DPO stages plus endpoint deployment to `ml.g5.2xlarge`, a full production inference path beyond Colab."
       ],
       "summary": "Fine-tuned Qwen2.5-7B-Instruct on FinQA (SEC filings) via QLoRA SFT + DPO alignment. Achieved 0.3% → 56.5% accuracy and 6.46 → 1.71 perplexity drop while training only 0.67% of parameters. Published to HuggingFace Hub with automated metric injection and AWS SageMaker deployment scripts.",
       "githubLink": "https://github.com/glenlouis8/finreason",
@@ -360,10 +360,10 @@
         "HuggingFace Hub"
       ],
       "highlights": [
-        "Fine-tuned Llama-3.2-3B on **78K+** Text-to-SQL samples (b-mc2/sql-create-context) via **QLoRA** (4-bit NF4 + double quantization, **LoRA** r=16 α=32 across all 7 attention/MLP projections). Perplexity dropped **81.3%** (25.84→4.82) while training only **0.67% of model weights** (~20M of 3B params).",
-        "Achieved **95.9% Execution Accuracy** (47/49) on held-out samples evaluated via **Modal** inference. It runs model-generated SQL and reference SQL against in-memory SQLite populated with synthetic data, comparing result sets to catch logic errors string-similarity metrics miss.",
-        "ROUGE-L improved **0.259→0.353** (+36.3%) on 200-sample held-out test; built full inference stack with CLI REPL, base model comparison mode, and remote adapter loading from **HuggingFace Hub**.",
-        "Deployed production inference server on **Modal** using **vLLM** for optimized throughput; built **Next.js** frontend for live query generation demos.",
+        "Fine-tuned Llama-3.2-3B on **78K+** Text-to-SQL samples (b-mc2/sql-create-context) via QLoRA (4-bit NF4 + double quantization, LoRA r=16 α=32 across all 7 attention/MLP projections). Perplexity dropped **81.3%** (25.84→4.82) while training only **0.67% of model weights** (~20M of 3B params).",
+        "Achieved **95.9% Execution Accuracy** (47/49) on held-out samples evaluated via Modal inference. It runs model-generated SQL and reference SQL against in-memory SQLite populated with synthetic data, comparing result sets to catch logic errors string-similarity metrics miss.",
+        "ROUGE-L improved **0.259→0.353** (+36.3%) on 200-sample held-out test; built full inference stack with CLI REPL, base model comparison mode, and remote adapter loading from HuggingFace Hub.",
+        "Deployed production inference server on Modal using vLLM for optimized throughput; built Next.js frontend for live query generation demos.",
         "Automated Hub publishing pipeline that injects real eval metrics into model card README before upload, ensuring published numbers always match actual results."
       ],
       "isMain": false,
@@ -394,7 +394,7 @@
       "startDate": "Apr 2026",
       "endDate": "Present",
       "highlights": [
-        "Automated real estate contract data extraction by building a **Gemini** multimodal OCR pipeline (**FastAPI** on Render) parsing property PDFs into Google Sheets, eliminating manual data entry for the KW transaction coordinator team.",
+        "Automated real estate contract data extraction by building a Gemini multimodal OCR pipeline (FastAPI on Render) parsing property PDFs into Google Sheets, eliminating manual data entry for the KW transaction coordinator team.",
         "Designed AI lead automation system connecting Brivity, Fello, and Mojo with AI-driven text follow-up, covering lead intake, re-engagement flows, and TCPA-compliant deduplication logic."
       ]
     },
@@ -418,7 +418,7 @@
       "startDate": "Aug 2025",
       "endDate": "Dec 2025",
       "highlights": [
-        "Engineered a real-time Computer Vision quality control system using **YOLOv8 Nano** and **OpenCV** to inspect **30M+ daily tickets**, achieving **88.1% mAP** and **sub-100ms inference** to eliminate high-speed production bottlenecks.",
+        "Engineered a real-time Computer Vision quality control system using **YOLOv8 Nano** and OpenCV to inspect **30M+ daily tickets**, achieving **88.1% mAP** and **sub-100ms inference** to eliminate high-speed production bottlenecks.",
         "Developed a defect analysis pipeline evaluating pixel color intensity and bounding box dimensions, capturing **86.67%** of critical micro-defects while maintaining **88.45% precision** to ensure no good material was wasted.",
         "Built a predictive maintenance module tracking dimensional drift and color deviation over time, establishing warning thresholds (**Delta E > 15**) to proactively alert operators before production failures occurred."
       ],
@@ -452,9 +452,9 @@
       "title": "Fix: sync invocation for async-only MCP tools in LangGraph",
       "description": "Identified a critical flaw in the existing fix for StructuredTool._run(): it rejected sync calls from inside a running event loop, the exact LangGraph case it was meant to solve. Proposed the correct two-path ThreadPoolExecutor pattern; author adopted it in a same-day force-push.",
       "highlights": [
-        "Diagnosed that PR #538's approach raised **RuntimeError** when called from inside a running event loop, failing silently in **LangGraph**'s async context, the most common production use case.",
-        "Proposed two-path fix: `asyncio.run()` when no loop is running, **ThreadPoolExecutor** spawning a clean thread when one is. Pattern derived from production bridge code in Remedi.",
-        "Author adopted the approach in force-push commit `734e08f` the same day; fix enables **LangGraph** `ToolNode` to invoke async-only **MCP** tools synchronously without blocking or loop nesting."
+        "Diagnosed that PR #538's approach raised RuntimeError when called from inside a running event loop, failing silently in LangGraph's async context, the most common production use case.",
+        "Proposed two-path fix: `asyncio.run()` when no loop is running, ThreadPoolExecutor spawning a clean thread when one is. Pattern derived from production bridge code in Remedi.",
+        "Author adopted the approach in force-push commit `734e08f` the same day; fix enables LangGraph `ToolNode` to invoke async-only MCP tools synchronously without blocking or loop nesting."
       ]
     }
   ],
