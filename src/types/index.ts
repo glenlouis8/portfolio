@@ -70,6 +70,7 @@ export interface Experience {
   location: string;
   startDate: string;
   endDate: string;
+  employmentType?: string;
   highlights: string[];
   logo?: string;
 }

@@ -393,9 +393,9 @@
       "location": "Buffalo, NY",
       "startDate": "Apr 2026",
       "endDate": "Present",
+      "employmentType": "Part-time",
       "highlights": [
-        "Automated real estate contract data extraction by building a Gemini multimodal OCR pipeline (FastAPI on Render) parsing property PDFs into Google Sheets, eliminating manual data entry for the KW transaction coordinator team.",
-        "Designed AI lead automation system connecting Brivity, Fello, and Mojo with AI-driven text follow-up, covering lead intake, re-engagement flows, and TCPA-compliant deduplication logic."
+        "Automated real estate contract data extraction by building a Gemini multimodal OCR pipeline (FastAPI on Render) parsing property PDFs into Google Sheets, eliminating manual data entry for the KW transaction coordinator team."
       ]
     },
     {
@@ -404,10 +404,10 @@
       "location": "Buffalo, NY",
       "startDate": "Mar 2026",
       "endDate": "Present",
+      "employmentType": "Part-time",
       "highlights": [
         "Engineered Pearson correlation pipeline across **2.1M** DAM price rows and 26,304 weather records for NYPA's Virtual Power Plant research. Identified transmission congestion as the dominant LBMP driver (r=0.89–0.95 across all 5 nodes, both seasons), outweighing temperature by 3×; finding validated by project lead.",
-        "Implemented percentile-based outlier detection (p1/p99) across **32** Long Island transmission nodes, flagging **1,312** high-price hours averaging $292–$492/MWh (peak **$1,323** at Huntington), attributing spikes to east-end transmission bottleneck and hour-of-day capacity constraints.",
-        "Built RTM resampling pipeline converting **2.19M** 5-min interval records to hourly aggregates across 3 spot months, producing hour-of-day correlation analysis revealing morning ramp (hours 8–10) as peak weather-price coupling window for VPP dispatch targeting."
+        "Implemented percentile-based outlier detection (p1/p99) across **32** Long Island transmission nodes, flagging **1,312** high-price hours averaging $292–$492/MWh (peak **$1,323** at Huntington), attributing spikes to east-end transmission bottleneck and hour-of-day capacity constraints."
       ],
       "logo": "/logos/ub.svg"
     },
@@ -417,10 +417,10 @@
       "location": "Buffalo, NY",
       "startDate": "Aug 2025",
       "endDate": "Dec 2025",
+      "employmentType": "Part-time",
       "highlights": [
         "Engineered a real-time Computer Vision quality control system using **YOLOv8 Nano** and OpenCV to inspect **30M+ daily tickets**, achieving **88.1% mAP** and **sub-100ms inference** to eliminate high-speed production bottlenecks.",
-        "Developed a defect analysis pipeline evaluating pixel color intensity and bounding box dimensions, capturing **86.67%** of critical micro-defects while maintaining **88.45% precision** to ensure no good material was wasted.",
-        "Built a predictive maintenance module tracking dimensional drift and color deviation over time, establishing warning thresholds (**Delta E > 15**) to proactively alert operators before production failures occurred."
+        "Developed a defect analysis pipeline evaluating pixel color intensity and bounding box dimensions, capturing **86.67%** of critical micro-defects while maintaining **88.45% precision** to ensure no good material was wasted."
       ],
       "logo": "/logos/nissha.png"
     },
@@ -430,6 +430,7 @@
       "location": "Bengaluru, India",
       "startDate": "May 2022",
       "endDate": "Aug 2024",
+      "employmentType": "Full-time",
       "highlights": [
         "Engineered Python automation suite replacing manual auditing with programmatic validation of row counts, schema parity, and type consistency across SQL Server → Snowflake migrations feeding downstream ML pipelines.",
         "Implemented source-to-target data integrity checks ensuring **100%** structural accuracy across full pipeline; reconciled Power BI KPIs against Snowflake ground truth to validate ML-consumed aggregates.",

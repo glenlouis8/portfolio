@@ -54,6 +54,11 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
                                             <p className="text-primary-500 font-black text-sm uppercase tracking-[0.2em]">
                                                 {job.position}
                                             </p>
+                                            {job.employmentType && (
+                                                <span className="px-2 py-0.5 rounded-full bg-primary-500/10 border border-primary-500/20 text-[9px] font-black uppercase tracking-widest text-primary-400">
+                                                    {job.employmentType}
+                                                </span>
+                                            )}
                                             <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest flex items-center gap-1.5 opacity-60">
                                                 <span className="w-1 h-1 rounded-full bg-slate-700" />
                                                 {job.location}
