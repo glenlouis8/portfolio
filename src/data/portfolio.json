@@ -255,47 +255,48 @@
       ]
     },
     {
-      "id": "p12",
-      "name": "CitiBike Demand Forecaster: Recursive ML & MLOps Pipeline",
-      "description": "End-to-end ML system for 28-hour City Bike demand forecasting using LightGBM with a recursive multi-step prediction engine, automated Champion/Challenger MLOps pipeline, and a full-stack Next.js dashboard.",
+      "id": "p15",
+      "name": "VoltCast: 24-Hour US Electricity Demand Forecasting",
+      "description": "Serverless MLOps system forecasting the next 24 hours of electricity demand for 4 US grid regions (CAL, ERCOT, PJM, MISO) using a Transformer built from scratch in PyTorch. No always-on backend: scheduled GitHub Actions ingest, validate, train, evaluate, register, serve, and drift-gate retraining; a Next.js dashboard reads forecasts directly from S3.",
       "skills": [
-        "LightGBM",
+        "PyTorch",
+        "Transformers (from scratch)",
         "MLflow",
+        "DagsHub",
         "Evidently AI",
+        "Pandera",
+        "AWS S3 (boto3)",
         "GitHub Actions",
-        "AWS S3",
         "Next.js",
-        "Tailwind CSS",
-        "PyArrow",
-        "Python",
-        "Docker",
-        "Vercel"
+        "Vercel",
+        "uv",
+        "Python"
       ],
       "highlights": [
-        "Architected production MLOps system on GitHub Actions with 3 independent scheduled pipelines (feature engineering, training, hourly inference) forecasting NYC Citi Bike demand across top-3 stations. Zero manual ops, runs continuously in CI.",
-        "Engineered recursive bridge algorithm to overcome ~20-day Citi Bike publication lag, walking 480+ hourly steps via 28 autoregressive lag features, achieving **MAE of 2.94 trips/hour** on 28h LightGBM demand forecasts.",
-        "Built Champion/Challenger model registry on Hopsworks + MLflow (DagsHub) with automated promotion gating (challenger promoted only on strict MAE improvement). Full experiment lineage, zero manual deployments.",
-        "Eliminated Python backend by building zero-server Next.js frontend. API routes parse S3 Parquet directly via hyparquet, cutting infrastructure cost to **$0** beyond Vercel and S3.",
-        "Implemented monthly drift monitoring with Evidently AI that auto-generates train vs. holdout distribution reports each retraining cycle, surfacing feature and target drift without manual inspection."
+        "Built a TemporalTransformer layer by layer in PyTorch (no HuggingFace, no `Trainer`): linear projection, sin/cos positional encoding, 2 encoder layers (nhead=4, dim_feedforward=256), one-shot 168h-in to 24h-out head. Beats a strong naive baseline by **32.8%** (CAL test MAE **1,050 MW**, **3.24% MAPE**) and crowns champion across all 4 regions.",
+        "Engineered a Champion/Challenger registry on DagsHub MLflow: `registry.py` evaluates Transformer vs LSTM on an untouched test set and only promotes a challenger that beats the live champion by **>1%** test MAE. No worse model can silently ship.",
+        "Designed a drift-gated hybrid retraining loop with Evidently: K-S test compares fresh EIA pulls against the champion's pinned training distribution (snapshot saved at crowning time). Retrain fires on drift **OR** a 30-day champion age cap to catch slow shifts the statistical test misses.",
+        "Ran the entire ingest to serve loop serverless on GitHub Actions (hourly forecast, weekly retrain, manual full rebuild) on free public-repo CPU runners, holding compute cost at **~$0**. Raw data is re-pulled from EIA each run (rolling 5-year window), nothing stored stale.",
+        "Enforced leak-free time-series discipline: 70/15/15 chronological splits never shuffled, scalers fit on training data only, test set never touched during training or tuning. Pandera data contract rejects nulls, spikes, and gaps before any row reaches the model."
       ],
-      "summary": "Built an end-to-end ML system for 28-hour City Bike demand forecasting with a recursive LightGBM engine and automated Champion/Challenger MLOps pipeline. Deployed a full-stack Next.js dashboard with geospatial visualization and AWS S3 data infrastructure.",
+      "summary": "End-to-end serverless MLOps system that forecasts 24-hour electricity demand for 4 US grid regions with a from-scratch PyTorch Transformer. Full production loop (ingest, validate, train, register, serve, drift-monitor, retrain) runs on scheduled GitHub Actions with a DagsHub MLflow registry, S3 storage, and a live Next.js dashboard.",
       "isMain": true,
-      "demoLink": "https://bike-taxi.vercel.app",
-      "githubLink": "https://github.com/glenlouis8/bike_Taxi",
-      "image": "/projects/citibike-forecaster-4k-1.png",
+      "demoLink": "https://voltcast-gules.vercel.app",
+      "githubLink": "https://github.com/glenlouis8/voltcast",
+      "image": "/projects/voltcast.png",
       "category": "MLOps & Infrastructure",
-      "keyOutcome": "Engineered a high-precision recursive forecasting engine with automated drift detection and Champion/Challenger model promotion.",
-      "problem": "Citi Bike's public data lags about 20 days, so you can't forecast today's demand from data that stops three weeks ago. And standing up a forecasting service usually means paying for a backend to keep running. I wanted accurate 28-hour forecasts with no server to maintain and no manual operations.",
+      "keyOutcome": "From-scratch PyTorch Transformer that beats a naive baseline by 32.8% (1,050 MW MAE) and serves as champion in all 4 regions, retrained automatically through a drift-gated, serverless GitHub Actions pipeline.",
+      "problem": "Grid operators must match electricity supply to demand every hour: too little means blackouts, too much means wasted money. Forecasting demand 24 hours ahead is the same problem real ISOs solve, but most demos stop at a model in a notebook. I wanted the full production loop, ingest to drift-gated retraining, with no always-on server to pay for and every layer built explicitly so the engineering is visible.",
       "metrics": [
-        { "value": "2.94", "label": "MAE, trips per hour on 28h forecasts" },
-        { "value": "28h", "label": "Recursive forecast horizon" },
-        { "value": "$0", "label": "Backend cost beyond Vercel and S3" }
+        { "value": "1,050 MW", "label": "CAL test MAE, 3.24% MAPE" },
+        { "value": "+32.8%", "label": "Better than naive baseline" },
+        { "value": "$0", "label": "Compute cost, serverless CI" }
       ],
       "approach": [
-        { "title": "Why a recursive bridge", "body": "The public data ends about 20 days back, so I walk the model forward hour by hour, more than 480 steps, feeding each prediction back in through 28 lag features until it reaches the present. Without that bridge there is no way to forecast current demand at all, and it still lands at 2.94 MAE." },
-        { "title": "Why Champion/Challenger", "body": "A newly trained model only replaces the live one if it beats the current MAE on held-out data. Promotion runs automatically through Hopsworks and MLflow, so a worse model can never quietly ship just because it finished training." },
-        { "title": "Why a zero-server frontend", "body": "The Next.js app reads Parquet straight from S3 with hyparquet, so there's no API server in the loop. That single decision drops infrastructure cost to nothing beyond Vercel and S3." },
-        { "title": "Why monthly drift checks", "body": "Evidently compares each new training distribution against the holdout set and writes a report every cycle. Feature and target drift surface on their own instead of waiting for the forecasts to quietly get worse." }
+        { "title": "Why a Transformer from scratch", "body": "Every layer is written by hand with a raw AdamW training loop, cosine annealing, gradient clipping, and early stopping. An LSTM and a naive baseline run alongside it for a real ablation, so the 32.8% win is measured, not assumed. Building it explicitly keeps the engineering visible instead of hidden behind a `Trainer`." },
+        { "title": "Why one-shot 168 to 24", "body": "The model sees 168 real hours (one week) and outputs all 24 future hours at once. No recursive feeding of predictions back as inputs, which compounds error step by step. One forward pass, full day forecast." },
+        { "title": "Why drift-gated hybrid retraining", "body": "Evidently runs a K-S test against the champion's pinned training distribution, snapshotted at crowning time so drift always measures against what the live model actually learned. Retraining fires on drift OR a 30-day age cap, catching slow shifts the statistical test alone would miss." },
+        { "title": "Why serverless on Actions", "body": "Scheduled GitHub Actions handle hourly forecasts and weekly retrains on free CPU runners; models live in a DagsHub registry, forecasts in S3, and the Next.js frontend reads S3 JSON directly. No backend stays running, so the whole system costs roughly nothing to operate." }
       ]
     },
     {
