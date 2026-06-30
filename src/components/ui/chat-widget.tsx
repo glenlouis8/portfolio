@@ -35,12 +35,15 @@ export function ChatWidget() {
     useEffect(() => {
         if (open) {
             setShowHint(false);
-            setTimeout(() => inputRef.current?.focus(), 300);
+            // Skip auto-focus on small screens so mobile keyboard doesn't pop and shove the panel
+            if (window.matchMedia("(min-width: 640px)").matches) {
+                setTimeout(() => inputRef.current?.focus(), 300);
+            }
         }
     }, [open]);
 
     useEffect(() => {
-        endRef.current?.scrollIntoView({ behavior: "smooth" });
+        endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }, [messages, loading]);
 
     const send = async (text?: string) => {
@@ -147,8 +150,8 @@ export function ChatWidget() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 16, scale: 0.96 }}
                         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                        className="fixed bottom-24 right-5 z-[800] w-[min(380px,calc(100vw-2.5rem))] flex flex-col rounded-3xl overflow-hidden border border-white/10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] bg-slate-950/95 backdrop-blur-xl"
-                        style={{ maxHeight: "min(540px,80vh)" }}
+                        className="fixed bottom-24 right-3 left-3 sm:left-auto sm:right-5 z-[800] w-auto sm:w-[min(380px,calc(100vw-2.5rem))] flex flex-col rounded-3xl overflow-hidden border border-white/10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] bg-slate-950/95 backdrop-blur-xl"
+                        style={{ maxHeight: "min(540px, calc(100dvh - 7.5rem))" }}
                     >
                         {/* Header */}
                         <div className="flex items-center gap-3 px-5 py-4 border-b border-white/5 bg-slate-900/50 shrink-0">
@@ -238,7 +241,8 @@ export function ChatWidget() {
                                 onChange={(e) => setInput(e.target.value)}
                                 onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && send()}
                                 placeholder="Ask about projects, skills..."
-                                className="flex-1 bg-transparent text-sm text-white placeholder-slate-600 outline-none"
+                                enterKeyHint="send"
+                                className="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-white placeholder-slate-600 outline-none"
                                 data-cursor="hover"
                             />
                             <button
