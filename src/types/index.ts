@@ -56,6 +56,7 @@ export interface Project {
   demoLink?: string;
   githubLink?: string;
   isMain?: boolean;
+  priority?: number;
   image?: string;
   category: string;
   keyOutcome?: string;

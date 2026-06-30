@@ -29,6 +29,9 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
         acc[category] = filteredProjects
             .filter((p) => p.category === category)
             .sort((a, b) => {
+                const pa = a.priority ?? 999;
+                const pb = b.priority ?? 999;
+                if (pa !== pb) return pa - pb;
                 if (a.isMain && !b.isMain) return -1;
                 if (!a.isMain && b.isMain) return 1;
                 return 0;
