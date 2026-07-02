@@ -159,25 +159,27 @@
         "Built automated RAGAS evaluation harness across 33 adversarial questions spanning all 4 frameworks: Faithfulness **96.7%**, Context Recall **100%**, Context Precision **79.4%**, Answer Relevancy **77.6%**.",
         "Added cross-family **Claude Sonnet 5** LLM-as-judge alongside Gemini judge to rule out self-preference bias, scoring Correctness, Groundedness, Completeness, and Relevance; independent judges converged within ~0.25 across all 4 dimensions, confirming the RAGAS signal wasn't the generator flattering itself."
       ],
-      "summary": "Architected an Agentic RAG system using LangGraph and CRAG to audit organizational policies against 4 major cybersecurity frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2). Optimized with parallelized retrieval, semantic routing, and real-time FastAPI SSE streaming.",
+      "summary": "Architected an Agentic RAG system using LangGraph and CRAG to audit organizational policies against 4 major cybersecurity frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2). Optimized with parallelized retrieval, semantic routing, and real-time FastAPI SSE streaming. Validated with a second, cross-family Claude Sonnet 5 judge to rule out self-preference bias in the RAGAS scores.",
       "demoLink": "https://audit-ai-neon.vercel.app/",
       "githubLink": "https://github.com/glenlouis8/audit-ai-backend",
       "isMain": true,
       "priority": 4,
       "image": "/projects/audit-ai.png",
       "category": "Agentic AI & RAG",
-      "keyOutcome": "Audits policies against 4 frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2) simultaneously, achieving 96.7% RAGAS Faithfulness and 100% Context Recall via Corrective RAG with LLM-as-judge grading.",
+      "keyOutcome": "Audits policies against 4 frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2) simultaneously, achieving 96.7% RAGAS Faithfulness and 100% Context Recall via Corrective RAG with LLM-as-judge grading, cross-validated by an independent Claude Sonnet 5 judge within ~0.25 points on every dimension.",
       "problem": "Compliance audits are slow, manual, and easy to get wrong. A single policy can satisfy NIST and quietly violate ISO, so someone has to read every policy against four separate frameworks by hand and hope they didn't miss anything. I wanted a system that checks a policy against all four at once, points to the exact page it based each answer on, and refuses to make things up when it isn't sure.",
       "metrics": [
         { "value": "4", "label": "Frameworks audited at the same time" },
         { "value": "96.7%", "label": "RAGAS faithfulness, 100% context recall" },
-        { "value": "0", "label": "Phantom citations on low-confidence answers" }
+        { "value": "0", "label": "Phantom citations on low-confidence answers" },
+        { "value": "±0.25", "label": "Max score gap between Gemini and Claude judges" }
       ],
       "approach": [
         { "title": "Why corrective RAG", "body": "Plain RAG retrieves some chunks and hopes they're relevant. I added an LLM judge that grades every chunk first, and when the answer comes back weak, it rewrites the query in proper compliance language and tries again, up to three times before it gives up. That grading loop is what keeps the answers honest." },
         { "title": "Why query all four frameworks in parallel", "body": "Each framework has its own index, and I query all of them at the same time through a ThreadPoolExecutor with grading batched through asyncio.gather. Worst-case latency is one LLM call no matter how many chunks come back, and every framework gets equal representation instead of whichever one happened to match first." },
         { "title": "Why a semantic cache", "body": "A second Qdrant collection stores past questions by their embedding. Anything within 0.93 cosine similarity of an earlier question skips the entire graph and answers instantly at zero LLM cost, which matters when several people ask the same compliance question different ways." },
-        { "title": "Why page-level citations", "body": "Every claim links back to the framework name and the exact PDF page it came from. If the model isn't confident, six refusal-phrase patterns catch the low-confidence generation and it declines to answer instead of inventing a citation that looks real but isn't." }
+        { "title": "Why page-level citations", "body": "Every claim links back to the framework name and the exact PDF page it came from. If the model isn't confident, six refusal-phrase patterns catch the low-confidence generation and it declines to answer instead of inventing a citation that looks real but isn't." },
+        { "title": "Why a second, cross-family judge", "body": "RAGAS grades answers with a Gemini judge, the same family that generates them, which risks the model flattering its own outputs. I added a separate Claude Sonnet 5 judge running the identical rubric. The two converged within 0.25 points on every dimension, and the Claude judge is what originally caught a verbosity defect the Gemini judge scored a perfect 5 on." }
       ]
     },
     {
