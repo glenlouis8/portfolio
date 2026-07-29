@@ -108,7 +108,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                             </span>
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-400">Available for Work</span>
+                            <span className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-400">Available for Work</span>
                         </motion.div>
 
                         <motion.div
@@ -253,17 +253,21 @@ export function HeroSection({ data }: HeroSectionProps) {
                     transition={{ duration: 1, delay: 1.0 }}
                     className="mt-10 md:mt-14 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-x-10 justify-items-center lg:justify-items-start"
                 >
-                    {[
+                    {([
                         { value: 3, suffix: "+", label: "Years Experience" },
                         { value: 6, suffix: "", label: "Production AI Systems" },
                         { value: 0.02, prefix: "$", decimals: 2, label: "Cost Per AI Audit" },
-                        { value: 56.5, suffix: "%", decimals: 1, label: "Model Accuracy Gain" },
-                    ].map((stat) => (
+                        { display: "0.3% → 58.5%", label: "FinQA Accuracy (SFT+DPO)" },
+                    ] as { value?: number; prefix?: string; suffix?: string; decimals?: number; display?: string; label: string }[]).map((stat) => (
                         <div key={stat.label} className="flex flex-col items-center lg:items-start gap-1">
                             <span className="text-2xl md:text-3xl font-black font-oswald text-white">
-                                <AnimatedCounter to={stat.value} prefix={stat.prefix} suffix={stat.suffix} decimals={stat.decimals} />
+                                {stat.display ? (
+                                    <span className="inline-block text-lg sm:text-2xl md:text-3xl whitespace-nowrap">{stat.display}</span>
+                                ) : (
+                                    <AnimatedCounter to={stat.value ?? 0} prefix={stat.prefix} suffix={stat.suffix} decimals={stat.decimals} />
+                                )}
                             </span>
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">{stat.label}</span>
+                            <span className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">{stat.label}</span>
                         </div>
                     ))}
                 </motion.div>

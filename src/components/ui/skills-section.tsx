@@ -3,52 +3,51 @@
 import { motion } from "framer-motion";
 import { PortfolioData } from "@/types";
 import { useState } from "react";
-import Image from "next/image";
 
 interface SkillsProps {
     data: PortfolioData["skills"];
 }
 
-// Map skill names to Simple Icons slugs + display labels
-const SKILL_META: Record<string, { icon?: string; localIcon?: string; color?: string; label?: string; initials?: string }> = {
-    "Python":                         { icon: "python",           color: "#3776AB", label: "Python" },
-    "Pandas (PyArrow)":               { icon: "pandas",           color: "#150458", label: "Pandas" },
-    "SQL":                            { icon: "postgresql",       color: "#4169E1", label: "SQL" },
-    "LangGraph":                      { initials: "LG",           color: "#1C3A5E", label: "LangGraph" },
-    "LangChain":                      { icon: "langchain",        color: "#1C3A5E", label: "LangChain" },
-    "Agentic RAG":                    { initials: "RAG",          color: "#7c3aed", label: "Agentic RAG" },
-    "Model Context Protocol (MCP)":   { initials: "MCP",          color: "#0891b2", label: "MCP" },
-    "OpenAI GPT-4o":                  { localIcon: "/icons/openai.svg",   color: "#10a37f", label: "GPT-4o" },
-    "Google Gemini":                  { icon: "googlegemini",     color: "#4285F4", label: "Gemini" },
-    "PyTorch":                        { icon: "pytorch",          color: "#EE4C2C", label: "PyTorch" },
-    "YOLOv8":                         { initials: "YOLOv8",       color: "#00FFBE", label: "YOLOv8" },
-    "OpenCV":                         { icon: "opencv",           color: "#5C3EE8", label: "OpenCV" },
-    "Hugging Face":                   { icon: "huggingface",      color: "#FFD21E", label: "Hugging Face" },
-    "LightGBM":                       { initials: "LGBM",         color: "#2ecc71", label: "LightGBM" },
-    "FastAPI":                        { icon: "fastapi",          color: "#009688", label: "FastAPI" },
-    "Streamlit":                      { icon: "streamlit",        color: "#FF4B4B", label: "Streamlit" },
-    "Docker":                         { icon: "docker",           color: "#2496ED", label: "Docker" },
+// Map skill names to local icon paths + display labels
+const SKILL_META: Record<string, { localIcon?: string; color?: string; label?: string; initials?: string }> = {
+    "Python":                         { localIcon: "/icons/python.svg",        color: "#3776AB", label: "Python" },
+    "Pandas (PyArrow)":               { localIcon: "/icons/pandas.svg",        color: "#150458", label: "Pandas" },
+    "SQL":                            { localIcon: "/icons/postgresql.svg",    color: "#4169E1", label: "SQL" },
+    "LangGraph":                      { initials: "LG",                        color: "#1C3A5E", label: "LangGraph" },
+    "LangChain":                      { localIcon: "/icons/langchain.svg",     color: "#1C3A5E", label: "LangChain" },
+    "Agentic RAG":                    { initials: "RAG",                       color: "#7c3aed", label: "Agentic RAG" },
+    "Model Context Protocol (MCP)":   { initials: "MCP",                       color: "#0891b2", label: "MCP" },
+    "OpenAI GPT-4o":                  { localIcon: "/icons/openai.svg",        color: "#10a37f", label: "GPT-4o" },
+    "Google Gemini":                  { localIcon: "/icons/googlegemini.svg",  color: "#4285F4", label: "Gemini" },
+    "PyTorch":                        { localIcon: "/icons/pytorch.svg",       color: "#EE4C2C", label: "PyTorch" },
+    "YOLOv8":                         { initials: "YOLOv8",                    color: "#00FFBE", label: "YOLOv8" },
+    "OpenCV":                         { localIcon: "/icons/opencv.svg",        color: "#5C3EE8", label: "OpenCV" },
+    "Hugging Face":                   { localIcon: "/icons/huggingface.svg",   color: "#FFD21E", label: "Hugging Face" },
+    "LightGBM":                       { initials: "LGBM",                      color: "#2ecc71", label: "LightGBM" },
+    "FastAPI":                        { localIcon: "/icons/fastapi.svg",       color: "#009688", label: "FastAPI" },
+    "Streamlit":                      { localIcon: "/icons/streamlit.svg",     color: "#FF4B4B", label: "Streamlit" },
+    "Docker":                         { localIcon: "/icons/docker.svg",        color: "#2496ED", label: "Docker" },
     "AWS (S3, EC2, IAM, VPC, RDS, Lambda, CloudTrail)": { localIcon: "/icons/aws.svg", color: "#FF9900", label: "AWS" },
-    "CloudFormation":                 { initials: "CF", color: "#FF4F8B", label: "CloudFormation" },
-    "Terraform":                      { icon: "terraform",        color: "#844FBA", label: "Terraform" },
-    "GitHub Actions (CI/CD)":         { icon: "githubactions",    color: "#2088FF", label: "GitHub Actions" },
-    "Qdrant Cloud":                   { icon: "qdrant",           color: "#DC244C", label: "Qdrant" },
-    "Supabase":                       { icon: "supabase",         color: "#3ECF8E", label: "Supabase" },
-    "MLflow":                         { initials: "MLf",          color: "#0194E2", label: "MLflow" },
-    "Pandera":                        { initials: "Pan",          color: "#e5b228", label: "Pandera" },
-    "Prefect":                        { icon: "prefect",          color: "#024DFD", label: "Prefect" },
-    "Hopsworks":                      { localIcon: "/icons/hopsworks.svg", color: "#40B581", label: "Hopsworks" },
-    "Evidently AI":                   { initials: "Evd",          color: "#a855f7", label: "Evidently AI" },
-    "Snowflake":                      { icon: "snowflake",        color: "#29B5E8", label: "Snowflake" },
-    "Scikit-learn":                   { icon: "scikitlearn",      color: "#F7931E", label: "Scikit-learn" },
-    "Anthropic API":                  { icon: "anthropic",        color: "#D4A98A", label: "Anthropic" },
-    "Claude Code":                    { icon: "anthropic",        color: "#D4A98A", label: "Claude" },
-    "LangSmith":                      { initials: "LS",           color: "#1C3A5E", label: "LangSmith" },
-    "Langfuse":                       { initials: "Lf",           color: "#0A60B5", label: "Langfuse" },
-    "OpenAI API":                     { localIcon: "/icons/openai.svg",   color: "#10a37f", label: "OpenAI" },
-    "React":                          { icon: "react",            color: "#61DAFB", label: "React" },
-    "Next.js":                        { icon: "nextdotjs",        color: "#ffffff", label: "Next.js" },
-    "TailwindCSS":                    { icon: "tailwindcss",      color: "#06B6D4", label: "Tailwind" },
+    "CloudFormation":                 { initials: "CF",                        color: "#FF4F8B", label: "CloudFormation" },
+    "Terraform":                      { localIcon: "/icons/terraform.svg",     color: "#844FBA", label: "Terraform" },
+    "GitHub Actions (CI/CD)":         { localIcon: "/icons/githubactions.svg", color: "#2088FF", label: "GitHub Actions" },
+    "Qdrant Cloud":                   { localIcon: "/icons/qdrant.svg",        color: "#DC244C", label: "Qdrant" },
+    "Supabase":                       { localIcon: "/icons/supabase.svg",      color: "#3ECF8E", label: "Supabase" },
+    "MLflow":                         { initials: "MLf",                       color: "#0194E2", label: "MLflow" },
+    "Pandera":                        { initials: "Pan",                       color: "#e5b228", label: "Pandera" },
+    "Prefect":                        { localIcon: "/icons/prefect.svg",       color: "#024DFD", label: "Prefect" },
+    "Hopsworks":                      { localIcon: "/icons/hopsworks.svg",     color: "#40B581", label: "Hopsworks" },
+    "Evidently AI":                   { initials: "Evd",                       color: "#a855f7", label: "Evidently AI" },
+    "Snowflake":                      { localIcon: "/icons/snowflake.svg",     color: "#29B5E8", label: "Snowflake" },
+    "Scikit-learn":                   { localIcon: "/icons/scikitlearn.svg",   color: "#F7931E", label: "Scikit-learn" },
+    "Anthropic API":                  { localIcon: "/icons/anthropic.svg",     color: "#D4A98A", label: "Anthropic" },
+    "Claude Code":                    { localIcon: "/icons/anthropic.svg",     color: "#D4A98A", label: "Claude" },
+    "LangSmith":                      { initials: "LS",                        color: "#1C3A5E", label: "LangSmith" },
+    "Langfuse":                       { initials: "Lf",                        color: "#0A60B5", label: "Langfuse" },
+    "OpenAI API":                     { localIcon: "/icons/openai.svg",        color: "#10a37f", label: "OpenAI" },
+    "React":                          { localIcon: "/icons/react.svg",         color: "#61DAFB", label: "React" },
+    "Next.js":                        { localIcon: "/icons/nextdotjs.svg",     color: "#ffffff", label: "Next.js" },
+    "TailwindCSS":                    { localIcon: "/icons/tailwindcss.svg",   color: "#06B6D4", label: "Tailwind" },
 };
 
 // Category groupings for label display
@@ -77,7 +76,6 @@ const CATEGORY_GROUPS = [
 
 function SkillIcon({ skillName }: { skillName: string }) {
     const meta = SKILL_META[skillName];
-    const [imgError, setImgError] = useState(false);
 
     if (meta?.localIcon) {
         return (
@@ -88,21 +86,6 @@ function SkillIcon({ skillName }: { skillName: string }) {
                     width={28}
                     height={28}
                     className="w-[28px] h-[28px] object-contain"
-                />
-            </div>
-        );
-    }
-
-    if (meta?.icon && !imgError) {
-        return (
-            <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center">
-                <img
-                    src={`https://cdn.simpleicons.org/${meta.icon}/ffffff`}
-                    alt={meta.label ?? skillName}
-                    width={28}
-                    height={28}
-                    className="w-[28px] h-[28px] object-contain"
-                    onError={() => setImgError(true)}
                 />
             </div>
         );
@@ -209,7 +192,7 @@ export function SkillsSection({ data }: SkillsProps) {
                         <button
                             key={group}
                             onClick={() => setActiveGroup(group)}
-                            className={`px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-widest border transition-all duration-300 ${
+                            className={`px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-wide border transition-all duration-300 ${
                                 activeGroup === group
                                     ? "bg-primary-500 text-black border-primary-500 shadow-[0_0_15px_rgba(139,92,246,0.35)]"
                                     : "border-white/10 text-slate-400 hover:text-white hover:border-white/20 glass"
@@ -236,7 +219,7 @@ export function SkillsSection({ data }: SkillsProps) {
                                 >
                                     {/* Category label */}
                                     <div className="flex items-center gap-3 mb-4">
-                                        <span className="text-[10px] font-black uppercase tracking-[0.25em] text-slate-500">
+                                        <span className="text-[11px] font-semibold tracking-wide text-slate-400">
                                             {group.label}
                                         </span>
                                         <div className="h-px flex-1 bg-white/5" />

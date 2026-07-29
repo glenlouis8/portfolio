@@ -98,7 +98,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                     <motion.div
                         initial={{ x: -20, opacity: 0 }}
                         whileInView={{ x: 0, opacity: 1 }}
-                        className="absolute top-8 left-8 px-5 py-2 bg-primary-500 text-black font-black text-[10px] uppercase tracking-[0.2em] rounded-full shadow-[0_0_30px_rgba(139,92,246,0.6)] z-20"
+                        className="absolute top-8 left-8 px-5 py-2 bg-primary-500 text-black font-black text-[11px] uppercase tracking-[0.2em] rounded-full shadow-[0_0_30px_rgba(139,92,246,0.6)] z-20"
                     >
                         Featured Project
                     </motion.div>
@@ -109,12 +109,12 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <div className="flex-1 p-6 md:p-10 md:px-12 lg:p-14 flex flex-col relative z-20">
                 <div className="flex flex-wrap gap-2 mb-6 md:mb-8">
                     {project.skills.slice(0, 3).map((skill) => (
-                        <span key={skill} className="text-[10px] font-black uppercase tracking-widest text-primary-400 px-3 md:px-4 py-1.5 rounded-full border border-primary-500/20 bg-primary-500/5">
+                        <span key={skill} className="text-[11px] font-semibold tracking-wide text-primary-400 px-3 md:px-4 py-1.5 rounded-full border border-primary-500/20 bg-primary-500/5">
                             {skill}
                         </span>
                     ))}
                     {project.skills.length > 3 && (
-                        <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 px-3 md:px-4 py-1.5 bg-white/5 rounded-full">
+                        <span className="text-[11px] font-semibold tracking-wide text-slate-500 px-3 md:px-4 py-1.5 bg-white/5 rounded-full">
                             +{project.skills.length - 3}
                         </span>
                     )}
@@ -132,7 +132,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
                     {project.keyOutcome && (
                         <div className="mb-8 p-5 rounded-2xl bg-white/5 border-l-2 border-primary-500 w-full md:max-w-md">
-                            <h4 className="text-[9px] font-black uppercase tracking-[0.2em] text-primary-500 mb-1">Key Impact</h4>
+                            <h4 className="text-[11px] font-black uppercase tracking-[0.2em] text-primary-500 mb-1">Key Impact</h4>
                             <p className="text-white text-xs md:text-sm font-medium italic opacity-90 leading-relaxed">
                                 &ldquo;{project.keyOutcome}&rdquo;
                             </p>
@@ -146,7 +146,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                                 href={project.githubLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 text-white/50 font-black text-[10px] md:text-xs uppercase tracking-[0.2em] hover:text-white transition-all duration-300"
+                                className="flex items-center gap-2 text-white/50 font-semibold text-xs tracking-wide hover:text-white transition-all duration-300"
                             >
                                 <Github size={16} className="text-primary-500 md:w-[18px] md:h-[18px]" /> Source
                             </a>
@@ -156,7 +156,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                                 href={project.demoLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 text-white/50 font-black text-[10px] md:text-xs uppercase tracking-[0.2em] hover:text-white transition-all duration-300"
+                                className="flex items-center gap-2 text-white/50 font-semibold text-xs tracking-wide hover:text-white transition-all duration-300"
                             >
                                 <ExternalLink size={16} className="text-primary-500 md:w-[18px] md:h-[18px]" /> Visit
                             </a>
@@ -165,7 +165,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
                     <Link
                         href={`/projects/${project.id}`}
-                        className="ml-auto flex items-center gap-2 md:gap-3 text-white font-black text-[10px] md:text-xs uppercase tracking-[0.3em] group/btn"
+                        className="ml-auto flex items-center gap-2 md:gap-3 text-white font-semibold text-xs tracking-wide group/btn"
                     >
                         Learn More
                         <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full border border-white/10 group-hover/btn:bg-white group-hover/btn:text-black transition-all duration-500">
