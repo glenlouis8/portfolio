@@ -53,7 +53,9 @@
       "FastAPI",
       "Streamlit",
       "Docker",
-      "AWS (S3, EC2, IAM, VPC, RDS, Lambda, CloudTrail)",
+      "AWS (S3, EC2, IAM, VPC, RDS, Lambda, CloudTrail, SageMaker)",
+      "Prometheus",
+      "Grafana",
       "CloudFormation",
       "Terraform",
       "GitHub Actions (CI/CD)",
@@ -107,7 +109,9 @@
         "Engineered custom MCP server subprocess (JSON-RPC over stdio) isolating all boto3 calls from LangGraph; background asyncio event loop bridges async MCP protocol to synchronous LangGraph ToolNode, preventing event-loop conflicts across 8 concurrent agent threads.",
         "Implemented 3-layer credential security: Fernet encryption at rest, 30-min inactivity purge (background thread, 5-min sweep interval), explicit wipe on sign-out. Zero plaintext credentials touch disk.",
         "Mapped **8 CIS AWS Foundations Benchmark controls** to automated scan checks with per-control pass/fail and aggregate compliance scoring stored in PostgreSQL; reduced per-scan LLM cost to ~$0.02 using **Gemini 2.0 Flash**.",
-        "Instrumented end-to-end observability via LangSmith. Every LLM call, tool invocation, and latency across all 5 pipeline phases captured as structured traces; 25-test suite (24 passed, 1 xfailed/moto limitation) covers credential encryption, remediation tools, and report parser.",
+        "Instrumented end-to-end observability via LangSmith. Every LLM call, tool invocation, and latency across all 5 pipeline phases captured as structured traces; **28-test** pytest suite with moto AWS mocking (27 passed, 1 xfailed on a documented moto limitation) covers credential encryption, remediation tools, and report parser, with no external services required.",
+        "Audited and fixed four security defects in the platform itself: cross-tenant data leaks, a dead scan rate limiter, a security-group audit bug, and an IAM self-escalation path where a remediated user could recover its own privileges. Protected IAM users are injected at scan time so they are never modified regardless of LLM output, and the IAM user whose credentials are in use is auto-protected.",
+        "Provisioned a **Terraform** IaC test environment with 8 deliberately vulnerable AWS resources plus a CloudFormation IAM template for production; post-approval remediation runs across 6 AWS services in parallel and the verifier re-audits only the touched resources before closing the scan.",
         "Decoupled scan execution from the API with a Celery + Redis task queue: `/api/run-agent` hands each scan to a worker and returns immediately, the worker streams `main.py`'s stdout into a Redis stream for SSE, and blocks on a Redis list while awaiting the human approval decision."
       ],
       "summary": "A full-stack agentic security platform orchestrated by a 5-stage LangGraph pipeline with 8 parallel specialist sub-agents. Scans an AWS account across 8 services, auto-remediates vulnerabilities after human approval, and verifies fixes, backed by 21 MCP-compliant boto3 tools and a Next.js 15 dashboard.",
@@ -139,7 +143,7 @@
       "skills": [
         "LangGraph",
         "LangChain",
-        "Google Gemini 3.5 Flash",
+        "Google Gemini Flash",
         "Google Gemini Embeddings",
         "Corrective RAG (CRAG)",
         "Semantic Routing",
@@ -156,7 +160,7 @@
         "Parallelized retrieval across all 4 framework indexes via ThreadPoolExecutor and document grading via asyncio.gather. Worst-case grading latency equals 1 LLM call regardless of chunk count; equal framework representation guaranteed.",
         "Built semantic cache in second Qdrant Cloud collection at cosine similarity threshold 0.93. Near-duplicate queries skip the full graph, delivering near-instant response at zero LLM cost.",
         "Engineered page-level citation system linking every answer to exact source document and page number from official PDFs. Zero phantom citations via 6-pattern refusal-phrase detection on low-confidence generations.",
-        "Built automated RAGAS evaluation harness across 33 adversarial questions spanning all 4 frameworks: Faithfulness **96.7%**, Context Recall **100%**, Context Precision **79.4%**, Answer Relevancy **77.6%**.",
+        "Built automated RAGAS evaluation harness across **32** adversarial questions spanning all 4 frameworks plus cross-framework comparison queries: Faithfulness **97.8%**, Context Recall **100%**, Context Precision **79.4%**, Answer Relevancy **77.6%**.",
         "Added cross-family **Claude Sonnet 5** LLM-as-judge alongside Gemini judge to rule out self-preference bias, scoring Correctness, Groundedness, Completeness, and Relevance; independent judges converged within ~0.25 across all 4 dimensions, confirming the RAGAS signal wasn't the generator flattering itself."
       ],
       "summary": "Architected an Agentic RAG system using LangGraph and CRAG to audit organizational policies against 4 major cybersecurity frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2). Optimized with parallelized retrieval, semantic routing, and real-time FastAPI SSE streaming. Validated with a second, cross-family Claude Sonnet 5 judge to rule out self-preference bias in the RAGAS scores.",
@@ -166,11 +170,11 @@
       "priority": 4,
       "image": "/projects/audit-ai.png",
       "category": "Agentic AI & RAG",
-      "keyOutcome": "Audits policies against 4 frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2) simultaneously, achieving 96.7% RAGAS Faithfulness and 100% Context Recall via Corrective RAG with LLM-as-judge grading, cross-validated by an independent Claude Sonnet 5 judge within ~0.25 points on every dimension.",
+      "keyOutcome": "Audits policies against 4 frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2) simultaneously, achieving 97.8% RAGAS Faithfulness and 100% Context Recall via Corrective RAG with LLM-as-judge grading, cross-validated by an independent Claude Sonnet 5 judge within ~0.25 points on every dimension.",
       "problem": "Compliance audits are slow, manual, and easy to get wrong. A single policy can satisfy NIST and quietly violate ISO, so someone has to read every policy against four separate frameworks by hand and hope they didn't miss anything. I wanted a system that checks a policy against all four at once, points to the exact page it based each answer on, and refuses to make things up when it isn't sure.",
       "metrics": [
         { "value": "4", "label": "Frameworks audited at the same time" },
-        { "value": "96.7%", "label": "RAGAS faithfulness, 100% context recall" },
+        { "value": "97.8%", "label": "RAGAS faithfulness, 100% context recall" },
         { "value": "0", "label": "Phantom citations on low-confidence answers" },
         { "value": "±0.25", "label": "Max score gap between Gemini and Claude judges" }
       ],
@@ -284,6 +288,7 @@
       ],
       "highlights": [
         "Built a TemporalTransformer layer by layer in PyTorch (no HuggingFace, no `Trainer`): linear projection, sin/cos positional encoding, 2 encoder layers (nhead=4, dim_feedforward=256), one-shot 168h-in to 24h-out head. Beats a strong naive baseline by **32.8%** (CAL test MAE **1,050 MW**, **3.24% MAPE**) and crowns champion across all 4 regions.",
+        "Ran a three-way ablation (naive, from-scratch LSTM, Transformer) on an untouched 15% test set in every region, beating the naive baseline by **24 to 40%** across all four. The LSTM loses to naive everywhere, which is what isolates the architecture as the source of the win rather than neural capacity alone.",
         "Engineered a Champion/Challenger registry on DagsHub MLflow: `registry.py` evaluates Transformer vs LSTM on an untouched test set and only promotes a challenger that beats the live champion by **>1%** test MAE. No worse model can silently ship.",
         "Designed a drift-gated hybrid retraining loop with Evidently: K-S test compares fresh EIA pulls against the champion's pinned training distribution (snapshot saved at crowning time). Retrain fires on drift **OR** a 30-day champion age cap to catch slow shifts the statistical test misses.",
         "Ran the entire ingest to serve loop serverless on GitHub Actions (hourly forecast, weekly retrain, manual full rebuild) on free public-repo CPU runners, holding compute cost at **~$0**. Raw data is re-pulled from EIA each run (rolling 5-year window), nothing stored stale.",
@@ -313,7 +318,7 @@
     {
       "id": "p14",
       "name": "FinReason: Financial QA LLM (SFT + DPO)",
-      "description": "Fine-tuned Qwen2.5-7B-Instruct on FinQA (SEC filings) using QLoRA SFT followed by DPO alignment, targeting multi-step numerical reasoning over financial tables. Model published to HuggingFace Hub with automated eval metric injection, plus a production K8s serving layer (vLLM + AWQ, HPA autoscaling, Prometheus/Grafana).",
+      "description": "Two-stage QLoRA post-training pipeline on Qwen2.5-7B-Instruct over FinQA SEC earnings filings: supervised fine-tuning, then DPO alignment, then AWQ 4-bit compression served on vLLM. Measured end to end on the official 1,147-example FinQA test split, not a sampled subset.",
       "skills": [
         "QLoRA",
         "DPO (TRL DPOTrainer)",
@@ -326,37 +331,42 @@
         "HuggingFace Hub",
         "vLLM",
         "AWQ (4-bit)",
-        "Kubernetes",
-        "Docker",
+        "Locust",
         "Prometheus / Grafana",
+        "GitHub Actions",
+        "pytest",
         "Python"
       ],
       "highlights": [
-        "Fine-tuned **Qwen2.5-7B-Instruct** on **8K FinQA** SEC earnings samples via QLoRA (NF4 4-bit, double quant, LoRA r=16 α=32 across all 7 projections). Accuracy jumped **0.3% → 58.5%** (+58.2pp, base → DPO) while training only **0.67% of parameters**.",
-        "Perplexity dropped **6.46 → 1.71** (base → SFT) on FinQA test set (313 examples, ±1% numeric tolerance), indicating strong adaptation to multi-step arithmetic reasoning over financial tables.",
-        "DPO alignment (TRL DPOTrainer, synthetic preference pairs on the SFT checkpoint) lifted accuracy **56.5% → 58.5%** with a **0.625 win rate** vs SFT, confirmed preferred on 62.5% of contested pairs.",
-        "Automated HuggingFace Hub publishing pipeline that injects real eval metrics (accuracy, perplexity) into model card README before upload, ensuring published numbers always match actual results.",
-        "Built a production serving layer: AWQ 4-bit quantization (published to `finreason-qwen2.5-7b-awq`), vLLM inference, Kubernetes Deployment + Service + HPA (2→8 pods), Prometheus/Grafana, and a Locust load test sustaining **326 req/s at p99 14ms, 0% errors**."
+        "Fine-tuned **Qwen2.5-7B-Instruct** on FinQA SEC filings via QLoRA (NF4 4-bit, double quant, LoRA r=16 α=32 across all 7 projections), training only **0.67% of weights**. Accuracy on the official **1,147-example** test split moved **52.2% → 59.2%** through SFT then DPO, landing within 2 points of the FinQANet baseline.",
+        "Engineered two-stage alignment: SFTTrainer on chain-of-thought targets, then DPOTrainer at β=0.1 on mined preference pairs. Perplexity dropped **6.60 → 2.87**, with dev-loss checkpoint selection tracked in **Weights & Biases**.",
+        "Compressed the merged adapter to **AWQ 4-bit** calibrated on real FinQA prompts, cutting weights to **5.2 GB**; re-scored the live vLLM endpoint on all 1,147 examples and quantified the **4.1pp** accuracy cost of compression rather than assuming it was free.",
+        "Load-tested the vLLM server on an A40 with full SEC-table prompts: **18.9 req/s** at 50 concurrent users, **p99 1.5s**, **0 failures** across 3,337 requests, with p50 latency falling as concurrency rose under continuous batching.",
+        "Deployed Prometheus and Grafana observability provisioned from files, capturing ~**3,000 tok/s** generation throughput and **60ms** time-to-first-token on the served endpoint.",
+        "Built a **30-test** CI suite on GitHub Actions gating the answer parser, data contract, and accuracy floors, catching silent metric regressions that produce plausible wrong numbers instead of exceptions.",
+        "Automated HuggingFace Hub publishing that injects real eval metrics into the model card README before upload, so published numbers always match actual results."
       ],
-      "summary": "Fine-tuned Qwen2.5-7B-Instruct on FinQA (SEC filings) via QLoRA SFT + DPO alignment. Achieved 0.3% → 58.5% accuracy and 6.46 → 1.71 perplexity drop while training only 0.67% of parameters. Published to HuggingFace Hub with automated metric injection, plus a K8s serving layer (vLLM + AWQ, HPA autoscaling, Grafana) load-tested at 326 req/s.",
+      "summary": "Two-stage QLoRA post-training on Qwen2.5-7B-Instruct over FinQA SEC filings: SFT then DPO alignment, AWQ 4-bit compression, and vLLM serving on an A40. Accuracy 52.2% → 59.2% on the official 1,147-example test split, perplexity 6.60 → 2.87, load-tested at 18.9 req/s with p99 1.5s and zero failures, with Prometheus/Grafana observability and a 30-test CI gate.",
       "githubLink": "https://github.com/glenlouis8/finreason",
       "demoLink": "https://huggingface.co/glen-louis/finreason-qwen2.5-7b-dpo",
       "isMain": true,
       "priority": 2,
       "image": null,
       "category": "Computer Vision & Deep Learning",
-      "keyOutcome": "0.3% → 58.5% accuracy and 6.46 → 1.71 perplexity drop on FinQA SEC earnings via QLoRA SFT + DPO, training only 0.67% of Qwen2.5-7B parameters, with a K8s vLLM+AWQ serving layer load-tested at 326 req/s.",
-      "problem": "General-purpose LLMs are bad at multi-step arithmetic over financial tables. Ask base Qwen2.5-7B a FinQA question about revenue growth across SEC filings and it gets 0.3% right. I wanted to teach a 7B model to actually reason over those tables without renting a giant frontier model to do it.",
+      "keyOutcome": "52.2% → 59.2% accuracy on the official 1,147-example FinQA test split and perplexity 6.60 → 2.87 via QLoRA SFT + DPO, training only 0.67% of Qwen2.5-7B parameters, served as AWQ 4-bit on vLLM at ~3,000 tok/s with zero failures under load.",
+      "problem": "General-purpose LLMs are shaky at multi-step arithmetic over financial tables. Base Qwen2.5-7B gets about half of FinQA right, and the half it misses are the multi-hop questions that actually matter. I wanted to teach a 7B model to reason over SEC filings properly, measure it on the full official test split instead of a friendly subset, and then find out what serving it in 4-bit really costs.",
       "metrics": [
-        { "value": "0.3% → 58.5%", "label": "Accuracy after SFT + DPO" },
-        { "value": "6.46 → 1.71", "label": "Perplexity drop on FinQA test set" },
-        { "value": "326 req/s", "label": "Serving load test, p99 14ms, 0% errors" }
+        { "value": "52.2% → 59.2%", "label": "Accuracy on official 1,147-example split" },
+        { "value": "6.60 → 2.87", "label": "Perplexity after SFT + DPO" },
+        { "value": "18.9 req/s", "label": "vLLM on A40, p99 1.5s, 0 failures" }
       ],
       "approach": [
-        { "title": "Why QLoRA", "body": "I fine-tuned in 4-bit with LoRA adapters on all seven projections, training only 0.67% of the weights. That's what let a 7B model fine-tune on a single A100 (Colab Pro) instead of a cluster, and it took accuracy from 0.3% to 56.5% on held-out FinQA questions before alignment." },
-        { "title": "Why add a DPO stage", "body": "After supervised fine-tuning I aligned the model with DPO on synthetic preference pairs. It came back with a 0.625 win rate over the SFT checkpoint and pushed accuracy from 56.5% to 58.5%, so the alignment stage earned its place rather than just being there for show." },
-        { "title": "Why automate the model card", "body": "The publish script injects the real eval numbers into the README right before upload, so the accuracy and perplexity shown on HuggingFace always match what the evaluation actually produced. No stale numbers, no rounding up." },
-        { "title": "Why build a K8s serving layer", "body": "Training a model is half the job. I quantized the 7B to AWQ 4-bit, published it, and wrote a vLLM serving stack on Kubernetes with a Service, HPA autoscaling (2→8 pods), and Prometheus/Grafana. A Locust load test held 326 req/s at p99 14ms with zero errors. Honest scope: the full mechanic runs end-to-end on a local CPU cluster with a small model, and the 7B AWQ manifest plus runbook are ready for any GPU node." }
+        { "title": "Why QLoRA", "body": "I fine-tuned in 4-bit with LoRA adapters on all seven projections, training only 0.67% of the weights. That's what let a 7B model fine-tune on a single A100 instead of a cluster, and it's where most of the accuracy gain over the base model comes from." },
+        { "title": "Why add a DPO stage", "body": "After supervised fine-tuning I aligned the model with DPO at β=0.1 on mined preference pairs, selecting the checkpoint by dev loss rather than by whichever run looked best. The alignment stage is what carries accuracy to 59.2%, within 2 points of the FinQANet baseline." },
+        { "title": "Why score the full 1,147-example split", "body": "Sampling a few hundred examples makes the number noisy enough to flatter itself. I ran every question in the official FinQA test split, before and after each stage, so the 52.2% to 59.2% move is a real measurement and not a lucky draw." },
+        { "title": "Why quantify the AWQ cost", "body": "AWQ 4-bit calibrated on real FinQA prompts cuts the weights to 5.2 GB, which is what makes it servable on one GPU. Compression is usually reported as free. I re-scored the live vLLM endpoint on all 1,147 examples and measured the actual price: 4.1 points of accuracy." },
+        { "title": "Why load-test and instrument it", "body": "A Locust run with full SEC-table prompts held 18.9 req/s at 50 concurrent users, p99 1.5s, zero failures across 3,337 requests, and p50 latency actually dropped as concurrency rose thanks to continuous batching. Prometheus and Grafana capture ~3,000 tok/s and 60ms time-to-first-token, so the serving claims come from instrumentation rather than a stopwatch." },
+        { "title": "Why a CI gate on the metrics", "body": "A 30-test suite on GitHub Actions guards the answer parser, the data contract, and accuracy floors. Eval bugs rarely crash: they return a plausible wrong number, and this is what catches that before it reaches the model card." }
       ]
     },
     {
@@ -377,9 +387,9 @@
         "HuggingFace Hub"
       ],
       "highlights": [
-        "Fine-tuned Llama-3.2-3B on **78K+** Text-to-SQL samples (b-mc2/sql-create-context) via QLoRA (4-bit NF4 + double quantization, LoRA r=16 α=32 across all 7 attention/MLP projections). Perplexity dropped **81.3%** (25.84→4.82) while training only **0.67% of model weights** (~20M of 3B params).",
+        "Fine-tuned Llama-3.2-3B on **78K+** Text-to-SQL samples (b-mc2/sql-create-context) via QLoRA (4-bit NF4 + double quantization, LoRA r=16 α=32 across all 7 attention/MLP projections). Perplexity dropped **94.6%** (35.07→1.88) while training only **0.67% of model weights** (~20M of 3B params) in roughly 2.5 hours on an RTX 4090.",
         "Achieved **95.9% Execution Accuracy** (47/49) on held-out samples evaluated via Modal inference. It runs model-generated SQL and reference SQL against in-memory SQLite populated with synthetic data, comparing result sets to catch logic errors string-similarity metrics miss.",
-        "ROUGE-L improved **0.259→0.353** (+36.3%) on 200-sample held-out test; built full inference stack with CLI REPL, base model comparison mode, and remote adapter loading from HuggingFace Hub.",
+        "ROUGE-L improved **0.909→0.986** on a **3,929-example** held-out split; built full inference stack with CLI REPL, base model comparison mode, and remote adapter loading from HuggingFace Hub.",
         "Deployed production inference server on Modal using vLLM for optimized throughput; built Next.js frontend for live query generation demos.",
         "Automated Hub publishing pipeline that injects real eval metrics into model card README before upload, ensuring published numbers always match actual results."
       ],
@@ -389,18 +399,63 @@
       "demoLink": "https://llama-3-2-3b-sql-qlora.vercel.app/",
       "image": "/projects/llama-qlora-4k1.png",
       "category": "Computer Vision & Deep Learning",
-      "keyOutcome": "95.9% Execution Accuracy and 81.3% perplexity drop (25.84→4.82) on Text-to-SQL generation by fine-tuning only 0.67% of Llama-3.2-3B parameters via QLoRA.",
+      "keyOutcome": "95.9% Execution Accuracy and 94.6% perplexity drop (35.07→1.88) on Text-to-SQL generation by fine-tuning only 0.67% of Llama-3.2-3B parameters via QLoRA.",
       "problem": "Text-to-SQL models usually get judged on string similarity, which happily rewards a query that looks correct but returns the wrong rows. I wanted to fine-tune a small model that produces queries that actually run and return the right data, and I wanted to measure it the honest way, by executing the SQL.",
       "metrics": [
         { "value": "95.9%", "label": "Execution accuracy on held-out SQL" },
-        { "value": "81.3%", "label": "Perplexity drop (25.84 to 4.82)" },
+        { "value": "94.6%", "label": "Perplexity drop (35.07 to 1.88)" },
         { "value": "0.67%", "label": "Of model parameters trained" }
       ],
       "approach": [
         { "title": "Why execution accuracy over ROUGE", "body": "String metrics miss logic errors, so I built an eval that runs both the generated SQL and the reference SQL against a real SQLite database and compares the result sets. That's how I can say it's 95.9% correct instead of 95.9% similar, which are very different claims." },
-        { "title": "Why QLoRA on a 3B model", "body": "I used 4-bit NF4 with LoRA adapters on all seven projections, around 20M trainable parameters. Small enough to fine-tune on a single GPU, and it dropped perplexity 81.3% across 78k Text-to-SQL examples." },
+        { "title": "Why QLoRA on a 3B model", "body": "I used 4-bit NF4 with LoRA adapters on all seven projections, around 20M trainable parameters. Small enough to fine-tune on a single RTX 4090 in about 2.5 hours, and it dropped perplexity 94.6% (35.07 to 1.88) across 78k Text-to-SQL examples." },
         { "title": "Why Modal and vLLM for serving", "body": "I deployed the adapter behind vLLM on Modal for fast inference, then ran the execution eval against that live endpoint. The accuracy number comes from the real serving path, not a one-off local run that nobody else could reproduce." },
         { "title": "Why automate Hub publishing", "body": "The publish script writes the real eval metrics into the model card before upload, so what's posted on HuggingFace always matches what was actually measured. Same discipline I hold across all my fine-tuning projects." }
+      ]
+    },
+    {
+      "id": "p16",
+      "name": "Citi Bike Demand Forecaster: Live 24-Hour Prediction Pipeline",
+      "description": "Live NYC Citi Bike demand forecaster serving a 28-hour recursive-multistep LightGBM forecast for the 3 busiest stations. A two-phase Recursive Bridge walks the ~20-day public-data lag forward to the present, so the model can predict tomorrow from data that stops three weeks ago.",
+      "skills": [
+        "LightGBM",
+        "GitHub Actions",
+        "Evidently AI",
+        "MLflow",
+        "DagsHub",
+        "Hopsworks",
+        "AWS S3",
+        "PyArrow",
+        "Next.js",
+        "Leaflet",
+        "Docker"
+      ],
+      "highlights": [
+        "Built a live demand forecaster predicting NYC Citi Bike usage on a **28-hour** recursive horizon, driven by 3 independent GitHub Actions workflows (monthly feature ETL, monthly retrain, hourly inference) with zero manual intervention.",
+        "Engineered a two-phase Recursive Bridge that closes the ~20-day public data lag, feeding predictions back as features to walk from the last real observation to the present before forecasting forward; achieved **MAE 2.94 trips/hour** on LightGBM.",
+        "Engineered per-station **28-lag** features with native LightGBM categorical encoding across the 3 busiest stations, so a single model serves all of them while preserving station-specific demand patterns.",
+        "Built a Champion/Challenger registry with minimum-MAE promotion from the **Hopsworks** Model Registry and full lineage in MLflow on DagsHub; predictions archived to AWS S3 as Parquet.",
+        "Served the whole thing at **$0 backend cost**: the Next.js frontend parses S3 Parquet directly with PyArrow-written files, so there is no always-on API to pay for."
+      ],
+      "summary": "Live NYC Citi Bike demand forecaster serving a 28-hour recursive-multistep LightGBM forecast (MAE 2.94 trips/hour) for the 3 busiest stations. A two-phase Recursive Bridge closes the ~20-day public data lag, with a Hopsworks feature store and model registry, MLflow lineage, 3 scheduled GitHub Actions workflows, and a Next.js frontend reading S3 Parquet at zero backend cost.",
+      "demoLink": "https://bike-taxi.vercel.app",
+      "githubLink": "https://github.com/glenlouis8/citi-bike-demand-forecaster",
+      "isMain": false,
+      "image": null,
+      "category": "MLOps & Infrastructure",
+      "keyOutcome": "Turns a dataset published ~20 days late into a live 28-hour forecast at MAE 2.94 trips/hour, fully automated through 3 scheduled GitHub Actions workflows and served at $0 backend cost.",
+      "problem": "Citi Bike publishes its trip data about 20 days behind, which quietly makes the public dataset useless for real-time prediction. Any model trained on it is forecasting from a picture of three weeks ago. I wanted an operator-facing forecast of the next 28 hours anyway, which meant solving the lag itself before the forecasting even starts.",
+      "metrics": [
+        { "value": "2.94", "label": "MAE, trips per hour" },
+        { "value": "28 hr", "label": "Recursive forecast horizon" },
+        { "value": "$0", "label": "Backend cost, S3 Parquet direct" }
+      ],
+      "approach": [
+        { "title": "Why a two-phase Recursive Bridge", "body": "Phase one walks the model forward hour by hour from the last real observation to now, feeding its own predictions back in as lag features. Phase two forecasts the actual 28 hours ahead from that bridged present. Without the bridge there is simply no way to predict tomorrow from data that stops three weeks ago." },
+        { "title": "Why LightGBM instead of a neural model", "body": "The signal here is lag features and station identity, which gradient boosting handles directly, including categoricals with no encoding layer. It trains in seconds inside a GitHub Actions runner and lands at MAE 2.94 trips/hour, so a heavier architecture would cost more and buy nothing." },
+        { "title": "Why one model for three stations", "body": "Each station gets 28 lag features plus its own categorical ID, so a single model learns the shared temporal shape while still separating station-specific demand. Three separate models would triple the retrain and registry surface for no accuracy gain." },
+        { "title": "Why three separate Actions workflows", "body": "Feature ETL and retraining run monthly, inference runs hourly. Splitting them means a failed retrain never blocks the hourly forecast, and each has its own schedule and its own failure surface instead of one fragile cron doing everything." },
+        { "title": "Why S3 Parquet with no API", "body": "Predictions are written to S3 as Parquet and the Next.js frontend reads them directly. Nothing stays running between forecasts, so operating cost is roughly zero, and the model registry in Hopsworks with MLflow lineage on DagsHub still gives full reproducibility." }
       ]
     }
   ],
@@ -425,7 +480,8 @@
       "employmentType": "Part-time",
       "highlights": [
         "Engineered Pearson correlation pipeline across **2.1M** DAM price rows and 26,304 weather records for NYPA's Virtual Power Plant research. Identified transmission congestion as the dominant LBMP driver (r=0.89–0.95 across all 5 nodes, both seasons), outweighing temperature by 3×; finding validated by project lead.",
-        "Implemented percentile-based outlier detection (p1/p99) across **32** Long Island transmission nodes, flagging **1,312** high-price hours averaging $292–$492/MWh (peak **$1,323** at Huntington), attributing spikes to east-end transmission bottleneck and hour-of-day capacity constraints."
+        "Implemented percentile-based outlier detection (p1/p99) across **32** Long Island transmission nodes, flagging **1,312** high-price hours averaging $292–$492/MWh (peak **$1,323** at Huntington), attributing spikes to east-end transmission bottleneck and hour-of-day capacity constraints.",
+        "Built an RTM resampling pipeline converting **2.19M** 5-minute interval records to hourly aggregates across 3 spot months, producing an hour-of-day correlation analysis that identified the morning ramp (hours 8–10) as the peak weather-price coupling window for VPP dispatch targeting."
       ],
       "logo": "/logos/ub.svg"
     },
@@ -444,15 +500,15 @@
     },
     {
       "company": "Wipro Technologies",
-      "position": "Lead Data Reliability Engineer",
+      "position": "Data Quality Engineer",
       "location": "Bengaluru, India",
       "startDate": "May 2022",
       "endDate": "Aug 2024",
       "employmentType": "Full-time",
       "highlights": [
         "Engineered Python automation suite replacing manual auditing with programmatic validation of row counts, schema parity, and type consistency across SQL Server → Snowflake migrations feeding downstream ML pipelines.",
-        "Implemented source-to-target data integrity checks ensuring **100%** structural accuracy across full pipeline; reconciled Power BI KPIs against Snowflake ground truth to validate ML-consumed aggregates.",
-        "Validated transformation outputs in SQL and Python against data modeler specifications, catching schema and logic deviations before corrupted records reached model training inputs.",
+        "Implemented source-to-target integrity checks across ETL transformations, detecting data loss, type drift, and logic deviations before corrupted records reached downstream ML and analytics consumers; reconciled Power BI KPIs against Snowflake ground truth to validate ML-consumed aggregates.",
+        "Validated transformation outputs in SQL and Python against data modeler specifications, catching schema and logic errors at the migration layer rather than in production.",
         "Directed sub-team of 2 on SQL development and validation methodology; conducted technical reviews of test scenarios and automated validation scripts."
       ],
       "logo": "/logos/wipro.png"
