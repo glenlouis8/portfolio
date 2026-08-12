@@ -1,17 +1,18 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
-export const runtime = "edge";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image() {
-    let fontData: ArrayBuffer | null = null;
+    // Oswald ships with the repo as TTF. Satori cannot parse woff2, and fetching
+    // the font at render time made this route fail and return an empty image.
+    let fontData: Buffer | null = null;
     try {
-        fontData = await fetch(
-            "https://fonts.gstatic.com/s/oswald/v53/TK3iWkUHHAIjg752HT8Gl-1PKw.woff2"
-        ).then((r) => r.arrayBuffer());
+        fontData = await readFile(join(process.cwd(), "src/app/fonts/oswald.ttf"));
     } catch {
-        // fall back to system font
+        // fall back to system font if the file is missing
     }
 
     return new ImageResponse(
@@ -114,6 +115,8 @@ export default async function Image() {
                 {/* Name */}
                 <div
                     style={{
+                        display: "flex",
+                        flexDirection: "column",
                         fontSize: 96,
                         fontWeight: 900,
                         color: "#ffffff",
@@ -124,7 +127,7 @@ export default async function Image() {
                     }}
                 >
                     <span style={{ color: "#8b5cf6" }}>MARIAN</span>
-                    {"\n"}GLEN LOUIS
+                    <span>GLEN LOUIS</span>
                 </div>
 
                 {/* Title */}

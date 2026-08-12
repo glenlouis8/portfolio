@@ -1,26 +1,31 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import portfolioData from "@/data/portfolio.json";
 import { PortfolioData } from "@/types";
 
-export const runtime = "edge";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const data = portfolioData as PortfolioData;
+
+// Prerender one OG image per project at build time instead of on every unfurl.
+export function generateStaticParams() {
+    return data.projects.map((p) => ({ id: p.id }));
+}
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
     const project = data.projects.find((p) => p.id === id);
     if (!project) return new Response("Not found", { status: 404 });
 
-    // Load Oswald Bold from Google Fonts
-    let fontData: ArrayBuffer | null = null;
+    // Oswald ships with the repo as TTF. Satori cannot parse woff2, and fetching
+    // the font at render time made this route fail and return an empty image.
+    let fontData: Buffer | null = null;
     try {
-        fontData = await fetch(
-            "https://fonts.gstatic.com/s/oswald/v53/TK3iWkUHHAIjg752HT8Gl-1PKw.woff2"
-        ).then((r) => r.arrayBuffer());
+        fontData = await readFile(join(process.cwd(), "src/app/fonts/oswald.ttf"));
     } catch {
-        // fall back to system font if fetch fails
+        // fall back to system font if the file is missing
     }
 
     const name = project.name;
