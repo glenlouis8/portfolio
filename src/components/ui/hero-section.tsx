@@ -257,7 +257,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                         { value: 3, suffix: "+", label: "Years Experience" },
                         { value: 6, suffix: "", label: "Production AI Systems" },
                         { value: 0.02, prefix: "$", decimals: 2, label: "Cost Per AI Audit" },
-                        { display: "0.3% → 58.5%", label: "FinQA Accuracy (SFT+DPO)" },
+                        { display: "52.2% → 59.2%", label: "FinQA Accuracy (SFT+DPO)" },
                     ] as { value?: number; prefix?: string; suffix?: string; decimals?: number; display?: string; label: string }[]).map((stat) => (
                         <div key={stat.label} className="flex flex-col items-center lg:items-start gap-1">
                             <span className="text-2xl md:text-3xl font-black font-oswald text-white">
