@@ -17,7 +17,7 @@
         "RAGAS + perplexity eval culture",
         "Claude Code daily driver"
       ],
-      "status": "MS Data Science, University at Buffalo (Dec 2025). Open to ML, AI, and MLOps roles. Available to relocate anywhere in the US."
+      "status": "MS Data Science, University at Buffalo (2026). Open to ML, AI, and MLOps roles. Available to relocate anywhere in the US."
     }
   },
   "education": [
@@ -25,7 +25,7 @@
       "institution": "University at Buffalo, SUNY",
       "area": "Data Science",
       "studyType": "Master of Science",
-      "endDate": "Dec 2025"
+      "endDate": "2026"
     },
     {
       "institution": "Visvesvaraya Technological University",
@@ -469,25 +469,6 @@
         "Directed sub-team of 2 on SQL development and validation methodology; conducted technical reviews of test scenarios and automated validation scripts."
       ],
       "logo": "/logos/wipro.png"
-    }
-  ],
-  "oss_contributions": [
-    {
-      "repo": "langchain-ai/langchain-mcp-adapters",
-      "repoUrl": "https://github.com/langchain-ai/langchain-mcp-adapters",
-      "issue": 524,
-      "issueUrl": "https://github.com/langchain-ai/langchain-mcp-adapters/issues/524",
-      "pr": 538,
-      "prUrl": "https://github.com/langchain-ai/langchain-mcp-adapters/pull/538",
-      "status": "open",
-      "date": "Jun 2026",
-      "title": "Fix: sync invocation for async-only MCP tools in LangGraph",
-      "description": "Identified a critical flaw in the existing fix for StructuredTool._run(): it rejected sync calls from inside a running event loop, the exact LangGraph case it was meant to solve. Proposed the correct two-path ThreadPoolExecutor pattern; author adopted it in a same-day force-push.",
-      "highlights": [
-        "Diagnosed that PR #538's approach raised RuntimeError when called from inside a running event loop, failing silently in LangGraph's async context, the most common production use case.",
-        "Proposed two-path fix: `asyncio.run()` when no loop is running, ThreadPoolExecutor spawning a clean thread when one is. Pattern derived from production bridge code in Remedi.",
-        "Author adopted the approach in force-push commit `734e08f` the same day; fix enables LangGraph `ToolNode` to invoke async-only MCP tools synchronously without blocking or loop nesting."
-      ]
     }
   ],
   "certifications": [
