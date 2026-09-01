@@ -167,7 +167,7 @@
       "demoLink": "https://audit-ai-neon.vercel.app/",
       "githubLink": "https://github.com/glenlouis8/audit-ai-backend",
       "isMain": true,
-      "priority": 4,
+      "priority": 2,
       "image": "/projects/audit-ai.png",
       "category": "Agentic AI & RAG",
       "keyOutcome": "Audits policies against 4 frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2) simultaneously, achieving 97.8% RAGAS Faithfulness and 100% Context Recall via Corrective RAG with LLM-as-judge grading, cross-validated by an independent Claude Sonnet 5 judge within ~0.25 points on every dimension.",
@@ -184,135 +184,6 @@
         { "title": "Why a semantic cache", "body": "A second Qdrant collection stores past questions by their embedding. Anything within 0.93 cosine similarity of an earlier question skips the entire graph and answers instantly at zero LLM cost, which matters when several people ask the same compliance question different ways." },
         { "title": "Why page-level citations", "body": "Every claim links back to the framework name and the exact PDF page it came from. If the model isn't confident, six refusal-phrase patterns catch the low-confidence generation and it declines to answer instead of inventing a citation that looks real but isn't." },
         { "title": "Why a second, cross-family judge", "body": "RAGAS grades answers with a Gemini judge, the same family that generates them, which risks the model flattering its own outputs. I added a separate Claude Sonnet 5 judge running the identical rubric. The two converged within 0.25 points on every dimension, and the Claude judge is what originally caught a verbosity defect the Gemini judge scored a perfect 5 on." }
-      ]
-    },
-    {
-      "id": "p3",
-      "name": "FinBuddy: AI-Powered Personal Finance Tracker",
-      "description": "Full-stack AI platform with OpenAI GPT-4, OCR, and predictive analytics.",
-      "skills": [
-        "Next.js",
-        "Supabase",
-        "OpenAI GPT-4o",
-        "Asynchronous Worker Patterns",
-        "Serverless Functions",
-        "Optimistic UI"
-      ],
-      "highlights": [
-        "Built a **GPT-4o Vision** receipt intelligence pipeline at temperature=0 for deterministic extraction of amount, category, date, and itemized line items; ran a separate **GPT-4o-mini** pass on raw OCR text to generate per-receipt insights (store name, unusual spend flag, category guess) stored in `expenses.insights_json` for zero-latency display.",
-        "Engineered semantic search using **1536-dim** embeddings via `text-embedding-3-small` stored in pgvector, with a `match_expenses` cosine similarity RPC and 600ms client-side debounce, enabling natural language retrieval (\"coffee last week\", \"anything from Whole Foods\") ranked by intent rather than keyword.",
-        "Reduced LLM API costs **~90%** via **SHA-256** hashing of the current expense snapshot, short-circuiting summary generation on cache hits before any OpenAI call.",
-        "Designed Budget Shield (velocity-based spend/day × days_in_month projection, zero LLM, instant response) and Smart Switch (50-transaction **GPT-4o-mini** pass returning one high-impact savings recommendation, e.g. \"switch Disney+ to annual, saves $24/year\").",
-        "Architected multi-tenant row-level security enforced at the Supabase database layer via RLS policies, and secured receipt storage with server-generated signed URLs (1-hour expiry) via an ownership-verifying API route, preventing unauthorized access regardless of client-side logic."
-      ],
-      "summary": "Developed a full-stack AI platform for personal finance tracking using GPT-4o Vision and OCR. Engineered a vector search architecture with pgvector and Supabase, and implemented an asynchronous insights engine for automated financial intelligence.",
-      "demoLink": "https://finbuddy-flame.vercel.app",
-      "githubLink": "https://github.com/glenlouis8/finbuddy",
-      "isMain": false,
-      "image": "/projects/finbuddy-v3.png",
-      "category": "Agentic AI & RAG",
-      "keyOutcome": "Transformed raw financial visual data into semantically searchable assets with automated spending pattern analysis.",
-      "problem": "Most expense trackers make you type every purchase in by hand, and then they still can't answer a question like \"what did I spend on coffee last week\" because they match keywords, not meaning. I wanted to snap a photo of a receipt, have every line item pulled out automatically, search my spending by intent, and get the analysis done for me.",
-      "metrics": [
-        { "value": "~90%", "label": "Fewer LLM calls via caching" },
-        { "value": "1536-dim", "label": "Vector search over every expense" },
-        { "value": "temp=0", "label": "Deterministic receipt extraction" }
-      ],
-      "approach": [
-        { "title": "Why GPT-4o Vision at temperature 0", "body": "Receipts are messy and inconsistent. I run extraction at temperature 0 so the same receipt always returns the same amount, category, date, and itemized lines. I want it deterministic, not creative, because a finance tracker that guesses differently each time is useless." },
-        { "title": "Why pgvector semantic search", "body": "I embed every expense with text-embedding-3-small and search by cosine similarity, so \"coffee last week\" finds the cafe run even when the word coffee never appears on the receipt. It ranks by what you meant, not which keyword happened to match." },
-        { "title": "Why SHA-256 caching", "body": "Before any summary call, I hash the current expense snapshot and check the cache. Roughly 90% of requests hit and skip OpenAI completely. That short-circuit before the API call is where the cost savings actually come from." },
-        { "title": "Why row-level security at the database", "body": "Receipts are private financial data. I enforce ownership in Supabase RLS policies at the database layer and serve receipt images through signed URLs that expire in an hour, so nobody can reach another user's data even if the client-side logic is wrong." }
-      ]
-    },
-    {
-      "id": "p11",
-      "name": "F1- Apex Guardian",
-      "description": "Cloud-native MLOps infrastructure for 2026 F1 telemetry monitoring and anomaly detection.",
-      "skills": [
-        "GitHub Actions",
-        "AWS S3",
-        "DagsHub",
-        "MLflow",
-        "Isolation Forest",
-        "KS-Test (SciPy)",
-        "FastF1",
-        "Docker",
-        "uv",
-        "Streamlit",
-        "Plotly"
-      ],
-      "highlights": [
-        "Architected a cloud-native monitoring system for F1 telemetry, integrating GitHub Actions for CI/CD automation and **AWS S3** as a centralized Feature Store and Model Registry.",
-        "Engineered a weekly Challenger pipeline that automates data ingestion via **FastF1** API, executes Kolmogorov-Smirnov statistical drift detection, and promotes high-performing models to production using DagsHub/MLflow for full lineage tracking.",
-        "Developed and deployed an unsupervised Isolation Forest model to identify high-speed electrical derating and thermal anomalies, achieving real-time diagnostic classification across **22+** concurrent telemetry streams.",
-        "Launched a high-concurrency Streamlit dashboard on Hugging Face Spaces, optimized with custom Docker containers and multi-layer resource caching (`@st.cache_resource`) to reduce dashboard latency and S3 data-pull times by **85%**."
-      ],
-      "summary": "Architected a cloud-native MLOps system for real-time F1 2026 telemetry monitoring using unsupervised Isolation Forest models for anomaly detection. Built a GitHub Actions-orchestrated 'Challenger' pipeline with automated KS-Test drift detection, AWS S3 feature storage, and a high-performance Streamlit dashboard.",
-      "isMain": false,
-      "demoLink": "https://huggingface.co/spaces/glen-louis/F1-2026-Apex-Guardian",
-      "githubLink": "https://github.com/glenlouis8/f1_apex_guardian",
-      "image": "/projects/f1-apex-guardian-ultra-4k.png",
-      "category": "MLOps & Infrastructure",
-      "keyOutcome": "Optimized dashboard latency by 85% and enabled real-time anomaly detection for competitive racing telemetry.",
-      "problem": "F1 telemetry comes in fast and the failures that matter, like thermal spikes and high-speed electrical derating, hide inside the noise across dozens of concurrent streams. You can't watch all of that by hand in real time. I wanted a system that ingests race data on its own schedule, retrains itself, checks for drift, and flags the anomalies without me babysitting it.",
-      "metrics": [
-        { "value": "22+", "label": "Concurrent telemetry streams monitored" },
-        { "value": "85%", "label": "Lower dashboard latency via caching" },
-        { "value": "Weekly", "label": "Automated retrain and promotion" }
-      ],
-      "approach": [
-        { "title": "Why an unsupervised model", "body": "Telemetry anomalies aren't labeled, so I can't train a classifier on them. I used an Isolation Forest that finds the outliers without any labels, which is what lets it catch electrical derating and thermal spikes across 22+ streams at once instead of only the failures I already knew to look for." },
-        { "title": "Why a weekly Challenger pipeline", "body": "Every week GitHub Actions pulls fresh race data through the FastF1 API, runs a Kolmogorov-Smirnov test for distribution drift, and only promotes a new model if it beats the current champion. Full lineage is tracked in DagsHub and MLflow, and no step needs a human." },
-        { "title": "Why S3 as feature store and registry", "body": "Features, model artifacts, and metrics all live in one S3 bucket, so the training pipelines and the dashboard read from a single source of truth instead of drifting apart. It keeps the whole loop reproducible." },
-        { "title": "Why cache aggressively in the dashboard", "body": "The Streamlit app caches loaded models and S3 pulls, which cut dashboard latency and data-fetch time by about 85%. Under race-weekend load that's the difference between a tool people actually use and one that spins." }
-      ]
-    },
-    {
-      "id": "p15",
-      "name": "VoltCast: 24-Hour US Electricity Demand Forecasting",
-      "description": "Serverless MLOps system forecasting the next 24 hours of electricity demand for 4 US grid regions (CAL, ERCOT, PJM, MISO) using a Transformer built from scratch in PyTorch. No always-on backend: scheduled GitHub Actions ingest, validate, train, evaluate, register, serve, and drift-gate retraining; a Next.js dashboard reads forecasts directly from S3.",
-      "skills": [
-        "PyTorch",
-        "Transformers (from scratch)",
-        "MLflow",
-        "DagsHub",
-        "Evidently AI",
-        "Pandera",
-        "AWS S3 (boto3)",
-        "GitHub Actions",
-        "Next.js",
-        "Vercel",
-        "uv",
-        "Python"
-      ],
-      "highlights": [
-        "Built a TemporalTransformer layer by layer in PyTorch (no HuggingFace, no `Trainer`): linear projection, sin/cos positional encoding, 2 encoder layers (nhead=4, dim_feedforward=256), one-shot 168h-in to 24h-out head. Beats a strong naive baseline by **32.8%** (CAL test MAE **1,050 MW**, **3.24% MAPE**) and crowns champion across all 4 regions.",
-        "Ran a three-way ablation (naive, from-scratch LSTM, Transformer) on an untouched 15% test set in every region, beating the naive baseline by **24 to 40%** across all four. The LSTM loses to naive everywhere, which is what isolates the architecture as the source of the win rather than neural capacity alone.",
-        "Engineered a Champion/Challenger registry on DagsHub MLflow: `registry.py` evaluates Transformer vs LSTM on an untouched test set and only promotes a challenger that beats the live champion by **>1%** test MAE. No worse model can silently ship.",
-        "Designed a drift-gated hybrid retraining loop with Evidently: K-S test compares fresh EIA pulls against the champion's pinned training distribution (snapshot saved at crowning time). Retrain fires on drift **OR** a 30-day champion age cap to catch slow shifts the statistical test misses.",
-        "Ran the entire ingest to serve loop serverless on GitHub Actions (hourly forecast, weekly retrain, manual full rebuild) on free public-repo CPU runners, holding compute cost at **~$0**. Raw data is re-pulled from EIA each run (rolling 5-year window), nothing stored stale.",
-        "Enforced leak-free time-series discipline: 70/15/15 chronological splits never shuffled, scalers fit on training data only, test set never touched during training or tuning. Pandera data contract rejects nulls, spikes, and gaps before any row reaches the model."
-      ],
-      "summary": "End-to-end serverless MLOps system that forecasts 24-hour electricity demand for 4 US grid regions with a from-scratch PyTorch Transformer. Full production loop (ingest, validate, train, register, serve, drift-monitor, retrain) runs on scheduled GitHub Actions with a DagsHub MLflow registry, S3 storage, and a live Next.js dashboard.",
-      "isMain": true,
-      "priority": 3,
-      "demoLink": "https://voltcast-gules.vercel.app",
-      "githubLink": "https://github.com/glenlouis8/voltcast",
-      "image": "/projects/voltcast.png",
-      "category": "MLOps & Infrastructure",
-      "keyOutcome": "From-scratch PyTorch Transformer that beats a naive baseline by 32.8% (1,050 MW MAE) and serves as champion in all 4 regions, retrained automatically through a drift-gated, serverless GitHub Actions pipeline.",
-      "problem": "Grid operators must match electricity supply to demand every hour: too little means blackouts, too much means wasted money. Forecasting demand 24 hours ahead is the same problem real ISOs solve, but most demos stop at a model in a notebook. I wanted the full production loop, ingest to drift-gated retraining, with no always-on server to pay for and every layer built explicitly so the engineering is visible.",
-      "metrics": [
-        { "value": "1,050 MW", "label": "CAL test MAE, 3.24% MAPE" },
-        { "value": "+32.8%", "label": "Better than naive baseline" },
-        { "value": "$0", "label": "Compute cost, serverless CI" }
-      ],
-      "approach": [
-        { "title": "Why a Transformer from scratch", "body": "Every layer is written by hand with a raw AdamW training loop, cosine annealing, gradient clipping, and early stopping. An LSTM and a naive baseline run alongside it for a real ablation, so the 32.8% win is measured, not assumed. Building it explicitly keeps the engineering visible instead of hidden behind a `Trainer`." },
-        { "title": "Why one-shot 168 to 24", "body": "The model sees 168 real hours (one week) and outputs all 24 future hours at once. No recursive feeding of predictions back as inputs, which compounds error step by step. One forward pass, full day forecast." },
-        { "title": "Why drift-gated hybrid retraining", "body": "Evidently runs a K-S test against the champion's pinned training distribution, snapshotted at crowning time so drift always measures against what the live model actually learned. Retraining fires on drift OR a 30-day age cap, catching slow shifts the statistical test alone would miss." },
-        { "title": "Why serverless on Actions", "body": "Scheduled GitHub Actions handle hourly forecasts and weekly retrains on free CPU runners; models live in a DagsHub registry, forecasts in S3, and the Next.js frontend reads S3 JSON directly. No backend stays running, so the whole system costs roughly nothing to operate." }
       ]
     },
     {
@@ -350,7 +221,7 @@
       "githubLink": "https://github.com/glenlouis8/finreason",
       "demoLink": "https://huggingface.co/glen-louis/finreason-qwen2.5-7b-dpo",
       "isMain": true,
-      "priority": 2,
+      "priority": 3,
       "image": "/projects/finreason.png",
       "category": "Computer Vision & Deep Learning",
       "keyOutcome": "52.2% → 59.2% accuracy on the official 1,147-example FinQA test split and perplexity 6.60 → 2.87 via QLoRA SFT + DPO, training only 0.67% of Qwen2.5-7B parameters, served as AWQ 4-bit on vLLM at ~3,000 tok/s with zero failures under load.",
@@ -394,7 +265,7 @@
         "Automated Hub publishing pipeline that injects real eval metrics into model card README before upload, ensuring published numbers always match actual results."
       ],
       "isMain": true,
-      "priority": 5,
+      "priority": 4,
       "githubLink": "https://github.com/glenlouis8/llama-3.2-3b-sql-qlora",
       "demoLink": "https://llama-3-2-3b-sql-qlora.vercel.app/",
       "image": "/projects/llama-qlora-4k1.png",
@@ -411,6 +282,92 @@
         { "title": "Why QLoRA on a 3B model", "body": "I used 4-bit NF4 with LoRA adapters on all seven projections, around 20M trainable parameters. Small enough to fine-tune on a single RTX 4090 in about 2.5 hours, and it dropped perplexity 94.6% (35.07 to 1.88) across 78k Text-to-SQL examples." },
         { "title": "Why Modal and vLLM for serving", "body": "I deployed the adapter behind vLLM on Modal for fast inference, then ran the execution eval against that live endpoint. The accuracy number comes from the real serving path, not a one-off local run that nobody else could reproduce." },
         { "title": "Why automate Hub publishing", "body": "The publish script writes the real eval metrics into the model card before upload, so what's posted on HuggingFace always matches what was actually measured. Same discipline I hold across all my fine-tuning projects." }
+      ]
+    },
+    {
+      "id": "p15",
+      "name": "VoltCast: 24-Hour US Electricity Demand Forecasting",
+      "description": "Serverless MLOps system forecasting the next 24 hours of electricity demand for 4 US grid regions (CAL, ERCOT, PJM, MISO) using a Transformer built from scratch in PyTorch. No always-on backend: scheduled GitHub Actions ingest, validate, train, evaluate, register, serve, and drift-gate retraining; a Next.js dashboard reads forecasts directly from S3.",
+      "skills": [
+        "PyTorch",
+        "Transformers (from scratch)",
+        "MLflow",
+        "DagsHub",
+        "Evidently AI",
+        "Pandera",
+        "AWS S3 (boto3)",
+        "GitHub Actions",
+        "Next.js",
+        "Vercel",
+        "uv",
+        "Python"
+      ],
+      "highlights": [
+        "Built a TemporalTransformer layer by layer in PyTorch (no HuggingFace, no `Trainer`): linear projection, sin/cos positional encoding, 2 encoder layers (nhead=4, dim_feedforward=256), one-shot 168h-in to 24h-out head. Beats a strong naive baseline by **32.8%** (CAL test MAE **1,050 MW**, **3.24% MAPE**) and crowns champion across all 4 regions.",
+        "Ran a three-way ablation (naive, from-scratch LSTM, Transformer) on an untouched 15% test set in every region, beating the naive baseline by **24 to 40%** across all four. The LSTM loses to naive everywhere, which is what isolates the architecture as the source of the win rather than neural capacity alone.",
+        "Engineered a Champion/Challenger registry on DagsHub MLflow: `registry.py` evaluates Transformer vs LSTM on an untouched test set and only promotes a challenger that beats the live champion by **>1%** test MAE. No worse model can silently ship.",
+        "Designed a drift-gated hybrid retraining loop with Evidently: K-S test compares fresh EIA pulls against the champion's pinned training distribution (snapshot saved at crowning time). Retrain fires on drift **OR** a 30-day champion age cap to catch slow shifts the statistical test misses.",
+        "Ran the entire ingest to serve loop serverless on GitHub Actions (hourly forecast, weekly retrain, manual full rebuild) on free public-repo CPU runners, holding compute cost at **~$0**. Raw data is re-pulled from EIA each run (rolling 5-year window), nothing stored stale.",
+        "Enforced leak-free time-series discipline: 70/15/15 chronological splits never shuffled, scalers fit on training data only, test set never touched during training or tuning. Pandera data contract rejects nulls, spikes, and gaps before any row reaches the model."
+      ],
+      "summary": "End-to-end serverless MLOps system that forecasts 24-hour electricity demand for 4 US grid regions with a from-scratch PyTorch Transformer. Full production loop (ingest, validate, train, register, serve, drift-monitor, retrain) runs on scheduled GitHub Actions with a DagsHub MLflow registry, S3 storage, and a live Next.js dashboard.",
+      "isMain": true,
+      "priority": 5,
+      "demoLink": "https://voltcast-gules.vercel.app",
+      "githubLink": "https://github.com/glenlouis8/voltcast",
+      "image": "/projects/voltcast.png",
+      "category": "MLOps & Infrastructure",
+      "keyOutcome": "From-scratch PyTorch Transformer that beats a naive baseline by 32.8% (1,050 MW MAE) and serves as champion in all 4 regions, retrained automatically through a drift-gated, serverless GitHub Actions pipeline.",
+      "problem": "Grid operators must match electricity supply to demand every hour: too little means blackouts, too much means wasted money. Forecasting demand 24 hours ahead is the same problem real ISOs solve, but most demos stop at a model in a notebook. I wanted the full production loop, ingest to drift-gated retraining, with no always-on server to pay for and every layer built explicitly so the engineering is visible.",
+      "metrics": [
+        { "value": "1,050 MW", "label": "CAL test MAE, 3.24% MAPE" },
+        { "value": "+32.8%", "label": "Better than naive baseline" },
+        { "value": "$0", "label": "Compute cost, serverless CI" }
+      ],
+      "approach": [
+        { "title": "Why a Transformer from scratch", "body": "Every layer is written by hand with a raw AdamW training loop, cosine annealing, gradient clipping, and early stopping. An LSTM and a naive baseline run alongside it for a real ablation, so the 32.8% win is measured, not assumed. Building it explicitly keeps the engineering visible instead of hidden behind a `Trainer`." },
+        { "title": "Why one-shot 168 to 24", "body": "The model sees 168 real hours (one week) and outputs all 24 future hours at once. No recursive feeding of predictions back as inputs, which compounds error step by step. One forward pass, full day forecast." },
+        { "title": "Why drift-gated hybrid retraining", "body": "Evidently runs a K-S test against the champion's pinned training distribution, snapshotted at crowning time so drift always measures against what the live model actually learned. Retraining fires on drift OR a 30-day age cap, catching slow shifts the statistical test alone would miss." },
+        { "title": "Why serverless on Actions", "body": "Scheduled GitHub Actions handle hourly forecasts and weekly retrains on free CPU runners; models live in a DagsHub registry, forecasts in S3, and the Next.js frontend reads S3 JSON directly. No backend stays running, so the whole system costs roughly nothing to operate." }
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "FinBuddy: AI-Powered Personal Finance Tracker",
+      "description": "Full-stack AI platform with OpenAI GPT-4, OCR, and predictive analytics.",
+      "skills": [
+        "Next.js",
+        "Supabase",
+        "OpenAI GPT-4o",
+        "Asynchronous Worker Patterns",
+        "Serverless Functions",
+        "Optimistic UI"
+      ],
+      "highlights": [
+        "Built a **GPT-4o Vision** receipt intelligence pipeline at temperature=0 for deterministic extraction of amount, category, date, and itemized line items; ran a separate **GPT-4o-mini** pass on raw OCR text to generate per-receipt insights (store name, unusual spend flag, category guess) stored in `expenses.insights_json` for zero-latency display.",
+        "Engineered semantic search using **1536-dim** embeddings via `text-embedding-3-small` stored in pgvector, with a `match_expenses` cosine similarity RPC and 600ms client-side debounce, enabling natural language retrieval (\"coffee last week\", \"anything from Whole Foods\") ranked by intent rather than keyword.",
+        "Reduced LLM API costs **~90%** via **SHA-256** hashing of the current expense snapshot, short-circuiting summary generation on cache hits before any OpenAI call.",
+        "Designed Budget Shield (velocity-based spend/day × days_in_month projection, zero LLM, instant response) and Smart Switch (50-transaction **GPT-4o-mini** pass returning one high-impact savings recommendation, e.g. \"switch Disney+ to annual, saves $24/year\").",
+        "Architected multi-tenant row-level security enforced at the Supabase database layer via RLS policies, and secured receipt storage with server-generated signed URLs (1-hour expiry) via an ownership-verifying API route, preventing unauthorized access regardless of client-side logic."
+      ],
+      "summary": "Developed a full-stack AI platform for personal finance tracking using GPT-4o Vision and OCR. Engineered a vector search architecture with pgvector and Supabase, and implemented an asynchronous insights engine for automated financial intelligence.",
+      "demoLink": "https://finbuddy-flame.vercel.app",
+      "githubLink": "https://github.com/glenlouis8/finbuddy",
+      "isMain": false,
+      "image": "/projects/finbuddy-v3.png",
+      "category": "Agentic AI & RAG",
+      "keyOutcome": "Transformed raw financial visual data into semantically searchable assets with automated spending pattern analysis.",
+      "problem": "Most expense trackers make you type every purchase in by hand, and then they still can't answer a question like \"what did I spend on coffee last week\" because they match keywords, not meaning. I wanted to snap a photo of a receipt, have every line item pulled out automatically, search my spending by intent, and get the analysis done for me.",
+      "metrics": [
+        { "value": "~90%", "label": "Fewer LLM calls via caching" },
+        { "value": "1536-dim", "label": "Vector search over every expense" },
+        { "value": "temp=0", "label": "Deterministic receipt extraction" }
+      ],
+      "approach": [
+        { "title": "Why GPT-4o Vision at temperature 0", "body": "Receipts are messy and inconsistent. I run extraction at temperature 0 so the same receipt always returns the same amount, category, date, and itemized lines. I want it deterministic, not creative, because a finance tracker that guesses differently each time is useless." },
+        { "title": "Why pgvector semantic search", "body": "I embed every expense with text-embedding-3-small and search by cosine similarity, so \"coffee last week\" finds the cafe run even when the word coffee never appears on the receipt. It ranks by what you meant, not which keyword happened to match." },
+        { "title": "Why SHA-256 caching", "body": "Before any summary call, I hash the current expense snapshot and check the cache. Roughly 90% of requests hit and skip OpenAI completely. That short-circuit before the API call is where the cost savings actually come from." },
+        { "title": "Why row-level security at the database", "body": "Receipts are private financial data. I enforce ownership in Supabase RLS policies at the database layer and serve receipt images through signed URLs that expire in an hour, so nobody can reach another user's data even if the client-side logic is wrong." }
       ]
     },
     {
