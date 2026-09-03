@@ -1,3 +1,17 @@
+export interface OSSContribution {
+  repo: string;
+  repoUrl: string;
+  issue?: number;
+  issueUrl?: string;
+  pr: number;
+  prUrl: string;
+  status: string;
+  date: string;
+  title: string;
+  description: string;
+  highlights: string[];
+}
+
 export interface PortfolioData {
   basics: {
     name: string;
@@ -21,6 +35,7 @@ export interface PortfolioData {
   };
   projects: Project[];
   experience: Experience[];
+  oss_contributions: OSSContribution[];
   certifications: Certification[];
 }
 

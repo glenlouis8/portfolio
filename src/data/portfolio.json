@@ -471,6 +471,56 @@
       "logo": "/logos/wipro.png"
     }
   ],
+  "oss_contributions": [
+    {
+      "repo": "pythonnative/pythonnative",
+      "repoUrl": "https://github.com/pythonnative/pythonnative",
+      "issue": 44,
+      "issueUrl": "https://github.com/pythonnative/pythonnative/issues/44",
+      "pr": 48,
+      "prUrl": "https://github.com/pythonnative/pythonnative/pull/48",
+      "status": "merged",
+      "date": "Sep 2026",
+      "title": "Export get_platform from the package surface",
+      "description": "Fixed a documented-but-broken public API in the cross-platform Python-to-native runtime library. get_platform() was unit-tested in pythonnative.platform but never re-exported from __init__.py, so pn.get_platform() raised AttributeError.",
+      "highlights": [
+        "Re-exported the symbol and added it to `__all__`; added a test asserting `pn.get_platform() == pn.Platform.OS` through the package surface.",
+        "Additive only, no behavior change to existing symbols. **Merged** after `./scripts/check.sh` and E2E coverage checks passed."
+      ]
+    },
+    {
+      "repo": "pythonnative/pythonnative",
+      "repoUrl": "https://github.com/pythonnative/pythonnative",
+      "issue": 43,
+      "issueUrl": "https://github.com/pythonnative/pythonnative/issues/43",
+      "pr": 49,
+      "prUrl": "https://github.com/pythonnative/pythonnative/pull/49",
+      "status": "merged",
+      "date": "Sep 2026",
+      "title": "Add concise __repr__ to Response",
+      "description": "Response is a @dataclass with a content: bytes field, so the auto-generated repr dumped entire HTTP response bodies to the console on every logged fetch. Added a custom Response.__repr__ that summarizes the body as a byte count.",
+      "highlights": [
+        "Repr now reads `Response(status=..., url=..., ok=..., content=<n> bytes)`; uses `type(self).__name__` so subclasses repr with their own name.",
+        "First **merged** contribution to the repo. Conventional Commits, CI-gated across 3.10-3.12 plus Docs and Android/iOS E2E, squash-merged."
+      ]
+    },
+    {
+      "repo": "pythonnative/pythonnative",
+      "repoUrl": "https://github.com/pythonnative/pythonnative",
+      "issue": 40,
+      "issueUrl": "https://github.com/pythonnative/pythonnative/issues/40",
+      "pr": 68,
+      "prUrl": "https://github.com/pythonnative/pythonnative/pull/68",
+      "status": "open",
+      "date": "Sep 2026",
+      "title": "Cover desktop platform detection",
+      "description": "The IS_ANDROID / IS_IOS / IS_DESKTOP mutual-exclusion precedence logic and _detect_desktop() had no test coverage, so a regression there would have gone unnoticed. Added unit tests following the existing _detect_ios monkeypatch pattern.",
+      "highlights": [
+        "Parametrized sweep over all eight signal combinations asserts at most one platform flag is ever True; `test_utils.py` grew from 9 to 27 cases.",
+        "Tests only, no source changes. **Open**, awaiting maintainer review."
+      ]
+    }
+  ],
   "certifications": [
     { "name": "Introduction to Model Context Protocol", "issuer": "Anthropic" },
     { "name": "Claude 101", "issuer": "Anthropic" },
