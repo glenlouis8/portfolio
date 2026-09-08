@@ -511,13 +511,45 @@
       "issueUrl": "https://github.com/pythonnative/pythonnative/issues/40",
       "pr": 68,
       "prUrl": "https://github.com/pythonnative/pythonnative/pull/68",
-      "status": "open",
+      "status": "merged",
       "date": "Sep 2026",
       "title": "Cover desktop platform detection",
       "description": "The IS_ANDROID / IS_IOS / IS_DESKTOP mutual-exclusion precedence logic and _detect_desktop() had no test coverage, so a regression there would have gone unnoticed. Added unit tests following the existing _detect_ios monkeypatch pattern.",
       "highlights": [
         "Parametrized sweep over all eight signal combinations asserts at most one platform flag is ever True; `test_utils.py` grew from 9 to 27 cases.",
-        "Tests only, no source changes. **Open**, awaiting maintainer review."
+        "Tests only, no source changes. **Merged** into the cross-platform Python-to-native runtime library."
+      ]
+    },
+    {
+      "repo": "pythonnative/pythonnative",
+      "repoUrl": "https://github.com/pythonnative/pythonnative",
+      "issue": 55,
+      "issueUrl": "https://github.com/pythonnative/pythonnative/issues/55",
+      "pr": 81,
+      "prUrl": "https://github.com/pythonnative/pythonnative/pull/81",
+      "status": "merged",
+      "date": "Sep 2026",
+      "title": "Add help text for CLI positional platform arguments",
+      "description": "The required positional platform argument on pn run, pn logs, pn build, and pn app-id had no help description, so --help listed {android,ios} with nothing explaining it while every flag on the same subcommand was described.",
+      "highlights": [
+        "Added `help=\"Target platform\"` to the positional `platform` argument across all four subcommands; extended the existing `--help` output tests to assert the new text.",
+        "Closed issue #55. **Merged** into the cross-platform Python-to-native runtime library."
+      ]
+    },
+    {
+      "repo": "langchain-ai/langchain-mcp-adapters",
+      "repoUrl": "https://github.com/langchain-ai/langchain-mcp-adapters",
+      "issue": 619,
+      "issueUrl": "https://github.com/langchain-ai/langchain-mcp-adapters/issues/619",
+      "pr": 626,
+      "prUrl": "https://github.com/langchain-ai/langchain-mcp-adapters/pull/626",
+      "status": "open",
+      "date": "Sep 2026",
+      "title": "Preserve structuredContent on isError tool results",
+      "description": "Diagnosed and filed issue #619: structuredContent on an MCP tool result is kept on success but silently dropped when isError=True, so structured error payloads (error code, retry_after, validation detail) never reach the model.",
+      "highlights": [
+        "Root-caused the real constraint in `langchain-core`: `BaseTool.arun`'s error branch hard-codes `artifact=None` and a callback-returned `ToolMessage` loses its `tool_call_id`, so the artifact has to be threaded through a `ContextVar` and an `arun` override on a custom `StructuredTool` subclass.",
+        "Opened PR #626 with success/error parity tests, concurrency isolation via ContextVar, and a guard confirming a plain error still returns `artifact=None`. **Open**, awaiting maintainer review."
       ]
     }
   ],
