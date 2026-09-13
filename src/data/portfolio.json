@@ -464,9 +464,9 @@
       "employmentType": "Full-time",
       "highlights": [
         "Engineered Python automation suite replacing manual auditing with programmatic validation of row counts, schema parity, and type consistency across SQL Server → Snowflake migrations feeding downstream ML pipelines.",
-        "Implemented source-to-target integrity checks across ETL transformations, detecting data loss, type drift, and logic deviations before corrupted records reached downstream ML and analytics consumers; reconciled Power BI KPIs against Snowflake ground truth to validate ML-consumed aggregates.",
+        "Implemented source-to-target integrity checks across ETL transformations, detecting data loss, type drift, and logic deviations before corrupted records reached downstream ML and analytics consumers.",
         "Validated transformation outputs in SQL and Python against data modeler specifications, catching schema and logic errors at the migration layer rather than in production.",
-        "Directed sub-team of 2 on SQL development and validation methodology; conducted technical reviews of test scenarios and automated validation scripts."
+        "Supervised 2 on SQL development and validation methodology; conducted technical reviews of test scenarios and automated validation scripts."
       ],
       "logo": "/logos/wipro.png"
     }
