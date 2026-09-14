@@ -78,22 +78,22 @@ export function Navbar() {
         return () => observers.forEach((o) => o.disconnect());
     }, [isHomePage]);
 
-    // Lock body scroll when mobile menu is open
+    // Lock body scroll when mobile menu is open, preserving scroll position
     useEffect(() => {
         if (mobileMenuOpen) {
-            document.body.style.overflow = "hidden";
+            const scrollY = window.scrollY;
             document.body.style.position = "fixed";
+            document.body.style.top = `-${scrollY}px`;
             document.body.style.width = "100%";
         } else {
-            document.body.style.overflow = "";
+            const scrollY = document.body.style.top;
             document.body.style.position = "";
+            document.body.style.top = "";
             document.body.style.width = "";
+            if (scrollY) {
+                window.scrollTo(0, -parseInt(scrollY, 10));
+            }
         }
-        return () => {
-            document.body.style.overflow = "";
-            document.body.style.position = "";
-            document.body.style.width = "";
-        };
     }, [mobileMenuOpen]);
 
     return (
@@ -232,7 +232,7 @@ export function Navbar() {
                         animate={{ x: 0 }}
                         exit={{ x: "100%" }}
                         transition={{ type: "spring", stiffness: 300, damping: 35 }}
-                        className="fixed inset-0 z-[55] bg-slate-950/95 backdrop-blur-xl flex flex-col md:hidden"
+                        className="fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-xl flex flex-col md:hidden"
                     >
                         {/* Top spacer for navbar height */}
                         <div className="h-20 shrink-0" />
