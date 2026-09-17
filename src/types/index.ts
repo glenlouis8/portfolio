@@ -3,8 +3,8 @@ export interface OSSContribution {
   repoUrl: string;
   issue?: number;
   issueUrl?: string;
-  pr: number;
-  prUrl: string;
+  pr?: number;
+  prUrl?: string;
   status: string;
   date: string;
   title: string;

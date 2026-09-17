@@ -23,7 +23,14 @@ function statusBadge(status: string) {
     if (s === "open") {
         return (
             <span className="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-[10px] font-black uppercase tracking-widest text-amber-400">
-                PR Open
+                Open
+            </span>
+        );
+    }
+    if (s === "closed") {
+        return (
+            <span className="px-3 py-1 rounded-full glass border border-white/10 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                Closed
             </span>
         );
     }
@@ -103,19 +110,21 @@ export function OSSSection({ data }: OSSProps) {
                                         Issue #{item.issue}
                                     </a>
                                 )}
-                                <a
-                                    href={item.prUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors"
-                                >
-                                    {item.status.toLowerCase() === "merged" ? (
-                                        <GitMerge className="w-3.5 h-3.5" />
-                                    ) : (
-                                        <GitPullRequest className="w-3.5 h-3.5" />
-                                    )}
-                                    PR #{item.pr}
-                                </a>
+                                {item.pr && item.prUrl && (
+                                    <a
+                                        href={item.prUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors"
+                                    >
+                                        {item.status.toLowerCase() === "merged" ? (
+                                            <GitMerge className="w-3.5 h-3.5" />
+                                        ) : (
+                                            <GitPullRequest className="w-3.5 h-3.5" />
+                                        )}
+                                        PR #{item.pr}
+                                    </a>
+                                )}
                             </div>
 
                             {/* Description */}

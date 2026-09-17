@@ -436,9 +436,11 @@
       "endDate": "Present",
       "employmentType": "Part-time",
       "highlights": [
-        "Engineered Pearson correlation pipeline across **2.1M** DAM price rows and 26,304 weather records for NYPA's Virtual Power Plant research. Identified transmission congestion as the dominant LBMP driver (r=0.89–0.95 across all 5 nodes, both seasons), outweighing temperature by 3×; finding validated by project lead.",
-        "Implemented percentile-based outlier detection (p1/p99) across **32** Long Island transmission nodes, flagging **1,312** high-price hours averaging $292–$492/MWh (peak **$1,323** at Huntington), attributing spikes to east-end transmission bottleneck and hour-of-day capacity constraints.",
-        "Built an RTM resampling pipeline converting **2.19M** 5-minute interval records to hourly aggregates across 3 spot months, producing an hour-of-day correlation analysis that identified the morning ramp (hours 8–10) as the peak weather-price coupling window for VPP dispatch targeting."
+        "Built the node-level analysis layer for NYPA's **Virtual Power Plant** siting study: collapsed **85** Long Island generators into **32** transmission nodes by coordinate and resampled 5-minute RTM data to hourly, producing the DAM + RTM node-hourly panel every downstream analysis on the team reads.",
+        "Engineered a correlation pipeline over **2.1M** price rows and 26k hourly weather records, identifying transmission congestion as the dominant LBMP driver (r ≈ −0.83 at top nodes), far outweighing temperature and humidity; a seasonal split surfaced a geography flip (far-east Suffolk nodes priciest in summer, western Nassau in winter) that pooled analysis had masked. Finding validated by the project lead.",
+        "Implemented percentile-based outlier detection (P99, P95, IQR-based) on hourly node averages with thresholds fixed across the full period so year-over-year trends reflect real change rather than a moving bar; peak **$1,323/MWh** at Huntington.",
+        "Reconstructed Long Island geography from price data alone: built a node-to-node price co-movement distance matrix and ran **MDS**, recovering longitude at **r² = 0.76** and latitude at **r² = 0.50** with no coordinates as model features, replicating the *genes-mirror-geography* result on electricity markets.",
+        "Scaled the same method statewide: **563** NYS generators to **232** nodes and **7.4M** node-hourly rows, with de-meaned co-movement MDS recovering r² = 0.43 longitude / 0.48 latitude across all of New York; work under review for possible publication."
       ],
       "logo": "/logos/ub.svg"
     },
@@ -450,8 +452,8 @@
       "endDate": "Dec 2025",
       "employmentType": "Part-time",
       "highlights": [
-        "Engineered a real-time Computer Vision quality control system using **YOLOv8 Nano** and OpenCV to inspect **30M+ daily tickets**, achieving **88.1% mAP** and **sub-100ms inference** to eliminate high-speed production bottlenecks.",
-        "Developed a defect analysis pipeline evaluating pixel color intensity and bounding box dimensions, capturing **86.67%** of critical micro-defects while maintaining **88.45% precision** to ensure no good material was wasted."
+        "Built (4-person capstone team) a real-time Computer Vision QC system using **YOLOv8 Nano** and OpenCV for a casino-ticket printing line running **30M+ tickets/day**, achieving **88.1% mAP** against a 132-ticket ground-truth set and a sub-100ms inference budget met offline, not yet deployed to the live line.",
+        "Developed a defect analysis pipeline evaluating pixel color intensity and dimensional drift, capturing **86.67% recall** and **88.45% precision** on faded and misaligned defects in the same offline validation; predictive maintenance thresholds proposed as future work pending live deployment."
       ],
       "logo": "/logos/nissha.png"
     },
@@ -543,13 +545,26 @@
       "issueUrl": "https://github.com/langchain-ai/langchain-mcp-adapters/issues/619",
       "pr": 626,
       "prUrl": "https://github.com/langchain-ai/langchain-mcp-adapters/pull/626",
-      "status": "open",
+      "status": "closed",
       "date": "Sep 2026",
       "title": "Preserve structuredContent on isError tool results",
       "description": "Diagnosed and filed issue #619: structuredContent on an MCP tool result is kept on success but silently dropped when isError=True, so structured error payloads (error code, retry_after, validation detail) never reach the model.",
       "highlights": [
         "Root-caused the real constraint in `langchain-core`: `BaseTool.arun`'s error branch hard-codes `artifact=None` and a callback-returned `ToolMessage` loses its `tool_call_id`, so the artifact has to be threaded through a `ContextVar` and an `arun` override on a custom `StructuredTool` subclass.",
-        "Opened PR #626 with success/error parity tests, concurrency isolation via ContextVar, and a guard confirming a plain error still returns `artifact=None`. **Open**, awaiting maintainer review."
+        "Opened PR #626 with success/error parity tests, concurrency isolation via ContextVar, and a guard confirming a plain error still returns `artifact=None`. **Closed** when maintainers wound down MCP support in this repo in favor of `langchain.mcp`, not a rejection of the fix."
+      ]
+    },
+    {
+      "repo": "langchain-ai/langchain",
+      "repoUrl": "https://github.com/langchain-ai/langchain",
+      "issue": 40471,
+      "issueUrl": "https://github.com/langchain-ai/langchain/issues/40471",
+      "status": "open",
+      "date": "Sep 2026",
+      "title": "structuredContent is dropped from isError=True tool results (but preserved on success)",
+      "description": "Follow-up to PR #626: when langchain-mcp-adapters wound down in favor of the new langchain.mcp module, maintainers closed the PR and invited a fresh issue in the main repo instead.",
+      "highlights": [
+        "Carries the bug report into `langchain-ai/langchain` with full repro, root cause, and a suggested fix, labeled `external` and `mcp`."
       ]
     }
   ],
