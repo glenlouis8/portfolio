@@ -78,7 +78,7 @@ export function HeroSection({ data }: HeroSectionProps) {
         <section ref={sectionRef} className="relative min-h-[90vh] min-h-[90dvh] flex items-center justify-center overflow-hidden pt-20">
             {/* Dynamic Background Elements */}
             <div className="absolute inset-0 bg-grid-white pointer-events-none" />
-            <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950/80 to-slate-950 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-b from-white via-white/80 to-white dark:from-slate-950 dark:via-slate-950/80 dark:to-slate-950 pointer-events-none" />
             <div className="scanline" />
 
             {/* Animated Glow Blobs */}
@@ -102,7 +102,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                             initial={{ opacity: 0, scale: 0.8, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                            className="mb-8 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-white/10"
+                            className="mb-8 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-slate-900/10 dark:border-white/10"
                         >
                             <span className="relative flex h-2 w-2">
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -128,7 +128,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                                     visible: { opacity: 1, y: 0, skewY: 0 },
                                 }}
                                 transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                                className="text-4xl sm:text-7xl md:text-9xl font-black font-oswald text-white leading-[0.85] uppercase tracking-tighter mb-6 md:mb-8"
+                                className="text-4xl sm:text-7xl md:text-9xl font-black font-oswald text-slate-900 dark:text-white leading-[0.85] uppercase tracking-tighter mb-6 md:mb-8"
                             >
                                 <span className="block text-primary-500">MARIAN</span>
                                 <span className="block">GLEN LOUIS</span>
@@ -141,19 +141,19 @@ export function HeroSection({ data }: HeroSectionProps) {
                                 }}
                                 className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10"
                             >
-                                <span className="text-xs font-black uppercase tracking-[0.4em] text-slate-400">Architecting</span>
+                                <span className="text-xs font-black uppercase tracking-[0.4em] text-slate-500 dark:text-slate-400">Architecting</span>
                                 <motion.div
                                     initial={{ width: 0 }}
                                     animate={{ width: 32 }}
                                     transition={{ duration: 1, delay: 1 }}
                                     className="h-px bg-primary-500"
                                 />
-                                <span className="text-xs font-black uppercase tracking-[0.4em] text-white">Agentic Intelligence</span>
+                                <span className="text-xs font-black uppercase tracking-[0.4em] text-slate-900 dark:text-white">Agentic Intelligence</span>
                             </motion.div>
 
                             <RevealText
                                 text={data.summary}
-                                className="text-lg md:text-xl text-slate-300 max-w-xl mb-12 font-normal leading-relaxed tracking-wide mx-auto lg:mx-0"
+                                className="text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-xl mb-12 font-normal leading-relaxed tracking-wide mx-auto lg:mx-0"
                             />
                         </motion.div>
 
@@ -168,7 +168,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                                     <Link
                                         href="#projects"
-                                        className="group relative px-10 py-5 bg-white text-black font-black uppercase tracking-widest rounded-2xl overflow-hidden transition-all duration-300 block"
+                                        className="group relative px-10 py-5 bg-slate-900 dark:bg-white text-white dark:text-black font-black uppercase tracking-widest rounded-2xl overflow-hidden transition-all duration-300 block"
                                         data-cursor="hover"
                                     >
                                         <span className="relative z-10 flex items-center gap-2">
@@ -184,7 +184,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                                     <Link
                                         href="/resume.pdf"
                                         target="_blank"
-                                        className="group px-10 py-5 border border-white/10 rounded-2xl flex items-center gap-2 text-white font-bold tracking-widest uppercase hover:bg-white/5 transition-all duration-300"
+                                        className="group px-10 py-5 border border-slate-900/10 dark:border-white/10 rounded-2xl flex items-center gap-2 text-slate-900 dark:text-white font-bold tracking-widest uppercase hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all duration-300"
                                         data-cursor="hover"
                                     >
                                         <Download size={20} className="text-primary-500" /> Resume
@@ -205,7 +205,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                             animate={reduced ? { rotate: 6, scale: 0.96 } : { rotate: [6, 8, 6], scale: [0.95, 0.98, 0.95] }}
                             transition={reduced ? { duration: 0 } : { duration: 8, repeat: Infinity, ease: "easeInOut" }}
                             style={{ willChange: "transform" }}
-                            className="absolute inset-0 border border-white/5 rounded-[3rem]"
+                            className="absolute inset-0 border border-slate-900/5 dark:border-white/5 rounded-[3rem]"
                         />
                         <motion.div
                             animate={reduced ? { rotate: -4, scale: 1.01 } : { rotate: [-3, -5, -3], scale: [1, 1.02, 1] }}
@@ -214,9 +214,9 @@ export function HeroSection({ data }: HeroSectionProps) {
                             className="absolute inset-0 border border-primary-500/20 rounded-[3rem]"
                         />
 
-                        <div className="relative w-full h-full glass-card rounded-[3rem] overflow-hidden border border-white/10 group shadow-[0_0_50px_rgba(0,0,0,0.5)] z-10">
-                            <div className="absolute inset-0 bg-slate-900 group-hover:bg-slate-800 transition-colors duration-700 flex items-center justify-center">
-                                <Terminal size={80} className={`text-slate-800 group-hover:text-primary-500/20 transition-colors duration-700 absolute z-10 ${reduced ? "" : "animate-pulse"}`} />
+                        <div className="relative w-full h-full glass-card rounded-[3rem] overflow-hidden border border-slate-900/10 dark:border-white/10 group shadow-[0_0_50px_rgba(0,0,0,0.15)] dark:shadow-[0_0_50px_rgba(0,0,0,0.5)] z-10">
+                            <div className="absolute inset-0 bg-slate-100 dark:bg-slate-900 group-hover:bg-slate-200 dark:group-hover:bg-slate-800 transition-colors duration-700 flex items-center justify-center">
+                                <Terminal size={80} className={`text-slate-300 dark:text-slate-800 group-hover:text-primary-500/20 transition-colors duration-700 absolute z-10 ${reduced ? "" : "animate-pulse"}`} />
                                 <Image
                                     src="/photo.jpg"
                                     alt="Marian Glen Louis"
@@ -232,14 +232,14 @@ export function HeroSection({ data }: HeroSectionProps) {
                         <motion.div
                             animate={reduced ? { y: 0 } : { y: [0, -10, 0] }}
                             transition={reduced ? { duration: 0 } : { duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                            className="absolute -top-4 -right-4 px-6 py-2 glass border border-white/10 rounded-full text-[10px] font-black uppercase tracking-widest text-primary-400 z-20"
+                            className="absolute -top-4 -right-4 px-6 py-2 glass border border-slate-900/10 dark:border-white/10 rounded-full text-[10px] font-black uppercase tracking-widest text-primary-400 z-20"
                         >
                             Agentic AI
                         </motion.div>
                         <motion.div
                             animate={reduced ? { y: 0 } : { y: [0, 10, 0] }}
                             transition={reduced ? { duration: 0 } : { duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                            className="absolute -bottom-4 -left-4 px-6 py-2 glass border border-white/10 rounded-full text-[10px] font-black uppercase tracking-widest text-white/50 z-20"
+                            className="absolute -bottom-4 -left-4 px-6 py-2 glass border border-slate-900/10 dark:border-white/10 rounded-full text-[10px] font-black uppercase tracking-widest text-slate-900/50 dark:text-white/50 z-20"
                         >
                             MLOps
                         </motion.div>
@@ -260,14 +260,14 @@ export function HeroSection({ data }: HeroSectionProps) {
                         { display: "52.2% → 59.2%", label: "FinQA Accuracy (SFT+DPO)" },
                     ] as { value?: number; prefix?: string; suffix?: string; decimals?: number; display?: string; label: string }[]).map((stat) => (
                         <div key={stat.label} className="flex flex-col items-center lg:items-start gap-1">
-                            <span className="text-2xl md:text-3xl font-black font-oswald text-white">
+                            <span className="text-2xl md:text-3xl font-black font-oswald text-slate-900 dark:text-white">
                                 {stat.display ? (
                                     <span className="inline-block text-lg sm:text-2xl md:text-3xl whitespace-nowrap">{stat.display}</span>
                                 ) : (
                                     <AnimatedCounter to={stat.value ?? 0} prefix={stat.prefix} suffix={stat.suffix} decimals={stat.decimals} />
                                 )}
                             </span>
-                            <span className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">{stat.label}</span>
+                            <span className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500 dark:text-slate-500">{stat.label}</span>
                         </div>
                     ))}
                 </motion.div>
@@ -285,7 +285,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 1.5 + idx * 0.1 }}
-                            className="text-xs font-bold uppercase tracking-[0.2em] font-oswald text-slate-100/90 hover:text-primary-400 transition-colors duration-300 pointer-events-auto"
+                            className="text-xs font-bold uppercase tracking-[0.2em] font-oswald text-slate-700 dark:text-slate-100/90 hover:text-primary-400 transition-colors duration-300 pointer-events-auto"
                         >
                             {tech}
                         </motion.span>
@@ -293,7 +293,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                 </motion.div>
             </div>
 
-            <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-slate-950 to-transparent z-20" />
+            <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white dark:from-slate-950 to-transparent z-20" />
         </section>
     );
 }

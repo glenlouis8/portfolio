@@ -7,7 +7,7 @@ import { GitPullRequest, GitBranch, ExternalLink, GitMerge } from "lucide-react"
 function renderBold(text: string) {
     const parts = text.split(/\*\*(.*?)\*\*/g);
     return parts.map((part, i) =>
-        i % 2 === 1 ? <strong key={i} className="text-white font-bold">{part}</strong> : part
+        i % 2 === 1 ? <strong key={i} className="text-slate-900 dark:text-white font-bold">{part}</strong> : part
     );
 }
 
@@ -29,13 +29,13 @@ function statusBadge(status: string) {
     }
     if (s === "closed") {
         return (
-            <span className="px-3 py-1 rounded-full glass border border-white/10 text-[10px] font-black uppercase tracking-widest text-slate-400">
+            <span className="px-3 py-1 rounded-full glass border border-slate-900/10 dark:border-white/10 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
                 Closed
             </span>
         );
     }
     return (
-        <span className="px-3 py-1 rounded-full glass border border-white/10 text-[10px] font-black uppercase tracking-widest text-slate-400">
+        <span className="px-3 py-1 rounded-full glass border border-slate-900/10 dark:border-white/10 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
             {status}
         </span>
     );
@@ -49,10 +49,10 @@ export function OSSSection({ data }: OSSProps) {
     if (!data || data.length === 0) return null;
 
     return (
-        <section id="oss" className="py-24 relative bg-black">
+        <section id="oss" className="py-24 relative bg-white dark:bg-black">
             <div className="container px-6 mx-auto">
                 <div className="mb-20">
-                    <h2 className="text-4xl md:text-6xl font-black font-oswald text-white uppercase tracking-tighter mb-4">
+                    <h2 className="text-4xl md:text-6xl font-black font-oswald text-slate-900 dark:text-white uppercase tracking-tighter mb-4">
                         Open Source <span className="text-primary-500 italic">Contributions</span>
                     </h2>
                     <div className="h-1.5 w-24 bg-primary-500 rounded-full" />
@@ -66,7 +66,7 @@ export function OSSSection({ data }: OSSProps) {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: i * 0.1 }}
                             viewport={{ once: true }}
-                            className="group glass-card rounded-2xl border border-white/10 p-5 sm:p-8 hover:border-primary-500/30 transition-colors duration-500"
+                            className="group glass-card rounded-2xl border border-slate-900/10 dark:border-white/10 p-5 sm:p-8 hover:border-primary-500/30 transition-colors duration-500"
                         >
                             {/* Header */}
                             <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
@@ -84,13 +84,13 @@ export function OSSSection({ data }: OSSProps) {
                                             {item.repo}
                                             <ExternalLink className="w-3 h-3" />
                                         </a>
-                                        <h3 className="text-xl font-black font-oswald text-white uppercase tracking-tight group-hover:text-primary-400 transition-colors">
+                                        <h3 className="text-xl font-black font-oswald text-slate-900 dark:text-white uppercase tracking-tight group-hover:text-primary-400 transition-colors">
                                             {item.title}
                                         </h3>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
-                                    <span className="px-3 py-1 rounded-full glass border border-white/10 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                                    <span className="px-3 py-1 rounded-full glass border border-slate-900/10 dark:border-white/10 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
                                         {item.date}
                                     </span>
                                     {statusBadge(item.status)}
@@ -104,7 +104,7 @@ export function OSSSection({ data }: OSSProps) {
                                         href={item.issueUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors"
+                                        className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                                     >
                                         <GitBranch className="w-3.5 h-3.5" />
                                         Issue #{item.issue}
@@ -115,7 +115,7 @@ export function OSSSection({ data }: OSSProps) {
                                         href={item.prUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors"
+                                        className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                                     >
                                         {item.status.toLowerCase() === "merged" ? (
                                             <GitMerge className="w-3.5 h-3.5" />
@@ -128,7 +128,7 @@ export function OSSSection({ data }: OSSProps) {
                             </div>
 
                             {/* Description */}
-                            <p className="text-slate-400 text-sm leading-relaxed mb-6">
+                            <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
                                 {item.description}
                             </p>
 
@@ -137,7 +137,7 @@ export function OSSSection({ data }: OSSProps) {
                                 {item.highlights.map((h, idx) => (
                                     <div key={idx} className="flex gap-3">
                                         <span className="w-1.5 h-1.5 rounded-full bg-primary-500 mt-2 shrink-0" />
-                                        <p className="text-slate-300 leading-relaxed text-sm">
+                                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
                                             {renderBold(h)}
                                         </p>
                                     </div>

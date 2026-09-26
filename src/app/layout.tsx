@@ -4,6 +4,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/ui/smooth-scroll";
 import { Analytics } from "@vercel/analytics/react";
 import { ChatWidget } from "@/components/ui/chat-widget";
+import { ThemeProvider } from "@/components/ui/theme-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,11 +38,13 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${oswald.variable} antialiased`}
       >
-        <SmoothScroll>
-          {children}
-        </SmoothScroll>
-        <ChatWidget />
-        <Analytics />
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          <SmoothScroll>
+            {children}
+          </SmoothScroll>
+          <ChatWidget />
+          <Analytics />
+        </ThemeProvider>
       </body>
     </html>
   );

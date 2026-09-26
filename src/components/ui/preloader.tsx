@@ -51,7 +51,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
             initial={{ clipPath: "inset(0% 0 0% 0)" }}
             animate={exiting ? { clipPath: "inset(0% 0 100% 0)" } : {}}
             transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[10000] bg-slate-950 flex items-center justify-center overflow-hidden"
+            className="fixed inset-0 z-[10000] bg-white dark:bg-slate-950 flex items-center justify-center overflow-hidden"
         >
             <div className="scanline absolute inset-0 pointer-events-none" />
             <div className="absolute inset-0 bg-grid-white opacity-10 pointer-events-none" />
@@ -77,7 +77,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
 
                 {/* Progress bar */}
                 <div className="relative mb-10">
-                    <div className="h-px w-full bg-white/5 overflow-hidden">
+                    <div className="h-px w-full bg-slate-900/5 dark:bg-white/5 overflow-hidden">
                         <motion.div
                             className="h-full bg-primary-500 origin-left"
                             style={{ width: `${progress}%` }}
@@ -95,7 +95,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
                             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            <h1 className="text-5xl md:text-7xl font-black font-oswald uppercase tracking-tighter text-white leading-[0.85]">
+                            <h1 className="text-5xl md:text-7xl font-black font-oswald uppercase tracking-tighter text-slate-900 dark:text-white leading-[0.85]">
                                 MARIAN{" "}
                                 <span className="text-primary-500">GLEN</span>
                                 <br />

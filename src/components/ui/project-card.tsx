@@ -54,9 +54,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             transition={{ duration: 1, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
             viewport={{ once: true, margin: "100px" }}
             className={cn(
-                "group relative flex flex-col md:flex-row bg-slate-900/60 backdrop-blur-xl rounded-[2.5rem] overflow-hidden border transition-colors duration-500",
-                project.isMain ? "border-primary-500/10 featured-card-glow" : "border-white/5",
-                isHovered ? "border-primary-500/30 shadow-[0_40px_80px_-15px_rgba(0,0,0,0.7)]" : ""
+                "group relative flex flex-col md:flex-row bg-slate-50/60 dark:bg-slate-900/60 backdrop-blur-xl rounded-[2.5rem] overflow-hidden border transition-colors duration-500",
+                project.isMain ? "border-primary-500/10 featured-card-glow" : "border-slate-900/5 dark:border-white/5",
+                isHovered ? "border-primary-500/30 shadow-[0_40px_80px_-15px_rgba(0,0,0,0.15)] dark:shadow-[0_40px_80px_-15px_rgba(0,0,0,0.7)]" : ""
             )}
         >
             {/* Luminous Trail / Glow Effect */}
@@ -72,7 +72,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <Link href={`/projects/${project.id}`} data-cursor="project" className="relative w-full md:w-[40%] aspect-[16/10] md:aspect-auto overflow-hidden block">
                 {project.image ? (
                     <motion.div
-                        className="relative w-full h-full bg-slate-950"
+                        className="relative w-full h-full bg-slate-100 dark:bg-slate-950"
                         style={{ y: yParallax }}
                     >
                         <Image
@@ -84,14 +84,14 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                         />
                     </motion.div>
                 ) : (
-                    <div className="w-full h-full bg-slate-800 flex items-center justify-center">
-                        <Binary size={48} className="text-slate-600" />
+                    <div className="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                        <Binary size={48} className="text-slate-400 dark:text-slate-600" />
                     </div>
                 )}
 
                 {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/10 to-slate-950/40 hidden md:block" />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 to-transparent md:hidden" />
+                <div className="absolute inset-0 bg-gradient-to-r from-white/90 dark:from-slate-950/90 via-white/10 dark:via-slate-950/10 to-white/40 dark:to-slate-950/40 hidden md:block" />
+                <div className="absolute inset-0 bg-gradient-to-t from-white/90 dark:from-slate-950/90 to-transparent md:hidden" />
 
                 {/* Featured Tag */}
                 {project.isMain && (
@@ -114,26 +114,26 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                         </span>
                     ))}
                     {project.skills.length > 3 && (
-                        <span className="text-[11px] font-semibold tracking-wide text-slate-500 px-3 md:px-4 py-1.5 bg-white/5 rounded-full">
+                        <span className="text-[11px] font-semibold tracking-wide text-slate-500 px-3 md:px-4 py-1.5 bg-slate-900/5 dark:bg-white/5 rounded-full">
                             +{project.skills.length - 3}
                         </span>
                     )}
                 </div>
 
                 <Link href={`/projects/${project.id}`} className="group/title block">
-                    <h3 className="text-2xl md:text-5xl font-black font-oswald text-white uppercase tracking-tighter mb-4 md:mb-6 leading-[0.9] group-hover/title:text-primary-500 transition-colors">
+                    <h3 className="text-2xl md:text-5xl font-black font-oswald text-slate-900 dark:text-white uppercase tracking-tighter mb-4 md:mb-6 leading-[0.9] group-hover/title:text-primary-500 transition-colors">
                         {project.name}
                     </h3>
                 </Link>
                 <div className="flex-1">
-                    <p className="text-slate-400 font-normal leading-relaxed mb-8 md:mb-12 text-sm md:text-xl md:max-w-[90%] tracking-wide">
+                    <p className="text-slate-600 dark:text-slate-400 font-normal leading-relaxed mb-8 md:mb-12 text-sm md:text-xl md:max-w-[90%] tracking-wide">
                         {project.summary || project.description}
                     </p>
 
                     {project.keyOutcome && (
-                        <div className="mb-8 p-5 rounded-2xl bg-white/5 border-l-2 border-primary-500 w-full md:max-w-md">
+                        <div className="mb-8 p-5 rounded-2xl bg-slate-900/5 dark:bg-white/5 border-l-2 border-primary-500 w-full md:max-w-md">
                             <h4 className="text-[11px] font-black uppercase tracking-[0.2em] text-primary-500 mb-1">Key Impact</h4>
-                            <p className="text-white text-xs md:text-sm font-medium italic opacity-90 leading-relaxed">
+                            <p className="text-slate-900 dark:text-white text-xs md:text-sm font-medium italic opacity-90 leading-relaxed">
                                 &ldquo;{project.keyOutcome}&rdquo;
                             </p>
                         </div>
@@ -146,7 +146,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                                 href={project.githubLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 text-white/50 font-semibold text-xs tracking-wide hover:text-white transition-all duration-300"
+                                className="flex items-center gap-2 text-slate-900/50 dark:text-white/50 font-semibold text-xs tracking-wide hover:text-slate-900 dark:hover:text-white transition-all duration-300"
                             >
                                 <Github size={16} className="text-primary-500 md:w-[18px] md:h-[18px]" /> Source
                             </a>
@@ -156,7 +156,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                                 href={project.demoLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 text-white/50 font-semibold text-xs tracking-wide hover:text-white transition-all duration-300"
+                                className="flex items-center gap-2 text-slate-900/50 dark:text-white/50 font-semibold text-xs tracking-wide hover:text-slate-900 dark:hover:text-white transition-all duration-300"
                             >
                                 <ExternalLink size={16} className="text-primary-500 md:w-[18px] md:h-[18px]" /> Visit
                             </a>
@@ -165,10 +165,10 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
                     <Link
                         href={`/projects/${project.id}`}
-                        className="ml-auto flex items-center gap-2 md:gap-3 text-white font-semibold text-xs tracking-wide group/btn"
+                        className="ml-auto flex items-center gap-2 md:gap-3 text-slate-900 dark:text-white font-semibold text-xs tracking-wide group/btn"
                     >
                         Learn More
-                        <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full border border-white/10 group-hover/btn:bg-white group-hover/btn:text-black transition-all duration-500">
+                        <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full border border-slate-900/10 dark:border-white/10 group-hover/btn:bg-slate-900 dark:group-hover/btn:bg-white group-hover/btn:text-white dark:group-hover/btn:text-black transition-all duration-500">
                             <ChevronRight size={18} className="md:w-[20px] md:h-[20px]" />
                         </div>
                     </Link>

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import Magnetic from "./magnetic";
+import { ThemeToggle } from "./theme-toggle";
 
 
 const navLinks = [
@@ -105,7 +106,7 @@ export function Navbar() {
                 className={cn(
                     "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6",
                     isScrolled
-                        ? "bg-slate-950/80 backdrop-blur-xl border-b border-white/5 py-4"
+                        ? "bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-900/5 dark:border-white/5 py-4"
                         : "py-6"
                 )}
             >
@@ -113,7 +114,7 @@ export function Navbar() {
                     {/* Logo */}
                     <Magnetic>
                         <Link href="/" className="relative group shrink-0">
-                            <span className="text-lg md:text-2xl font-black font-oswald tracking-tighter text-white group-hover:text-primary-400 transition-colors uppercase whitespace-nowrap">
+                            <span className="text-lg md:text-2xl font-black font-oswald tracking-tighter text-slate-900 dark:text-white group-hover:text-primary-400 transition-colors uppercase whitespace-nowrap">
                                 MARIAN <span className="text-primary-500">GLEN</span> LOUIS
                             </span>
                             <motion.div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 group-hover:w-full transition-all duration-300" />
@@ -121,7 +122,7 @@ export function Navbar() {
                     </Magnetic>
 
                     {/* Desktop Navigation */}
-                    <div className="hidden md:flex items-center gap-1 p-1 rounded-full glass border border-white/10 relative overflow-hidden">
+                    <div className="hidden lg:flex items-center gap-1 p-1 rounded-full glass border border-slate-900/10 dark:border-white/10 relative overflow-hidden">
                         {navLinks.map((link) => {
                             const isActive = isHomePage && activeSection === link.id;
                             return (
@@ -130,7 +131,7 @@ export function Navbar() {
                                     href={link.href}
                                     className={cn(
                                         "relative px-6 py-2 rounded-full text-sm font-bold transition-colors duration-300",
-                                        isActive ? "text-white" : "text-slate-300 hover:text-white"
+                                        isActive ? "text-slate-900 dark:text-white" : "text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                                     )}
                                     onMouseEnter={() => setHoveredLink(link.name)}
                                     onMouseLeave={() => setHoveredLink(null)}
@@ -149,7 +150,7 @@ export function Navbar() {
                                     {/* Hover indicator (only when not active) */}
                                     {!isActive && hoveredLink === link.name && (
                                         <motion.div
-                                            className="absolute inset-0 bg-white/10 rounded-full"
+                                            className="absolute inset-0 bg-slate-900/10 dark:bg-white/10 rounded-full"
                                             layoutId="nav-bg"
                                             transition={{ type: "spring", stiffness: 350, damping: 30 }}
                                         />
@@ -160,13 +161,14 @@ export function Navbar() {
                     </div>
 
                     {/* Social Icons */}
-                    <div className="hidden md:flex items-center gap-4">
+                    <div className="hidden lg:flex items-center gap-4">
+                        <ThemeToggle />
                         <Magnetic>
                             <Link
                                 href="https://github.com/glenlouis8"
                                 target="_blank"
                                 aria-label="GitHub profile"
-                                className="p-2 text-slate-400 hover:text-white transition-colors"
+                                className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                             >
                                 <Github size={20} />
                             </Link>
@@ -176,7 +178,7 @@ export function Navbar() {
                                 href="https://linkedin.com/in/marian-glen-louis"
                                 target="_blank"
                                 aria-label="LinkedIn profile"
-                                className="p-2 text-slate-400 hover:text-white transition-colors"
+                                className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                             >
                                 <Linkedin size={20} />
                             </Link>
@@ -193,7 +195,7 @@ export function Navbar() {
 
                     {/* Mobile Menu Button */}
                     <button
-                        className="md:hidden text-white z-[60] relative"
+                        className="lg:hidden text-slate-900 dark:text-white z-[60] relative"
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                     >
@@ -232,7 +234,7 @@ export function Navbar() {
                         animate={{ x: 0 }}
                         exit={{ x: "100%" }}
                         transition={{ type: "spring", stiffness: 300, damping: 35 }}
-                        className="fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-xl flex flex-col md:hidden"
+                        className="fixed inset-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl flex flex-col lg:hidden"
                     >
                         {/* Top spacer for navbar height */}
                         <div className="h-20 shrink-0" />
@@ -258,8 +260,8 @@ export function Navbar() {
                                             <Link
                                                 href={link.href}
                                                 className={cn(
-                                                    "flex items-center gap-4 py-4 border-b border-white/5 group",
-                                                    isActive ? "text-white" : "text-slate-400"
+                                                    "flex items-center gap-4 py-4 border-b border-slate-900/5 dark:border-white/5 group",
+                                                    isActive ? "text-slate-900 dark:text-white" : "text-slate-500 dark:text-slate-400"
                                                 )}
                                                 onClick={() => setMobileMenuOpen(false)}
                                             >
@@ -268,8 +270,8 @@ export function Navbar() {
                                                 </span>
                                                 <span
                                                     className={cn(
-                                                        "text-3xl font-black font-oswald uppercase tracking-tight group-hover:text-white transition-colors",
-                                                        isActive && "text-white"
+                                                        "text-3xl font-black font-oswald uppercase tracking-tight group-hover:text-slate-900 dark:group-hover:text-white transition-colors",
+                                                        isActive && "text-slate-900 dark:text-white"
                                                     )}
                                                 >
                                                     {link.name}
@@ -299,12 +301,12 @@ export function Navbar() {
                             >
                                 Let&apos;s Talk
                             </Link>
-                            <div className="flex gap-6 justify-center">
+                            <div className="flex gap-6 justify-center items-center">
                                 <Link
                                     href="https://github.com/glenlouis8"
                                     target="_blank"
                                     aria-label="GitHub profile"
-                                    className="text-slate-400 hover:text-white transition-colors"
+                                    className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                                 >
                                     <Github size={24} />
                                 </Link>
@@ -312,17 +314,18 @@ export function Navbar() {
                                     href="https://linkedin.com/in/marian-glen-louis"
                                     target="_blank"
                                     aria-label="LinkedIn profile"
-                                    className="text-slate-400 hover:text-white transition-colors"
+                                    className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                                 >
                                     <Linkedin size={24} />
                                 </Link>
                                 <Link
                                     href="mailto:glen.louis08@gmail.com"
                                     aria-label="Send email"
-                                    className="text-slate-400 hover:text-white transition-colors"
+                                    className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                                 >
                                     <Mail size={24} />
                                 </Link>
+                                <ThemeToggle />
                             </div>
                         </motion.div>
                     </motion.div>

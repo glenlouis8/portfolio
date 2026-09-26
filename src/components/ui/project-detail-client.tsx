@@ -13,7 +13,7 @@ import { useState } from "react";
 function renderBold(text: string) {
     const parts = text.split(/\*\*(.*?)\*\*/g);
     return parts.map((part, i) =>
-        i % 2 === 1 ? <strong key={i} className="text-white font-bold">{part}</strong> : part
+        i % 2 === 1 ? <strong key={i} className="text-slate-900 dark:text-white font-bold">{part}</strong> : part
     );
 }
 
@@ -34,7 +34,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
     });
 
     return (
-        <main className="min-h-screen bg-slate-950 text-white font-inter selection:bg-primary-500/30">
+        <main className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-white font-inter selection:bg-primary-500/30">
             <Navbar />
 
             {/* Scroll Progress Bar */}
@@ -64,15 +64,15 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                     >
                         <Link
                             href="/#projects"
-                            className="inline-flex items-center gap-3 px-4 md:px-6 py-2 rounded-full glass border border-white/10 text-slate-400 hover:text-white hover:border-primary-500/30 transition-all duration-300 group shrink-0"
+                            className="inline-flex items-center gap-3 px-4 md:px-6 py-2 rounded-full glass border border-slate-900/10 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-primary-500/30 transition-all duration-300 group shrink-0"
                         >
                             <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
                             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Back</span>
                         </Link>
-                        <span className="text-slate-700 text-sm hidden sm:block">/</span>
+                        <span className="text-slate-400 dark:text-slate-700 text-sm hidden sm:block">/</span>
                         <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 hidden sm:block">{project.category}</span>
-                        <span className="text-slate-700 text-sm hidden sm:block">/</span>
-                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white/60 truncate max-w-[200px] hidden sm:block">{project.name.split(':')[0]}</span>
+                        <span className="text-slate-400 dark:text-slate-700 text-sm hidden sm:block">/</span>
+                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-900/60 dark:text-white/60 truncate max-w-[200px] hidden sm:block">{project.name.split(':')[0]}</span>
                     </motion.div>
 
                     <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-center">
@@ -108,7 +108,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.8, delay: 0.5 }}
-                                className="text-xl text-slate-400 font-normal leading-relaxed max-w-2xl mb-12 tracking-wide"
+                                className="text-xl text-slate-600 dark:text-slate-400 font-normal leading-relaxed max-w-2xl mb-12 tracking-wide"
                             >
                                 {project.description}
                             </motion.p>
@@ -122,7 +122,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                                 >
                                     <div className="absolute top-0 left-0 w-1 h-full bg-primary-500" />
                                     <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary-500 mb-2">Core Impact</h4>
-                                    <p className="text-white font-medium text-lg leading-relaxed italic">
+                                    <p className="text-slate-900 dark:text-white font-medium text-lg leading-relaxed italic">
                                         &ldquo;{project.keyOutcome}&rdquo;
                                     </p>
                                 </motion.div>
@@ -142,7 +142,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="View source code on GitHub"
-                                        className="flex items-center justify-center gap-3 px-8 md:px-10 py-4 md:py-5 bg-white text-black font-black uppercase tracking-widest rounded-2xl hover:bg-slate-200 transition-all duration-500 relative overflow-hidden group/link"
+                                        className="flex items-center justify-center gap-3 px-8 md:px-10 py-4 md:py-5 bg-slate-900 dark:bg-white text-white dark:text-black font-black uppercase tracking-widest rounded-2xl hover:bg-slate-700 dark:hover:bg-slate-200 transition-all duration-500 relative overflow-hidden group/link"
                                     >
                                         <Github size={20} /> <span className="relative z-10 text-xs md:text-sm">Exploration Source</span>
                                         <div className="absolute inset-0 bg-primary-500 translate-y-full group-hover/link:translate-y-0 transition-transform duration-300" />
@@ -156,7 +156,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="View live demo"
-                                        className="flex items-center justify-center gap-3 px-8 md:px-10 py-4 md:py-5 border border-white/10 rounded-2xl font-black uppercase tracking-widest hover:bg-white/5 transition-all duration-500 group/demo"
+                                        className="flex items-center justify-center gap-3 px-8 md:px-10 py-4 md:py-5 border border-slate-900/10 dark:border-white/10 rounded-2xl font-black uppercase tracking-widest hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all duration-500 group/demo"
                                     >
                                         <Globe size={20} className="text-primary-500 group-hover/demo:rotate-12 transition-transform" /> <span className="text-xs md:text-sm">Production View</span>
                                     </motion.a>
@@ -169,7 +169,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                             initial={{ opacity: 0, x: 50, scale: 0.9 }}
                             animate={{ opacity: 1, x: 0, scale: 1 }}
                             transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                            className="w-full lg:w-[48%] relative aspect-[16/10] rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl glass-card group cursor-zoom-in"
+                            className="w-full lg:w-[48%] relative aspect-[16/10] rounded-[3rem] overflow-hidden border border-slate-900/10 dark:border-white/10 shadow-2xl glass-card group cursor-zoom-in"
                             onClick={() => project.image && setLightboxOpen(true)}
                         >
                             {project.image && (
@@ -181,11 +181,11 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                                     priority
                                 />
                             )}
-                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-white/60 dark:from-slate-950/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
                             {project.image && (
                                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <div className="p-3 rounded-full glass border border-white/20">
-                                        <ZoomIn size={24} className="text-white" />
+                                    <div className="p-3 rounded-full glass border border-slate-900/20 dark:border-white/20">
+                                        <ZoomIn size={24} className="text-slate-900 dark:text-white" />
                                     </div>
                                 </div>
                             )}
@@ -196,7 +196,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
 
             {/* Metric Band */}
             {project.metrics && project.metrics.length > 0 && (
-                <section className="py-12 md:py-16 border-y border-white/5 bg-slate-900/20">
+                <section className="py-12 md:py-16 border-y border-slate-900/5 dark:border-white/5 bg-slate-50 dark:bg-slate-900/20">
                     <div className="container mx-auto px-6">
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12 max-w-5xl mx-auto">
                             {project.metrics.map((metric, idx) => (
@@ -211,7 +211,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                                     <p className="text-4xl md:text-6xl font-black font-oswald text-primary-500 tracking-tighter mb-2">
                                         {metric.value}
                                     </p>
-                                    <p className="text-xs md:text-sm font-medium text-slate-400 leading-snug">
+                                    <p className="text-xs md:text-sm font-medium text-slate-500 dark:text-slate-400 leading-snug">
                                         {metric.label}
                                     </p>
                                 </motion.div>
@@ -240,7 +240,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.8, delay: 0.1 }}
-                                className="text-xl md:text-3xl text-slate-200 font-normal leading-relaxed tracking-wide"
+                                className="text-xl md:text-3xl text-slate-700 dark:text-slate-200 font-normal leading-relaxed tracking-wide"
                             >
                                 {project.problem}
                             </motion.p>
@@ -251,7 +251,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
 
             {/* The Approach */}
             {project.approach && project.approach.length > 0 && (
-                <section className="py-24 md:py-32 relative border-t border-white/5">
+                <section className="py-24 md:py-32 relative border-t border-slate-900/5 dark:border-white/5">
                     <div className="container mx-auto px-6 relative z-10">
                         <div className="max-w-5xl mx-auto">
                             <motion.h2
@@ -275,11 +275,11 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                                     >
                                         <div className="flex items-baseline gap-4">
                                             <span className="text-primary-500/40 font-black font-oswald text-2xl shrink-0">0{idx + 1}</span>
-                                            <h3 className="text-xl md:text-2xl font-black font-oswald text-white uppercase tracking-tight leading-tight">
+                                            <h3 className="text-xl md:text-2xl font-black font-oswald text-slate-900 dark:text-white uppercase tracking-tight leading-tight">
                                                 {item.title}
                                             </h3>
                                         </div>
-                                        <p className="text-base md:text-lg text-slate-400 leading-relaxed tracking-wide md:pl-10">
+                                        <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 leading-relaxed tracking-wide md:pl-10">
                                             {item.body}
                                         </p>
                                     </motion.div>
@@ -291,7 +291,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
             )}
 
             {/* Highlights Section */}
-            <section className="py-32 relative border-t border-white/5">
+            <section className="py-32 relative border-t border-slate-900/5 dark:border-white/5">
                 <div className="container mx-auto px-6 relative z-10">
                     <div className="max-w-5xl mx-auto">
                         <motion.div
@@ -301,15 +301,15 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                             viewport={{ once: true }}
                             className="flex items-center gap-6 mb-24"
                         >
-                            <div className="h-px flex-1 bg-white/10" />
+                            <div className="h-px flex-1 bg-slate-900/10 dark:bg-white/10" />
                             <h2 className="text-2xl md:text-3xl font-black font-oswald uppercase tracking-[0.3em] text-slate-500">
                                 {project.approach && project.approach.length > 0 ? (
-                                    <>Technical <span className="text-white">Deep Dive</span></>
+                                    <>Technical <span className="text-slate-900 dark:text-white">Deep Dive</span></>
                                 ) : (
-                                    <>Architecture <span className="text-white">Breakdown</span></>
+                                    <>Architecture <span className="text-slate-900 dark:text-white">Breakdown</span></>
                                 )}
                             </h2>
-                            <div className="h-px flex-1 bg-white/10" />
+                            <div className="h-px flex-1 bg-slate-900/10 dark:bg-white/10" />
                         </motion.div>
 
                         <motion.div
@@ -335,13 +335,13 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                                         visible: { opacity: 1, x: 0, filter: "blur(0px)" }
                                     }}
                                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                                    className="flex flex-col md:flex-row gap-6 md:gap-10 group bg-slate-900/40 p-6 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-white/5 hover:border-primary-500/20 transition-all duration-500"
+                                    className="flex flex-col md:flex-row gap-6 md:gap-10 group bg-slate-50 dark:bg-slate-900/40 p-6 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-slate-900/5 dark:border-white/5 hover:border-primary-500/20 transition-all duration-500"
                                 >
-                                    <div className="shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-2xl md:rounded-3xl bg-slate-950 border border-white/10 flex items-center justify-center text-primary-500 group-hover:bg-primary-500 group-hover:text-black transition-all duration-700 transform group-hover:-rotate-12 group-hover:scale-110 shadow-xl">
+                                    <div className="shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-2xl md:rounded-3xl bg-white dark:bg-slate-950 border border-slate-900/10 dark:border-white/10 flex items-center justify-center text-primary-500 group-hover:bg-primary-500 group-hover:text-black transition-all duration-700 transform group-hover:-rotate-12 group-hover:scale-110 shadow-xl">
                                         <span className="font-black font-oswald text-xl md:text-2xl">0{idx + 1}</span>
                                     </div>
                                     <div className="flex-1 md:pt-4">
-                                        <p className="text-base md:text-xl text-slate-300 leading-relaxed font-normal tracking-wide opacity-90 group-hover:text-white transition-colors duration-500">
+                                        <p className="text-base md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed font-normal tracking-wide opacity-90 group-hover:text-slate-900 dark:group-hover:text-white transition-colors duration-500">
                                             {renderBold(highlight)}
                                         </p>
                                     </div>
@@ -353,7 +353,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
             </section>
 
             {/* Visual Accent */}
-            <section className="py-32 border-t border-white/5 bg-slate-900/10">
+            <section className="py-32 border-t border-slate-900/5 dark:border-white/5 bg-slate-50 dark:bg-slate-900/10">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
@@ -366,9 +366,9 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                     <div className="mt-16 inline-block">
                         <Link
                             href="/#projects"
-                            className="text-white/30 hover:text-white transition-colors text-xs font-black uppercase tracking-[0.3em] flex items-center gap-4 group"
+                            className="text-slate-900/30 dark:text-white/30 hover:text-slate-900 dark:hover:text-white transition-colors text-xs font-black uppercase tracking-[0.3em] flex items-center gap-4 group"
                         >
-                            <div className="h-px w-12 bg-white/10 group-hover:w-20 group-hover:bg-primary-500 transition-all duration-500" />
+                            <div className="h-px w-12 bg-slate-900/10 dark:bg-white/10 group-hover:w-20 group-hover:bg-primary-500 transition-all duration-500" />
                             Continue Exploration
                         </Link>
                     </div>
@@ -393,7 +393,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.8, opacity: 0 }}
                             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                            className="relative max-w-6xl w-full aspect-[16/10] rounded-3xl overflow-hidden border border-white/10 shadow-2xl"
+                            className="relative max-w-6xl w-full aspect-[16/10] rounded-3xl overflow-hidden border border-slate-900/10 dark:border-white/10 shadow-2xl"
                             onClick={(e) => e.stopPropagation()}
                         >
                             <Image

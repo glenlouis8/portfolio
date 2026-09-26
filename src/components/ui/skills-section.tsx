@@ -95,7 +95,7 @@ function SkillIcon({ skillName }: { skillName: string }) {
     const initials = meta?.initials ?? skillName.slice(0, 2).toUpperCase();
     return (
         <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-black font-mono text-white"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-black font-mono text-slate-900 dark:text-white"
             style={{ background: `${meta?.color ?? "#334155"}33`, border: `1px solid ${meta?.color ?? "#334155"}55` }}
         >
             {initials}
@@ -111,11 +111,11 @@ function SkillBadge({ skillName }: { skillName: string }) {
         <motion.div
             whileHover={{ y: -2, scale: 1.02 }}
             transition={{ duration: 0.2 }}
-            className="group flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900/50 border border-white/5 hover:border-white/15 hover:bg-slate-800/60 transition-all duration-300 cursor-default"
+            className="group flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-900/5 dark:border-white/5 hover:border-slate-900/15 dark:hover:border-white/15 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-300 cursor-default"
             title={skillName}
         >
             <SkillIcon skillName={skillName} />
-            <span className="text-xs font-semibold text-slate-300 group-hover:text-white transition-colors whitespace-nowrap">
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors whitespace-nowrap">
                 {displayLabel}
             </span>
         </motion.div>
@@ -134,7 +134,7 @@ export function SkillsSection({ data }: SkillsProps) {
     );
 
     return (
-        <section id="skills" className="py-20 md:py-28 bg-slate-950 relative overflow-hidden border-y border-white/5">
+        <section id="skills" className="py-20 md:py-28 bg-white dark:bg-slate-950 relative overflow-hidden border-y border-slate-900/5 dark:border-white/5">
             {/* Subtle grid */}
             <div className="absolute inset-0 bg-grid-white opacity-20 pointer-events-none" />
 
@@ -158,7 +158,7 @@ export function SkillsSection({ data }: SkillsProps) {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.1 }}
-                            className="text-4xl md:text-6xl font-black font-oswald text-white uppercase tracking-tighter"
+                            className="text-4xl md:text-6xl font-black font-oswald text-slate-900 dark:text-white uppercase tracking-tighter"
                         >
                             Skills &amp; <span className="text-primary-500 italic">Stack</span>
                         </motion.h2>
@@ -175,7 +175,7 @@ export function SkillsSection({ data }: SkillsProps) {
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
-                        className="text-slate-400 max-w-xs text-sm leading-relaxed"
+                        className="text-slate-600 dark:text-slate-400 max-w-xs text-sm leading-relaxed"
                     >
                         {data.technical.length} tools and frameworks used in production AI systems.
                     </motion.p>
@@ -195,7 +195,7 @@ export function SkillsSection({ data }: SkillsProps) {
                             className={`px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-wide border transition-all duration-300 ${
                                 activeGroup === group
                                     ? "bg-primary-500 text-black border-primary-500 shadow-[0_0_15px_rgba(139,92,246,0.35)]"
-                                    : "border-white/10 text-slate-400 hover:text-white hover:border-white/20 glass"
+                                    : "border-slate-900/10 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-900/20 dark:hover:border-white/20 glass"
                             }`}
                         >
                             {group}
@@ -219,10 +219,10 @@ export function SkillsSection({ data }: SkillsProps) {
                                 >
                                     {/* Category label */}
                                     <div className="flex items-center gap-3 mb-4">
-                                        <span className="text-[11px] font-semibold tracking-wide text-slate-400">
+                                        <span className="text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">
                                             {group.label}
                                         </span>
-                                        <div className="h-px flex-1 bg-white/5" />
+                                        <div className="h-px flex-1 bg-slate-900/5 dark:bg-white/5" />
                                     </div>
 
                                     <div className="flex flex-wrap gap-2">
@@ -254,9 +254,9 @@ export function SkillsSection({ data }: SkillsProps) {
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.5 }}
-                    className="mt-14 pt-8 border-t border-white/5 flex items-center justify-between"
+                    className="mt-14 pt-8 border-t border-slate-900/5 dark:border-white/5 flex items-center justify-between"
                 >
-                    <p className="text-xs text-slate-600 font-mono">
+                    <p className="text-xs text-slate-400 dark:text-slate-600 font-mono">
                         {`// ${data.technical.length} skills · ${CATEGORY_GROUPS.length} categories`}
                     </p>
                     <div className="flex items-center gap-2">
