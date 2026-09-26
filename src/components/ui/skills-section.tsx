@@ -79,13 +79,16 @@ function SkillIcon({ skillName }: { skillName: string }) {
 
     if (meta?.localIcon) {
         return (
-            <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center">
+            <div
+                className="w-8 h-8 rounded-lg bg-slate-800 flex-shrink-0 flex items-center justify-center"
+                style={{ border: `1px solid ${meta?.color ?? "#334155"}55` }}
+            >
                 <img
                     src={meta.localIcon}
                     alt={meta.label ?? skillName}
-                    width={28}
-                    height={28}
-                    className="w-[28px] h-[28px] object-contain"
+                    width={18}
+                    height={18}
+                    className="w-[18px] h-[18px] object-contain"
                 />
             </div>
         );
