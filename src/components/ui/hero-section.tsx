@@ -93,7 +93,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                 />
             )}
 
-            <div className="container px-6 relative z-10">
+            <div className="container px-6 relative z-30">
                 <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-24">
                     {/* Left Side: Content */}
                     <div className="flex-1 text-center lg:text-left order-2 lg:order-1">
