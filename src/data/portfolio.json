@@ -7,15 +7,16 @@
     "github": "github.com/glenlouis8",
     "portfolio": "glen-louis.vercel.app",
     "location": "Buffalo, NY",
-    "summary": "I engineer Autonomous AI Agents and ML infrastructure, focusing on creating robust, audit-ready systems for the next generation of intelligent automation.",
+    "summary": "AI engineer who ships the whole product: agents and evals underneath, Next.js and FastAPI on top, deployed on AWS.",
     "about": {
       "headline": "Who I Am",
-      "body": "I build agentic AI systems and the ML infrastructure underneath them. The thread across my work is orchestration, fine-tuning, and refusing to ship a model I haven't measured. I care about systems that survive production, not ones that only work in a demo.",
+      "body": "I build AI products end to end: the agents and models, the API around them, and the interface people actually use. The thread across my work is orchestration, fine-tuning, and refusing to ship a model I haven't measured. Remedi, my agentic AWS security scanner, has a Next.js dashboard and a public demo you can click through without an account.",
       "differentiators": [
         "LangGraph + MCP agents",
         "QLoRA SFT + DPO fine-tuning",
         "RAGAS + perplexity eval culture",
-        "Claude Code daily driver"
+        "Claude Code daily driver",
+        "Next.js + FastAPI full-stack builds"
       ],
       "status": "MS Data Science, University at Buffalo (Jan 2026). Open to ML, AI, and MLOps roles. Available to relocate anywhere in the US. Authorized to work in the US now through Feb 2029 (STEM OPT); will need visa sponsorship after that."
     }
