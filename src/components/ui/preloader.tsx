@@ -102,7 +102,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
                                 LOUIS
                             </h1>
                             <p className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-500 mt-4">
-                                AI Engineer &amp; MLOps Architect
+                                Software Engineer &amp; AI Systems
                             </p>
                         </motion.div>
                     )}

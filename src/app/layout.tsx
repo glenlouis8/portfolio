@@ -24,8 +24,8 @@ const oswald = Oswald({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://glen-louis.vercel.app"),
-  title: "Marian Glen Louis | AI Engineer, Full-Stack AI Products",
-  description: "Marian Glen Louis builds AI products end to end: agents, evals, fine-tuning, Next.js and FastAPI.",
+  title: "Marian Glen Louis | Software Engineer, AI Products & Data Systems",
+  description: "Marian Glen Louis is a software engineer who builds AI products and data systems end to end: agents, evals, fine-tuning, Next.js and FastAPI.",
 };
 
 export default function RootLayout({

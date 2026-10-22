@@ -141,7 +141,7 @@ export default async function Image() {
                         marginBottom: 48,
                     }}
                 >
-                    AI Engineer &amp; MLOps Architect
+                    Software Engineer &amp; AI Systems
                 </div>
 
                 {/* Skills */}
