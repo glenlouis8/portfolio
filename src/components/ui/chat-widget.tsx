@@ -68,7 +68,10 @@ export function ChatWidget() {
                 body: JSON.stringify({ messages: apiMessages }),
             });
 
-            if (!res.body) throw new Error();
+            if (!res.ok || !res.body) {
+                const msg = res.status === 429 ? await res.text() : "";
+                throw new Error(msg);
+            }
 
             const reader = res.body.getReader();
             const decoder = new TextDecoder();
@@ -126,13 +129,16 @@ export function ChatWidget() {
                     ]);
                 }
             }
-        } catch {
+        } catch (err) {
             setLoading(false);
             setMessages((m) => [
                 ...m,
                 {
                     role: "assistant",
-                    content: "Something went wrong. Reach Glen directly at glen.louis08@gmail.com",
+                    content:
+                        err instanceof Error && err.message
+                            ? err.message
+                            : "Something went wrong. Reach Glen directly at glen.louis08@gmail.com",
                 },
             ]);
         }
