@@ -16,7 +16,6 @@ export interface PortfolioData {
   basics: {
     name: string;
     email: string;
-    phone: string;
     linkedin: string;
     github: string;
     portfolio: string;
