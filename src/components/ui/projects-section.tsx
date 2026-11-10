@@ -11,7 +11,7 @@ interface ProjectsSectionProps {
 }
 
 export function ProjectsSection({ data }: ProjectsSectionProps) {
-    const categoryOrder = ["Agentic AI & RAG", "MLOps & Infrastructure", "Computer Vision & Deep Learning"];
+    const categoryOrder = ["Agentic AI & RAG", "MLOps & Infrastructure", "LLM Fine-Tuning"];
     const categories = Array.from(new Set(data.map((p) => p.category))).sort((a, b) => {
         return categoryOrder.indexOf(a) - categoryOrder.indexOf(b);
     });

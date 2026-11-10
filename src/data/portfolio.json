@@ -222,7 +222,7 @@
       "isMain": true,
       "priority": 3,
       "image": "/projects/finreason.png",
-      "category": "Computer Vision & Deep Learning",
+      "category": "LLM Fine-Tuning",
       "keyOutcome": "52.2% → 59.2% accuracy on the official 1,147-example FinQA test split and perplexity 6.60 → 2.87 via QLoRA SFT + DPO, training only 0.67% of Qwen2.5-7B parameters, served as AWQ 4-bit on vLLM at ~3,000 tok/s with zero failures under load.",
       "problem": "General-purpose LLMs are shaky at multi-step arithmetic over financial tables. Base Qwen2.5-7B gets about half of FinQA right, and the half it misses are the multi-hop questions that actually matter. I wanted to teach a 7B model to reason over SEC filings properly, measure it on the full official test split instead of a friendly subset, and then find out what serving it in 4-bit really costs.",
       "metrics": [
@@ -268,7 +268,7 @@
       "githubLink": "https://github.com/glenlouis8/llama-3.2-3b-sql-qlora",
       "demoLink": "https://llama-3-2-3b-sql-qlora.vercel.app/",
       "image": "/projects/llama-qlora-4k1.png",
-      "category": "Computer Vision & Deep Learning",
+      "category": "LLM Fine-Tuning",
       "keyOutcome": "95.9% Execution Accuracy and 94.6% perplexity drop (35.07→1.88) on Text-to-SQL generation by fine-tuning only 0.67% of Llama-3.2-3B parameters via QLoRA.",
       "problem": "Text-to-SQL models usually get judged on string similarity, which happily rewards a query that looks correct but returns the wrong rows. I wanted to fine-tune a small model that produces queries that actually run and return the right data, and I wanted to measure it the honest way, by executing the SQL.",
       "metrics": [
