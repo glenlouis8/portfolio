@@ -74,7 +74,14 @@
       "OpenAI API",
       "React",
       "Next.js",
-      "TailwindCSS"
+      "TailwindCSS",
+      "Pipecat",
+      "Deepgram",
+      "ElevenLabs",
+      "WebRTC",
+      "SQLite",
+      "pytest",
+      "LLM-as-judge evals"
     ]
   },
   "projects": [
@@ -328,6 +335,51 @@
         { "title": "Why one-shot 168 to 24", "body": "The model sees 168 real hours (one week) and outputs all 24 future hours at once. No recursive feeding of predictions back as inputs, which compounds error step by step. One forward pass, full day forecast." },
         { "title": "Why performance-based drift", "body": "A statistical test on the inputs only says the data changed, not that the forecasts got worse. `drift.py` replays the champion's last 60 days against what happened and compares it with copy-yesterday, because some seasons are harder for every forecaster. Retraining fires on drift OR a 30-day age cap, so slow shifts are caught too." },
         { "title": "Why serverless on Actions", "body": "Scheduled GitHub Actions run a light daily forecast and weekly per-region retrains on free CPU runners; models live in a DagsHub registry, forecasts in S3, and the Next.js frontend reads S3 JSON through a server route that keeps AWS keys off the browser. No backend stays running, so the whole system costs roughly nothing to operate." }
+      ]
+    },
+    {
+      "id": "p17",
+      "name": "NightShift: After-Hours Voice Dispatcher for Plumbing & Heating",
+      "description": "An after-hours voice agent for a plumbing and heating shop that triages calls into safety, emergency and routine, reads the address and callback number back, and pages the on-call tech only after the caller says yes. Five of its six rules are enforced in backend code, not just the prompt, and checked by a 40-scenario eval harness with a simulated caller.",
+      "skills": [
+        "Python",
+        "Google Gemini 3.5 Flash",
+        "Pipecat (WebRTC)",
+        "Deepgram STT",
+        "ElevenLabs TTS",
+        "SQLite",
+        "pytest",
+        "LLM-as-judge (GPT-5.5)"
+      ],
+      "highlights": [
+        "Triages every call into safety, emergency or routine lanes, with 5 of 6 rules enforced in backend code (not just the prompt) so a gas-smell call can never be booked and no booking, reschedule, cancel or page happens unless the caller already heard the details read back and said yes.",
+        "Built a **40-scenario eval harness**: a simulated caller (`gemini-3.5-flash-lite`) drives the real agent (`gemini-3.5-flash`) through the same `handle_turn()` used by text mode, voice mode and evals, graded against the final SQLite state with no LLM in the grading loop. Baseline **76/80**, **80/80** after fixing 6 agent bugs the evals found; this is a dev set I tuned against, not a held-out score.",
+        "Added a repetition judge on top of the grader: `gpt-5.5`, a different model family than the Gemini agent, reads each transcript and flags repeated read-backs. It caught a double read-back bug the first grader missed, for about $0.47 across 80 judged calls, and is explicitly not calibrated against human labels.",
+        "Measured voice latency on 16 real browser calls (73 turns): **p50 2.4s, p90 5.8s, max 8.1s** from the caller finishing a sentence to the bot speaking, with the agent's own reasoning making up about 70% of that time.",
+        "Pipecat runs the browser audio pipeline over WebRTC with Deepgram STT and ElevenLabs TTS, swapping Pipecat's built-in LLM step for the same hand-written `handle_turn()` loop (about 20 lines) that gates every tool call.",
+        "Paging, transfers and the calendar are simulated with SQLite; no real SMS is ever sent."
+      ],
+      "summary": "An after-hours voice agent for a plumbing and heating shop. It triages calls into safety, emergency and routine, reads the address and number back, and pages the on-call tech only after the caller says yes.",
+      "isMain": true,
+      "priority": 6,
+      "demoLink": "https://www.loom.com/share/d2496d6b51da48a6af041dfabdd83847",
+      "demoLabel": "Watch Demo",
+      "githubLink": "https://github.com/glenlouis8/nightshift",
+      "image": "/projects/nightshift.jpg",
+      "category": "Agentic AI & RAG",
+      "keyOutcome": "Scored 80/80 on a 40-scenario eval harness after fixing 6 bugs the evals found (baseline 76/80, a dev set I tuned against, not a held-out score), with voice latency on 16 real calls at p50 2.4s / p90 5.8s and no real pages or SMS sent since everything downstream is simulated.",
+      "problem": "A plumbing and heating shop's phone goes to voicemail after hours, so a burst pipe at 2 AM has to wait until morning. I wanted something that could answer instead, work out how serious the call is, and act on it: give fixed safety instructions for a gas smell without ever booking over it, get the address and callback number read back and confirmed before paging the on-call tech for a real emergency, and handle routine bookings and price questions on its own.",
+      "metrics": [
+        { "value": "80/80", "label": "Eval pass rate after fixes (baseline 76/80, dev set)" },
+        { "value": "6", "label": "Safety-critical rules checked by the eval harness" },
+        { "value": "2.4s / 5.8s", "label": "Voice latency p50 / p90 on 16 real calls" }
+      ],
+      "approach": [
+        { "title": "Why the rules live in code, not just the prompt", "body": "An agent that books jobs and wakes people up at night can't rely on the prompt alone. Confirm-before-acting, no booking on a safety call, callers only touching their own bookings by matching name and phone, phone numbers coming only from the caller, and never reading back a short 7-to-9-digit number are all enforced as backend gates the model can't talk its way around. Only the price-list rule is prompt-level, checked by the evals instead of hard-blocked." },
+        { "title": "Why one handle_turn() for text, voice and evals", "body": "Text mode, voice mode and the eval harness all call the same handle_turn() function in agent/core.py. The agent loop itself is hand-written, about 20 lines, which is what lets a gate sit between the model wanting to book something and the booking actually happening. Pipecat just swaps in handle_turn() for its own built-in LLM step to run the browser audio pipeline over WebRTC." },
+        { "title": "What the eval harness found", "body": "The 40 scenarios caught 6 real agent bugs: a strongly-worded gas smell that matched no safety keyword and got booked anyway, a spoken-word phone number that tripped the caller-only-digits gate, a tool call with a missing argument that crashed the turn, a page that got blocked but the agent claimed it happened anyway, a read-back guard firing on dates instead of just phone and address, and a spoken read-back plus a yes that still triggered a second read-back. Fixing all six took the score from 76/80 to 80/80." },
+        { "title": "Why a second LLM judges repetition", "body": "The pass/fail grader only checks the final database state and the tool-call trace, so it can't tell if the agent repeated itself out loud. A separate judge, gpt-5.5, reads each transcript and answers one question: does the agent repeat itself? It's a different model family from the Gemini agent to avoid self-preference bias, and it caught a double read-back the deterministic grader had no way to see. It's not calibrated against human labels, so I treat it as a rough signal, not a score." },
+        { "title": "What voice testing caught that text testing missed", "body": "Three bugs only showed up once I was actually talking to the thing: a short pause getting treated as the end of a turn and cutting the caller off mid-sentence, the agent recording the read-back details internally but never actually saying them out loud, and a phone number ending in three zeros getting silently corrected to four. That last one is exactly what gate 5 exists to block now." }
       ]
     },
     {

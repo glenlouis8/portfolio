@@ -158,7 +158,7 @@ export function ProjectDetailClient({ project, basics }: ProjectDetailClientProp
                                         aria-label="View live demo"
                                         className="flex items-center justify-center gap-3 px-8 md:px-10 py-4 md:py-5 border border-slate-900/10 dark:border-white/10 rounded-2xl font-black uppercase tracking-widest hover:bg-slate-900/5 dark:hover:bg-white/5 transition-all duration-500 group/demo"
                                     >
-                                        <Globe size={20} className="text-primary-500 group-hover/demo:rotate-12 transition-transform" /> <span className="text-xs md:text-sm">Production View</span>
+                                        <Globe size={20} className="text-primary-500 group-hover/demo:rotate-12 transition-transform" /> <span className="text-xs md:text-sm">{project.demoLabel ?? "Production View"}</span>
                                     </motion.a>
                                 )}
                             </motion.div>

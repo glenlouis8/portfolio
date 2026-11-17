@@ -53,6 +53,7 @@ export interface Project {
   highlights: string[];
   summary?: string;
   demoLink?: string;
+  demoLabel?: string;
   githubLink?: string;
   isMain?: boolean;
   priority?: number;
