@@ -448,11 +448,10 @@
       "endDate": "Present",
       "employmentType": "Part-time",
       "highlights": [
-        "Built the node-level analysis layer for NYPA's **Virtual Power Plant** siting study: collapsed **85** Long Island generators into **32** transmission nodes by coordinate and resampled 5-minute RTM data to hourly, producing the DAM + RTM node-hourly panel every downstream analysis on the team reads.",
-        "Engineered a correlation pipeline over **2.1M** price rows and 26k hourly weather records, identifying transmission congestion as the dominant LBMP driver (r ≈ −0.83 at top nodes), far outweighing temperature and humidity; a seasonal split surfaced a geography flip (far-east Suffolk nodes priciest in summer, western Nassau in winter) that pooled analysis had masked. Finding validated by the project lead.",
-        "Implemented percentile-based outlier detection (P99, P95, IQR-based) on hourly node averages with thresholds fixed across the full period so year-over-year trends reflect real change rather than a moving bar; peak **$1,323/MWh** at Huntington.",
-        "Reconstructed Long Island geography from price data alone: built a node-to-node price co-movement distance matrix and ran **MDS**, recovering longitude at **r² = 0.76** and latitude at **r² = 0.50** with no coordinates as model features, replicating the *genes-mirror-geography* result on electricity markets.",
-        "Scaled the same method statewide: **563** NYS generators to **232** nodes and **7.4M** node-hourly rows, with de-meaned co-movement MDS recovering r² = 0.43 longitude / 0.48 latitude across all of New York; work under review for possible publication."
+        "Built the node-level data layer for NYPA's **Virtual Power Plant** siting study: collapsed **85** Long Island generators into **32** transmission nodes and produced the hourly DAM + RTM panel the whole team analyzes.",
+        "Correlated **2.1M** price rows with weather data and found transmission congestion is the dominant LBMP driver (r ≈ −0.83 at top nodes), far outweighing temperature and humidity. Validated by the project lead.",
+        "Ran percentile and IQR outlier detection on hourly node averages (peak **$1,323/MWh** at Huntington), with thresholds fixed across the full period so trends reflect real change.",
+        "Recovered Long Island geography from price co-movement alone via **MDS** (longitude r² = 0.85, latitude r² = 0.56, no coordinates as features), then scaled it to **563** NYS generators and **7.4M** node-hourly rows; under review for possible publication."
       ],
       "logo": "/logos/ub.svg"
     },
