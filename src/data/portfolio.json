@@ -435,7 +435,7 @@
       "position": "AI Engineer",
       "location": "Buffalo, NY",
       "startDate": "Apr 2026",
-      "endDate": "Present",
+      "endDate": "June 2026",
       "employmentType": "Part-time",
       "highlights": [
         "Automated real estate contract data extraction by building a Gemini multimodal OCR pipeline (FastAPI on Render) parsing property PDFs into Google Sheets, eliminating manual data entry for the KW transaction coordinator team."
