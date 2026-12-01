@@ -431,17 +431,6 @@
   ],
   "experience": [
     {
-      "company": "The Josh James Team, Keller Williams",
-      "position": "AI Engineer",
-      "location": "Buffalo, NY",
-      "startDate": "Apr 2026",
-      "endDate": "June 2026",
-      "employmentType": "Part-time",
-      "highlights": [
-        "Automated real estate contract data extraction by building a Gemini multimodal OCR pipeline (FastAPI on Render) parsing property PDFs into Google Sheets, eliminating manual data entry for the KW transaction coordinator team."
-      ]
-    },
-    {
       "company": "University at Buffalo, Visual Computing Lab",
       "position": "Volunteer Research Assistant",
       "location": "Buffalo, NY",
@@ -455,6 +444,17 @@
         "Recovered Long Island geography from price co-movement alone via **MDS** (longitude r² = 0.85, latitude r² = 0.56, no coordinates as features), then scaled it to **563** NYS generators and **7.4M** node-hourly rows; under review for possible publication."
       ],
       "logo": "/logos/ub.svg"
+    },
+    {
+      "company": "The Josh James Team, Keller Williams",
+      "position": "AI Engineer",
+      "location": "Buffalo, NY",
+      "startDate": "Apr 2026",
+      "endDate": "June 2026",
+      "employmentType": "Part-time",
+      "highlights": [
+        "Automated real estate contract data extraction by building a Gemini multimodal OCR pipeline (FastAPI on Render) parsing property PDFs into Google Sheets, eliminating manual data entry for the KW transaction coordinator team."
+      ]
     },
     {
       "company": "Nissha Medical Technologies",
