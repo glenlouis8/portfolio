@@ -7,6 +7,7 @@
     "portfolio": "glen-louis.vercel.app",
     "location": "Buffalo, NY",
     "summary": "Software engineer who builds AI products and data systems end to end: agents and evals underneath, FastAPI and Next.js on top, deployed on AWS.",
+    "currentlyBuilding": "An AI phone agent that books salon appointments and collects a deposit. Booking system and agent tested on fake data; phone line and launch still to do.",
     "about": {
       "headline": "Who I Am",
       "body": "I build AI products end to end: the agents and models, the API around them, and the interface people actually use. The thread across my work is orchestration, fine-tuning, and refusing to ship a model I haven't measured. Remedi, my agentic AWS security scanner, has a Next.js dashboard and a public demo you can click through without an account.",

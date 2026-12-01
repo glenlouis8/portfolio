@@ -21,6 +21,7 @@ export interface PortfolioData {
     portfolio: string;
     location: string;
     summary: string;
+    currentlyBuilding?: string;
     about?: {
       headline: string;
       body: string;

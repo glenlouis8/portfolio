@@ -35,7 +35,7 @@ function AnimatedCounter({ to, prefix = "", suffix = "", decimals = 0 }: { to: n
 
 
 interface HeroSectionProps {
-    data: { name: string; summary: string };
+    data: { name: string; summary: string; currentlyBuilding?: string };
 }
 
 export function HeroSection({ data }: HeroSectionProps) {
@@ -110,6 +110,24 @@ export function HeroSection({ data }: HeroSectionProps) {
                             </span>
                             <span className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-400">Available for Work</span>
                         </motion.div>
+
+                        {data.currentlyBuilding && (
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                                animate={{ opacity: 1, scale: 1, y: 0 }}
+                                transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                                className="mb-8 -mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-slate-900/10 dark:border-white/10"
+                                title={data.currentlyBuilding}
+                            >
+                                <span className="relative flex h-2 w-2">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                                </span>
+                                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-400">
+                                    Currently Building: AI Phone Booking Agent
+                                </span>
+                            </motion.div>
+                        )}
 
                         <motion.div
                             initial="hidden"
