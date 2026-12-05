@@ -157,7 +157,7 @@ export function ChatWidget() {
                                 <Sparkles size={14} className="text-primary-400" />
                             </div>
                             <div className="flex-1 min-w-0">
-                                <p className="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white">Ask Glen&apos;s AI</p>
+                                <p className="text-sm font-medium text-slate-900 dark:text-white">Ask Glen&apos;s AI</p>
                                 <div className="flex items-center gap-1.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                     <p className="text-[10px] text-slate-500">Online · Powered by Gemini</p>
@@ -221,7 +221,7 @@ export function ChatWidget() {
                                         <button
                                             key={q}
                                             onClick={() => send(q)}
-                                            className="text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-slate-900/10 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-primary-500/30 transition-colors glass"
+                                            className="text-xs px-3 py-1.5 rounded-full border border-slate-900/10 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-primary-500/30 transition-colors glass"
                                         >
                                             {q}
                                         </button>

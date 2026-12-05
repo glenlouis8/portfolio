@@ -140,7 +140,7 @@ function ProjectRow({ project, index, setActive }: { project: Project; index: nu
                 </Link>
             )}
 
-            <div className="flex items-center gap-3 text-xs tracking-[0.15em] uppercase text-foreground/50">
+            <div className="flex items-center gap-3 text-sm text-foreground/50">
                 <span className="tabular-nums">{pad(index + 1)}</span>
                 <span className="h-px w-8 bg-foreground/30" />
                 <span>{project.category}</span>

@@ -58,7 +58,7 @@ export function HeroSection({ data, current, demo }: HeroSectionProps) {
                             initial={{ opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6 }}
-                            className="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#eef1f5]/70 mb-6"
+                            className="inline-flex items-center gap-2 text-sm text-[#eef1f5]/75 mb-6"
                         >
                             <span className="relative lg:hidden w-9 h-9 rounded-full overflow-hidden ring-1 ring-white/30 shrink-0">
                                 <Image src="/photo.jpg" alt="" fill sizes="36px" className="object-cover" />
@@ -102,7 +102,7 @@ export function HeroSection({ data, current, demo }: HeroSectionProps) {
                         >
                             {STATS.map((s) => (
                                 <div key={s.label} className="flex flex-col-reverse">
-                                    <dt className="mt-1 text-[11px] uppercase tracking-[0.15em] text-[#eef1f5]/55">{s.label}</dt>
+                                    <dt className="mt-1 text-[13px] leading-snug text-[#eef1f5]/60">{s.label}</dt>
                                     <dd className="font-serif text-3xl md:text-4xl">{s.value}</dd>
                                 </div>
                             ))}

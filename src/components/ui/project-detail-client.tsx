@@ -281,7 +281,7 @@ function Chapter({ id, label, children }: { id: string; label: string; children:
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.6 }}
-                className="mb-8 flex items-center gap-4 text-xs tracking-[0.2em] uppercase text-foreground/50"
+                className="mb-8 flex items-center gap-4 text-sm text-foreground/50"
             >
                 {label}
                 <span className="h-px flex-1 bg-foreground/15" />

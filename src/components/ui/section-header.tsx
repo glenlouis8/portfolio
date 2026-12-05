@@ -11,7 +11,7 @@ const VIEW = { once: true, margin: "-80px" } as const;
 export function SectionHeader({ index, title, aside }: { index: string; title: ReactNode; aside?: ReactNode }) {
     return (
         <header className="mb-14 md:mb-20">
-            <div className="flex items-center gap-4 text-xs tracking-[0.2em] uppercase text-foreground/50 mb-6">
+            <div className="flex items-center gap-4 text-sm text-foreground/50 mb-6">
                 <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VIEW} transition={{ duration: 0.6 }}>
                     {index}
                 </motion.span>

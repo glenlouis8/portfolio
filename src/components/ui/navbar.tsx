@@ -131,7 +131,7 @@ export function Navbar() {
                     {/* Logo */}
                     <Magnetic>
                         <Link href="/" className="relative group shrink-0">
-                            <span className="text-lg md:text-2xl font-medium font-oswald tracking-tighter text-slate-900 dark:text-white group-hover:text-primary-400 transition-colors whitespace-nowrap">
+                            <span className="font-serif text-2xl md:text-[28px] leading-none text-slate-900 dark:text-white group-hover:text-primary-400 transition-colors whitespace-nowrap">
                                 Glen Louis
                             </span>
                             <motion.div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 group-hover:w-full transition-all duration-300" />
