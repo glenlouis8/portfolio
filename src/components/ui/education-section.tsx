@@ -3,7 +3,7 @@
 import { SectionHeader } from "./section-header";
 import { motion } from "framer-motion";
 import { PortfolioData } from "@/types";
-import { GraduationCap, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 
 interface EducationProps {
     data: PortfolioData["education"];

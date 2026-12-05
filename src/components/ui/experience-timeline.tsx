@@ -3,8 +3,8 @@
 import { SectionHeader } from "./section-header";
 import { motion, useScroll } from "framer-motion";
 import { useRef } from "react";
+import Image from "next/image";
 import { PortfolioData } from "@/types";
-import { Briefcase, Calendar, Building2 } from "lucide-react";
 
 function renderBold(text: string) {
     const parts = text.split(/\*\*(.*?)\*\*/g);
@@ -49,7 +49,7 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
                                 <div className="flex items-center gap-4">
                                     {job.logo && (
                                         <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-md bg-white border border-slate-900/10 dark:border-white/10 p-2 flex items-center justify-center overflow-hidden shrink-0 group-hover:border-primary-500/30 transition-colors duration-500">
-                                            <img src={job.logo} alt={job.company} className="w-full h-full object-contain" />
+                                            <div className="relative w-full h-full"><Image src={job.logo} alt={job.company} fill sizes="64px" className="object-contain" /></div>
                                         </div>
                                     )}
                                     <div>
