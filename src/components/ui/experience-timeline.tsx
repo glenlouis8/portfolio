@@ -1,6 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { SectionHeader } from "./section-header";
+import { motion, useScroll } from "framer-motion";
+import { useRef } from "react";
 import { PortfolioData } from "@/types";
 import { Briefcase, Calendar, Building2 } from "lucide-react";
 
@@ -16,17 +18,21 @@ interface ExperienceProps {
 }
 
 export function ExperienceTimeline({ data }: ExperienceProps) {
-    return (
-        <section id="experience" className="py-24 relative bg-white dark:bg-slate-950">
-            <div className="container px-6 mx-auto">
-                <div className="mb-20">
-                    <h2 className="text-4xl md:text-6xl font-black font-oswald text-slate-900 dark:text-white uppercase tracking-tighter mb-4">
-                        Professional <span className="text-primary-500 italic">Timeline</span>
-                    </h2>
-                    <div className="h-1.5 w-24 bg-primary-500 rounded-full"></div>
-                </div>
+    // Accent line fills down the timeline as it scrolls past mid-screen.
+    const listRef = useRef<HTMLDivElement>(null);
+    const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 60%", "end 60%"] });
 
-                <div className="max-w-4xl mx-auto flex flex-col gap-12">
+    return (
+        <section id="experience" className="py-24 relative">
+            <div className="container px-6 mx-auto">
+                <SectionHeader index="03 / Experience" title={<>Where I&apos;ve <em className="text-primary-500">worked</em></>} />
+
+                <div ref={listRef} className="relative max-w-4xl mx-auto flex flex-col gap-12">
+                    <motion.div
+                        aria-hidden
+                        style={{ scaleY: scrollYProgress }}
+                        className="absolute left-0 top-0 bottom-0 w-px bg-primary-500 origin-top z-10"
+                    />
                     {data.map((job, i) => (
                         <motion.div
                             key={i}
@@ -37,36 +43,36 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
                             className="group relative pl-8 md:pl-12 border-l border-slate-900/10 dark:border-white/10 pb-12 last:pb-0"
                         >
                             {/* Timeline Dot */}
-                            <div className="absolute left-[-5px] top-0 w-[11px] h-[11px] rounded-full bg-slate-200 dark:bg-slate-800 border-2 border-primary-500 group-hover:scale-150 transition-transform duration-300" />
+                            <div className="absolute left-[-4px] top-2 w-[7px] h-[7px] rounded-full bg-foreground" />
 
                             <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
                                 <div className="flex items-center gap-4">
                                     {job.logo && (
-                                        <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-white border border-slate-900/10 dark:border-white/10 p-2 flex items-center justify-center overflow-hidden shrink-0 group-hover:border-primary-500/30 transition-colors duration-500">
+                                        <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-md bg-white border border-slate-900/10 dark:border-white/10 p-2 flex items-center justify-center overflow-hidden shrink-0 group-hover:border-primary-500/30 transition-colors duration-500">
                                             <img src={job.logo} alt={job.company} className="w-full h-full object-contain" />
                                         </div>
                                     )}
                                     <div>
-                                        <h3 className="text-2xl font-black font-oswald text-slate-900 dark:text-white uppercase tracking-tight mb-1 group-hover:text-primary-400 transition-colors">
+                                        <h3 className="font-serif text-3xl text-foreground mb-1">
                                             {job.company}
                                         </h3>
                                         <div className="flex flex-wrap items-center gap-3 mb-2">
-                                            <p className="text-primary-500 font-black text-sm uppercase tracking-[0.2em]">
+                                            <p className="text-foreground/70 text-sm">
                                                 {job.position}
                                             </p>
                                             {job.employmentType && (
-                                                <span className="px-2 py-0.5 rounded-full bg-primary-500/10 border border-primary-500/20 text-[9px] font-black uppercase tracking-widest text-primary-400">
+                                                <span className="text-[11px] text-foreground/50 italic">
                                                     {job.employmentType}
                                                 </span>
                                             )}
-                                            <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest flex items-center gap-1.5 opacity-60">
+                                            <span className="text-xs text-slate-500 font-bold flex items-center gap-1.5 opacity-60">
                                                 <span className="w-1 h-1 rounded-full bg-slate-400 dark:bg-slate-700" />
                                                 {job.location}
                                             </span>
                                         </div>
                                     </div>
                                 </div>
-                                <span className="px-4 py-1.5 rounded-full glass border border-slate-900/10 dark:border-white/10 text-[10px] font-black uppercase tracking-widest text-slate-600 dark:text-slate-400">
+                                <span className="text-xs tracking-[0.15em] text-foreground/50 whitespace-nowrap pt-2">
                                     {job.startDate} – {job.endDate}
                                 </span>
                             </div>

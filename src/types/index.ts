@@ -27,6 +27,7 @@ export interface PortfolioData {
       body: string;
       differentiators: string[];
       status: string;
+      proof?: { claim: string; detail: string; value: string; label: string; href: string; linkText: string }[];
     };
   };
   education: Education[];

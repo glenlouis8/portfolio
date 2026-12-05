@@ -21,6 +21,8 @@ const navLinks = [
 
 export function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
+    // True while the nav overlaps a section marked data-nav-dark (dark photo backgrounds).
+    const [overDark, setOverDark] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [hoveredLink, setHoveredLink] = useState<string | null>(null);
     const [activeSection, setActiveSection] = useState<string | null>(null);
@@ -31,10 +33,24 @@ export function Navbar() {
     useEffect(() => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 20);
+            const probe = 40; // roughly the nav's vertical centre
+            setOverDark(
+                [...document.querySelectorAll("[data-nav-dark]")].some((el) => {
+                    const r = el.getBoundingClientRect();
+                    return r.top <= probe && r.bottom >= probe;
+                })
+            );
         };
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+        // First check waits a frame so page sections below the nav are laid out.
+        const frame = requestAnimationFrame(handleScroll);
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        window.addEventListener("resize", handleScroll);
+        return () => {
+            cancelAnimationFrame(frame);
+            window.removeEventListener("scroll", handleScroll);
+            window.removeEventListener("resize", handleScroll);
+        };
+    }, [pathname]);
 
     // Active section detection via IntersectionObserver (home page only)
     useEffect(() => {
@@ -107,15 +123,16 @@ export function Navbar() {
                     "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6",
                     isScrolled
                         ? "bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-900/5 dark:border-white/5 py-4"
-                        : "py-6"
+                        : "py-6",
+                    overDark && "dark"
                 )}
             >
                 <div className="max-w-7xl mx-auto flex items-center justify-between gap-8">
                     {/* Logo */}
                     <Magnetic>
                         <Link href="/" className="relative group shrink-0">
-                            <span className="text-lg md:text-2xl font-black font-oswald tracking-tighter text-slate-900 dark:text-white group-hover:text-primary-400 transition-colors uppercase whitespace-nowrap">
-                                MARIAN <span className="text-primary-500">GLEN</span> LOUIS
+                            <span className="text-lg md:text-2xl font-medium font-oswald tracking-tighter text-slate-900 dark:text-white group-hover:text-primary-400 transition-colors whitespace-nowrap">
+                                Glen Louis
                             </span>
                             <motion.div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 group-hover:w-full transition-all duration-300" />
                         </Link>
@@ -186,7 +203,7 @@ export function Navbar() {
                         <Magnetic>
                             <Link
                                 href="/#contact"
-                                className="px-6 py-2 rounded-full bg-primary-500 text-black font-black text-sm uppercase tracking-wider hover:bg-white transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(139,92,246,0.5)]"
+                                className="px-6 py-2 rounded-full bg-foreground text-background text-sm hover:bg-primary-500 transition-all duration-300 transform hover:scale-105 active:scale-95"
                             >
                                 Let&apos;s Talk
                             </Link>
@@ -270,7 +287,7 @@ export function Navbar() {
                                                 </span>
                                                 <span
                                                     className={cn(
-                                                        "text-3xl font-black font-oswald uppercase tracking-tight group-hover:text-slate-900 dark:group-hover:text-white transition-colors",
+                                                        "text-3xl font-medium font-oswald tracking-tight group-hover:text-slate-900 dark:group-hover:text-white transition-colors",
                                                         isActive && "text-slate-900 dark:text-white"
                                                     )}
                                                 >
@@ -296,7 +313,7 @@ export function Navbar() {
                         >
                             <Link
                                 href="/#contact"
-                                className="w-full text-center px-6 py-4 rounded-full bg-primary-500 text-black font-black text-sm uppercase tracking-wider hover:bg-white transition-all duration-300 shadow-[0_0_20px_rgba(139,92,246,0.5)]"
+                                className="w-full text-center px-6 py-4 rounded-full bg-foreground text-background text-sm hover:bg-primary-500 transition-all duration-300"
                                 onClick={() => setMobileMenuOpen(false)}
                             >
                                 Let&apos;s Talk

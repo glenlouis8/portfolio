@@ -18,7 +18,12 @@
         "Claude Code daily driver",
         "Next.js + FastAPI full-stack builds"
       ],
-      "status": "MS Data Science, University at Buffalo (Jan 2026). Open to ML, AI, and MLOps roles. Available to relocate anywhere in the US. Authorized to work in the US now on OPT (STEM-eligible degree); will need H-1B sponsorship later."
+      "status": "MS Data Science, University at Buffalo (Jan 2026). Open to ML, AI, and MLOps roles. Available to relocate anywhere in the US. Authorized to work in the US now on OPT (STEM-eligible degree); will need H-1B sponsorship later.",
+      "proof": [
+        { "claim": "Ships end to end", "detail": "Agents, the API around them and the UI people click. Remedi audits a whole AWS account and fixes it after one human approval.", "value": "$0.02", "label": "per full account scan", "href": "/projects/p1", "linkText": "Remedi case study" },
+        { "claim": "Measures everything", "detail": "Nothing ships without an eval. AuditAI is scored by two judge models from different families so no single model grades itself.", "value": "97.8%", "label": "answers grounded in sources", "href": "/projects/p2", "linkText": "AuditAI case study" },
+        { "claim": "Fine-tunes and serves", "detail": "QLoRA SFT + DPO on a 7B model, quantized and served on vLLM with Prometheus and Grafana watching it.", "value": "52 → 59%", "label": "accuracy on the official test set", "href": "/projects/p14", "linkText": "FinReason case study" }
+      ]
     }
   },
   "education": [

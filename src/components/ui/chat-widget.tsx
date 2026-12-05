@@ -22,19 +22,12 @@ export function ChatWidget() {
     ]);
     const [input, setInput] = useState("");
     const [loading, setLoading] = useState(false);
-    const [showHint, setShowHint] = useState(false);
     const endRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
 
-    // Show tooltip hint after 4s
-    useEffect(() => {
-        const t = setTimeout(() => setShowHint(true), 4000);
-        return () => clearTimeout(t);
-    }, []);
 
     useEffect(() => {
         if (open) {
-            setShowHint(false);
             // Skip auto-focus on small screens so mobile keyboard doesn't pop and shove the panel
             if (window.matchMedia("(min-width: 640px)").matches) {
                 setTimeout(() => inputRef.current?.focus(), 300);
@@ -50,7 +43,6 @@ export function ChatWidget() {
         const content = (text ?? input).trim();
         if (!content || loading) return;
         setInput("");
-        setShowHint(false);
 
         const userMsg: Message = { role: "user", content };
         const apiMessages = [
@@ -264,29 +256,14 @@ export function ChatWidget() {
                 )}
             </AnimatePresence>
 
-            {/* Tooltip hint */}
-            <AnimatePresence>
-                {showHint && !open && (
-                    <motion.div
-                        initial={{ opacity: 0, x: 10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: 10 }}
-                        className="hidden sm:block fixed bottom-8 right-20 z-[799] px-4 py-2.5 rounded-2xl glass border border-slate-900/10 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap shadow-xl pointer-events-none"
-                    >
-                        Ask me about Glen&apos;s work ✦
-                        <div className="absolute right-[-6px] top-1/2 -translate-y-1/2 w-3 h-3 rotate-45 border-r border-t border-slate-900/10 dark:border-white/10 bg-white/90 dark:bg-slate-950/90" />
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
             {/* Floating button */}
             <motion.button
                 initial={{ scale: 0, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: 2.5, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ delay: 1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => setOpen((o) => !o)}
                 aria-label="Open AI chat assistant"
-                className="fixed bottom-5 right-5 z-[800] w-14 h-14 rounded-full bg-primary-500 text-black flex items-center justify-center shadow-[0_0_30px_rgba(139,92,246,0.4)] hover:bg-slate-900 dark:hover:bg-white hover:text-white dark:hover:text-black hover:scale-110 transition-all duration-300"
+                className="fixed bottom-5 right-5 z-[800] w-14 h-14 rounded-full bg-foreground text-background flex items-center justify-center shadow-lg hover:bg-slate-900 dark:hover:bg-white hover:text-white dark:hover:text-black hover:scale-110 transition-all duration-300"
             >
                 <AnimatePresence mode="wait">
                     {open ? (

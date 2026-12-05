@@ -53,5 +53,9 @@ export default async function ProjectPage(
         notFound();
     }
 
-    return <ProjectDetailClient project={project} basics={typedPortfolioData.basics} />;
+    // Next project in the same order as the home page, wrapping around.
+    const ordered = [...typedPortfolioData.projects].sort((a, b) => (a.priority ?? 999) - (b.priority ?? 999));
+    const next = ordered[(ordered.findIndex((p) => p.id === project.id) + 1) % ordered.length];
+
+    return <ProjectDetailClient project={project} basics={typedPortfolioData.basics} next={next.id === project.id ? undefined : next} />;
 }
