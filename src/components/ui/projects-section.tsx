@@ -21,9 +21,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export function ProjectsSection({ data }: ProjectsSectionProps) {
     const projects = [...data].sort((a, b) => (a.priority ?? 999) - (b.priority ?? 999));
     const [active, setActive] = useState(0);
-    // Recruiters skim: lead with the top three, the rest one click away.
-    const [showAll, setShowAll] = useState(false);
-    const visible = showAll ? projects : projects.slice(0, 3);
+    const visible = projects;
     const current = visible[Math.min(active, visible.length - 1)];
 
     const sectionRef = useRef<HTMLElement>(null);
@@ -97,14 +95,6 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
                                 <ProjectRow key={p.id} project={p} index={i} setActive={setActive} />
                             ))}
                         </ol>
-                        {projects.length > 3 && (
-                            <button
-                                onClick={() => setShowAll((v) => !v)}
-                                className="mt-4 w-full rounded-2xl border border-foreground/15 py-5 text-sm text-foreground/80 hover:text-foreground hover:border-foreground/40 transition-colors"
-                            >
-                                {showAll ? "Show fewer" : `More work: ${projects.slice(3).map((p) => p.name.split(":")[0]).join(", ")}`}
-                            </button>
-                        )}
                     </div>
                 </div>
             </div>
