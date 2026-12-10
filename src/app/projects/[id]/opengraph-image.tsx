@@ -183,7 +183,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
                             fontWeight: 900,
                         }}
                     >
-                        glen-louis.vercel.app
+                        glenlouis.com
                     </span>
                 </div>
             </div>

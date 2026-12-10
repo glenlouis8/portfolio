@@ -32,7 +32,7 @@ export function ProjectDetailClient({ project, basics, next }: ProjectDetailClie
     const [lightboxOpen, setLightboxOpen] = useState(false);
     const [title, ...rest] = project.name.split(":");
     const subtitle = rest.join(":").trim();
-    const url = project.demoLink ?? `glen-louis.vercel.app/projects/${project.id}`;
+    const url = project.demoLink ?? `glenlouis.com/projects/${project.id}`;
 
     const { scrollYProgress } = useScroll();
     const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });

@@ -4,10 +4,10 @@
     "email": "glen.louis08@gmail.com",
     "linkedin": "linkedin.com/in/marian-glen-louis",
     "github": "github.com/glenlouis8",
-    "portfolio": "glen-louis.vercel.app",
+    "portfolio": "glenlouis.com",
     "location": "Buffalo, NY",
     "summary": "Software engineer who builds AI products and data systems end to end: agents and evals underneath, FastAPI and Next.js on top, deployed on AWS.",
-    "currentlyBuilding": "An AI phone agent that books salon appointments and collects a deposit. Booking system and agent tested on fake data; phone line and launch still to do.",
+    "currentlyBuilding": "An AI phone agent for Hair by Jovi, a friend's hair salon, that books appointments and takes a deposit by text. Deployed with a live phone line, being tested before the owner starts using it.",
     "about": {
       "headline": "Who I Am",
       "body": "I build AI products end to end: the agents and models, the API around them, and the interface people actually use. The thread across my work is orchestration, fine-tuning, and refusing to ship a model I haven't measured. Remedi, my agentic AWS security scanner, has a Next.js dashboard and a public demo you can click through without an account.",
@@ -87,7 +87,20 @@
       "WebRTC",
       "SQLite",
       "pytest",
-      "LLM-as-judge evals"
+      "LLM-as-judge evals",
+      "RAGAS",
+      "TRL",
+      "QLoRA",
+      "DPO",
+      "vLLM",
+      "AWQ",
+      "TypeScript",
+      "PostgreSQL",
+      "Celery",
+      "Redis",
+      "Twilio",
+      "Square API",
+      "Google Calendar API"
     ]
   },
   "projects": [
@@ -121,7 +134,8 @@
         "Engineered custom MCP server subprocess (JSON-RPC over stdio) isolating all boto3 calls from LangGraph; background asyncio event loop bridges async MCP protocol to synchronous LangGraph ToolNode, preventing event-loop conflicts across 8 concurrent agent threads.",
         "Implemented 3-layer credential security: Fernet encryption at rest, 30-min inactivity purge (background thread, 5-min sweep interval), explicit wipe on sign-out. Zero plaintext credentials touch disk.",
         "Mapped **8 CIS AWS Foundations Benchmark controls** to automated scan checks with per-control pass/fail and aggregate compliance scoring stored in PostgreSQL; reduced per-scan LLM cost to ~$0.02 using **Gemini 2.0 Flash**.",
-        "Instrumented end-to-end observability via LangSmith. Every LLM call, tool invocation, and latency across all 5 pipeline phases captured as structured traces; **28-test** pytest suite with moto AWS mocking (27 passed, 1 xfailed on a documented moto limitation) covers credential encryption, remediation tools, and report parser, with no external services required.",
+        "Instrumented end-to-end observability via LangSmith. Every LLM call, tool invocation, and latency across all 5 pipeline phases captured as structured traces; **58-test** pytest suite with moto AWS mocking (58 passed, 1 xfailed on a documented moto limitation) covers credential encryption, remediation tools, and report parser, with no external services required.",
+        "Wrote 4 LLM evals against a Terraform test account with 7 healthy decoys. They caught a real bug: the EC2 auditor read an `Encrypted` key that `describe_instances` never returns, so every instance was flagged and would have been stopped. The decoy was flagged **10/10** runs before the fix, **0** after.",
         "Audited and fixed four security defects in the platform itself: cross-tenant data leaks, a dead scan rate limiter, a security-group audit bug, and an IAM self-escalation path where a remediated user could recover its own privileges. Protected IAM users are injected at scan time so they are never modified regardless of LLM output, and the IAM user whose credentials are in use is auto-protected.",
         "Provisioned a **Terraform** IaC test environment with 8 deliberately vulnerable AWS resources plus a CloudFormation IAM template for production; post-approval remediation runs across 6 AWS services in parallel and the verifier re-audits only the touched resources before closing the scan.",
         "Decoupled scan execution from the API with a Celery + Redis task queue: `/api/run-agent` hands each scan to a worker and returns immediately, the worker streams `main.py`'s stdout into a Redis stream for SSE, and blocks on a Redis list while awaiting the human approval decision."
@@ -389,6 +403,77 @@
       ]
     },
     {
+      "id": "p18",
+      "name": "Hair by Jovi: AI Phone Receptionist with Deposits",
+      "description": "An AI phone agent for Hair by Jovi, a friend's one-person hair salon. It books, moves and cancels appointments from her real Google Calendar and texts new clients a $35 deposit link before the time is held. Deployed with a live phone line on Dec 9, 2026, and being tested before the owner starts using it.",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "Pipecat",
+        "Twilio",
+        "Deepgram Flux",
+        "ElevenLabs",
+        "OpenAI API",
+        "Google Calendar API",
+        "Square API",
+        "SQLite",
+        "Docker",
+        "Next.js",
+        "TailwindCSS",
+        "pytest",
+        "Render",
+        "Vercel"
+      ],
+      "highlights": [
+        "Built the call pipeline: a Twilio phone line into Pipecat, Deepgram Flux with Silero VAD for listening, gpt-6-luna (gpt-5.4-nano as fallback) calling tools only, and ElevenLabs v4 Turbo for the voice. Callers can book, move and cancel their own appointments.",
+        "Kept the rules in code, not the prompt: a $35 non-refundable deposit for new clients, none for regulars (3 paid visits or flagged by the owner), a 10-minute hold and 24-hour reschedule notice. Prices, services and open times are spoken from config, and a caller saying \"I'm a regular\" changes nothing.",
+        "Books only after a verified Square webhook, exactly once even when Square retries, and never handles a card number. A live transfer to the owner's cell is allowed only after 45 seconds, enforced in code, with a message taken if she doesn't pick up.",
+        "Fixed what test calls exposed: speech to text heard \"Louis\" as \"Lewis\" (now new clients spell their last name), the agent asked to text the link 6 times on one call (now 0 to 1 re-asks in replay), and the model tried to hang up mid-booking (the end-call tool is now offered only after the caller says bye).",
+        "Cut model time per reply from 2 to 3 s to **0.7 to 1.2 s** in replay by having code say the closing questions itself, so each turn takes one model round.",
+        "Owner website in Next.js with Google sign-in: bookings and walk-ins, mark paid or text an invoice, messages, refunds, clients, services, hours, and a switch that sends the phone line straight to her cell. **340** automated tests pass, plus **153/153** and **72/72** on typed test calls (Dec 8)."
+      ],
+      "summary": "An AI phone receptionist for Hair by Jovi, a friend's one-person hair salon. It books from her real calendar and texts new clients a $35 Square deposit link before the time is held, with the rules in code, not the prompt. Deployed with a live phone line and being tested before the owner starts using it.",
+      "demoLink": "https://www.hairbyjovi.com",
+      "demoLabel": "Salon website",
+      "isMain": true,
+      "priority": 7,
+      "category": "Agentic AI & RAG",
+      "keyOutcome": "Deployed Dec 9, 2026 with a live phone line wired to her real Google Calendar, Square account and Twilio texting. 340 automated tests pass, and the agent scored 153/153 and 72/72 on typed test calls (Dec 8). Being tested before the owner starts using it.",
+      "problem": "A one-person salon has nobody free to answer the phone while the owner is working. She wanted calls answered and booked from her real calendar, a deposit taken from new clients as her no-show policy, and her own cell kept personal, all without an AI ever hearing a card number.",
+      "metrics": [
+        {
+          "value": "340",
+          "label": "Automated tests passing"
+        },
+        {
+          "value": "153/153",
+          "label": "Typed test calls (Dec 8)"
+        },
+        {
+          "value": "0.7–1.2 s",
+          "label": "Model time per reply, down from 2–3 s"
+        }
+      ],
+      "approach": [
+        {
+          "title": "Why the model talks and code decides",
+          "body": "Prices, the deposit rule, dates, who gets put through and the non-refundable line all come from backend tools and config, never from the model. A swapped or misbehaving model can change what the agent says, not what it charges."
+        },
+        {
+          "title": "Why Google Calendar, Square and a small database",
+          "body": "Times live in her Google Calendar, money lives in her own Square account, and everything else sits in SQLite on a persistent Render disk. The disk came after an early redeploy wiped the database."
+        },
+        {
+          "title": "Bugs that were not the model",
+          "body": "\"Men's services\" left out the men's haircut, a grouping bug in config code. The owner's in-shop Tap to Pay sales hit the payment webhook and showed up as refunds owed; now only payments from the deposit links count."
+        },
+        {
+          "title": "How it was tested, and what that does not prove",
+          "body": "340 unit and integration tests cover slots, holds, webhooks, refunds and the owner website. The 75 scorecard scenarios are typed, not spoken, checked by plain code on a fake salon with a fixed clock, and were last run on Dec 8, before the Dec 10 fixes. No real customer has called yet, so real calls are where the next numbers come from."
+        }
+      ]
+    },
+    {
       "id": "p16",
       "name": "Citi Bike Demand Forecaster: Live 24-Hour Prediction Pipeline",
       "description": "Live NYC Citi Bike demand forecaster serving a 28-hour recursive-multistep LightGBM forecast for the 3 busiest stations. A two-phase Recursive Bridge walks the ~20-day public-data lag forward to the present, so the model can predict tomorrow from data that stops three weeks ago.",
@@ -458,7 +543,8 @@
       "endDate": "June 2026",
       "employmentType": "Part-time",
       "highlights": [
-        "Automated real estate contract data extraction by building a Gemini multimodal OCR pipeline (FastAPI on Render) parsing property PDFs into Google Sheets, eliminating manual data entry for the KW transaction coordinator team."
+        "Built a pipeline that sends real estate contract PDFs through the Gemini API and writes the key fields to Excel.",
+        "Designed the extraction prompt and a fixed output format, one spreadsheet row per contract; delivered in about a month."
       ]
     },
     {
@@ -482,10 +568,9 @@
       "endDate": "Aug 2024",
       "employmentType": "Full-time",
       "highlights": [
-        "Engineered Python automation suite replacing manual auditing with programmatic validation of row counts, schema parity, and type consistency across SQL Server → Snowflake migrations feeding downstream ML pipelines.",
-        "Implemented source-to-target integrity checks across ETL transformations, detecting data loss, type drift, and logic deviations before corrupted records reached downstream ML and analytics consumers.",
-        "Validated transformation outputs in SQL and Python against data modeler specifications, catching schema and logic errors at the migration layer rather than in production.",
-        "Supervised 2 on SQL development and validation methodology; conducted technical reviews of test scenarios and automated validation scripts."
+        "Validated a SQL Server to Snowflake migration for ManpowerGroup, working with their UAT team on test scope and report format, and testing types, ETL logic and data loss.",
+        "Built self-initiated Python automation looping SQL checks over large data volumes, catching data defects before PII data reached ML and BI teams.",
+        "Reviewed 2 teammates' code and reports before client delivery."
       ],
       "logo": "/logos/wipro.png"
     }

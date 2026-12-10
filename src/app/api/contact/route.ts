@@ -21,7 +21,7 @@ export async function POST(req: Request) {
                     { name: "Email", value: email, inline: true },
                     { name: "Message", value: message, inline: false },
                 ],
-                footer: { text: "glen-louis.vercel.app" },
+                footer: { text: "glenlouis.com" },
                 timestamp: new Date().toISOString(),
             },
         ],

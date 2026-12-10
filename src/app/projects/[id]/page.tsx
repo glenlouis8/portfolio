@@ -21,20 +21,21 @@ export async function generateMetadata(
     return {
         title: `${project.name} | Glen Louis`,
         description: project.description,
+        alternates: { canonical: `/projects/${project.id}` },
         openGraph: {
             title: project.name,
             description: project.description,
             type: "article",
-            url: `https://glen-louis.vercel.app/projects/${project.id}`,
+            url: `https://www.glenlouis.com/projects/${project.id}`,
             images: project.image
-                ? [{ url: `https://glen-louis.vercel.app${project.image}`, alt: project.name }]
+                ? [{ url: `https://www.glenlouis.com${project.image}`, alt: project.name }]
                 : [],
         },
         twitter: {
             card: "summary_large_image",
             title: project.name,
             description: project.description,
-            images: project.image ? [`https://glen-louis.vercel.app${project.image}`] : [],
+            images: project.image ? [`https://www.glenlouis.com${project.image}`] : [],
         },
     };
 }

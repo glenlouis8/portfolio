@@ -31,7 +31,8 @@ const serif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://glen-louis.vercel.app"),
+  metadataBase: new URL("https://www.glenlouis.com"),
+  alternates: { canonical: "/" },
   title: "Marian Glen Louis | Software Engineer, AI Products & Data Systems",
   description: "Marian Glen Louis is a software engineer who builds AI products and data systems end to end: agents, evals, fine-tuning, Next.js and FastAPI.",
 };

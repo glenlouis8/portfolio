@@ -19,8 +19,8 @@ interface SkillsProps {
 // span = bento size on large screens (12-col grid).
 const GROUPS: { title: string; blurb: string; match: RegExp; span: string }[] = [
     { title: "Agents & LLMs", blurb: "Orchestration, retrieval, evals", match: /lang|rag|mcp|gemini|anthropic|claude|openai|llm|pipecat|deepgram|elevenlabs|webrtc/i, span: "lg:col-span-7" },
-    { title: "Models", blurb: "Training, fine-tuning, vision", match: /torch|yolo|opencv|hugging|lightgbm|scikit/i, span: "lg:col-span-5" },
-    { title: "Data & Backend", blurb: "Pipelines, storage, APIs", match: /python|pandas|sql|fastapi|streamlit|supabase|snowflake|qdrant|pytest/i, span: "lg:col-span-5" },
+    { title: "Models", blurb: "Training, fine-tuning, vision", match: /torch|yolo|opencv|hugging|lightgbm|scikit|trl|qlora|dpo|vllm|awq/i, span: "lg:col-span-5" },
+    { title: "Data & Backend", blurb: "Pipelines, storage, APIs", match: /python|pandas|sql|fastapi|streamlit|supabase|snowflake|qdrant|pytest|typescript|celery|redis|twilio|square|calendar/i, span: "lg:col-span-5" },
     { title: "MLOps & Cloud", blurb: "Shipping, monitoring, infra", match: /docker|terraform|aws|cloudformation|github|mlflow|pandera|prefect|hopsworks|evidently|prometheus|grafana/i, span: "lg:col-span-7" },
     { title: "Frontend", blurb: "The part people click", match: /react|next|tailwind/i, span: "lg:col-span-4" },
 ];

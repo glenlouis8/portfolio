@@ -53,7 +53,7 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
                     {/* Pinned screenshot (desktop) */}
                     <div className="hidden lg:block min-w-0">
                         <div className="sticky top-[16vh]">
-                            <BrowserFrame url={current.demoLink ?? `glen-louis.vercel.app/projects/${current.id}`}>
+                            <BrowserFrame url={current.demoLink ?? `glenlouis.com/projects/${current.id}`}>
                                 <AnimatePresence mode="popLayout" initial={false}>
                                     <motion.div
                                         key={current.id}
@@ -124,7 +124,7 @@ function ProjectRow({ project, index, setActive }: { project: Project; index: nu
         >
             {project.image && (
                 <Link href={href} className="lg:hidden block mb-8">
-                    <BrowserFrame url={project.demoLink ?? `glen-louis.vercel.app/projects/${project.id}`}>
+                    <BrowserFrame url={project.demoLink ?? `glenlouis.com/projects/${project.id}`}>
                         <Image src={project.image} alt={project.name} fill sizes="100vw" className="object-cover object-top" />
                     </BrowserFrame>
                 </Link>
