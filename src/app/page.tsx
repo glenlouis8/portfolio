@@ -16,6 +16,9 @@ import { PortfolioData } from "@/types";
 export default function Home() {
   const data = portfolioData as PortfolioData;
   const now = data.experience.find((e) => /present/i.test(e.endDate));
+  const currentPosition = now?.employmentType === "Freelance"
+    ? `Freelance ${now.position}`
+    : now?.position;
   const flagship = [...data.projects]
     .filter((p) => p.demoLink && !p.demoLabel)
     .sort((a, b) => (a.priority ?? 999) - (b.priority ?? 999))[0];
@@ -25,7 +28,7 @@ export default function Home() {
       <Navbar />
       <HeroSection
         data={data.basics}
-        current={now && `${now.position}, ${now.company.split(",")[0]}`}
+        current={now && `${currentPosition}, ${now.company.split(",")[0]}`}
         demo={flagship && { name: flagship.name.split(":")[0], url: flagship.demoLink! }}
       />
       <AboutSection data={data.basics} />
