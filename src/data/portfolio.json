@@ -528,8 +528,9 @@
       "endDate": "Present",
       "employmentType": "Freelance",
       "highlights": [
-        "Built and shipped a voice booking assistant for a real hair salon that used pen and paper. The AI answers first and has handled real customer calls.",
-        "Integrated **Google Calendar** availability and **Square** deposits, with 346 automated tests and 75 scripted call scenarios covering the booking flow."
+        "Built and shipped a voice booking assistant for a real hair salon that used pen and paper. The AI answers customer calls, checks Google Calendar, and can transfer callers to the owner or take a message.",
+        "Implemented booking rules in **Python**. New clients get a **Square** deposit link by text, and the backend confirms the booking after verifying payment.",
+        "Built a **Next.js** dashboard for the owner to manage appointments and messages. Tested the system with **346 automated tests** and 75 scripted call scenarios."
       ]
     },
     {
@@ -540,10 +541,8 @@
       "endDate": "Present",
       "employmentType": "Part-time",
       "highlights": [
-        "Built the node-level data layer for NYPA's **Virtual Power Plant** siting study: collapsed **85** Long Island generators into **32** transmission nodes and produced the hourly DAM + RTM panel the whole team analyzes.",
-        "Correlated **2.1M** price rows with weather data and found transmission congestion is the dominant LBMP driver (r ≈ −0.83 at top nodes), far outweighing temperature and humidity. Validated by the project lead.",
-        "Ran percentile and IQR outlier detection on hourly node averages (peak **$1,323/MWh** at Huntington), with thresholds fixed across the full period so trends reflect real change.",
-        "Recovered Long Island geography from price co-movement alone via **MDS** (longitude r² = 0.85, latitude r² = 0.56, no coordinates as features), then scaled it to **563** NYS generators and **7.4M** node-hourly rows; under review for possible publication."
+        "Built the hourly pricing dataset for NYPA’s **Virtual Power Plant** study, mapping **85 Long Island generators** to 32 transmission nodes.",
+        "Used **multidimensional scaling (MDS)** to recover Long Island geography from electricity prices alone (longitude r² = 0.85), then scaled the analysis statewide."
       ],
       "logo": "/logos/ub.svg"
     },
