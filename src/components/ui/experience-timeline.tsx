@@ -83,6 +83,14 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
                                         {renderBold(h)}
                                     </p>
                                 ))}
+                                {job.phone && (
+                                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                        Booking line:{" "}
+                                        <a href={`tel:+1${job.phone.replace(/\D/g, "")}`} className="text-primary-500 underline underline-offset-4">
+                                            {job.phone}
+                                        </a>
+                                    </p>
+                                )}
                             </div>
                         </motion.div>
                     ))}
