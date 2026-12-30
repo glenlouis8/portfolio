@@ -6,8 +6,8 @@
     "github": "github.com/glenlouis8",
     "portfolio": "glenlouis.com",
     "location": "Buffalo, NY",
-    "summary": "Software engineer who builds AI products and data systems end to end: agents and evals underneath, FastAPI and Next.js on top, deployed on AWS.",
-    "currentlyBuilding": "I built a freelance AI booking assistant for Hair by Jovi in Clarence, NY. It answers the salon’s phone and has handled real customer calls.",
+    "summary": "I build AI agents, fine-tune language models, and deploy ML systems.",
+    "currentlyBuilding": "My latest project is an AI receptionist that takes real customer calls and books appointments for Hair by Jovi, a salon in Clarence, NY.",
     "about": {
       "headline": "Who I Am",
       "body": "I build AI products end to end: the agents and models, the API around them, and the interface people actually use. The thread across my work is orchestration, fine-tuning, and refusing to ship a model I haven't measured. Remedi, my agentic AWS security scanner, has a Next.js dashboard and a public demo you can click through without an account.",
@@ -413,8 +413,8 @@
       "employmentType": "Freelance",
       "phone": "(716) 293-2774",
       "highlights": [
-        "Built end to end from a real salon owner’s requirements, replacing pen and paper: an AI phone assistant that answers calls, offers real open times from Google Calendar, books, reschedules and cancels, and can take a message or transfer to the owner.",
-        "Money rules live in code, not in the model: new clients get a **$35 Square deposit** link by text, the slot is held for 10 minutes, and only a signature-checked payment webhook confirms it. Duplicate payment events are ignored.",
+        "Built a **voice assistant** that manages bookings in Google Calendar and transfers calls to the owner.",
+        "Automated **$35 deposits** by text with a 10-minute hold for payment.",
         "Wrote a slot engine that books short services into the gaps while hair color is processing, so the owner’s waiting time becomes bookable time.",
         "Deployed with **Python**, **FastAPI**, **Pipecat**, Twilio and Docker, plus a **Next.js** owner dashboard. Covered by **359 automated tests** and **75 scripted call scenarios**."
       ]
@@ -427,8 +427,8 @@
       "endDate": "Present",
       "employmentType": "Part-time",
       "highlights": [
-        "Built the hourly pricing dataset for NYPA’s **Virtual Power Plant** study, mapping **85 Long Island generators** to 32 transmission nodes.",
-        "Used **multidimensional scaling (MDS)** to recover Long Island geography from electricity prices alone (longitude r² = 0.85), then scaled the analysis statewide."
+        "Mapped **85 generators** to 32 transmission nodes for NYPA’s Virtual Power Plant study.",
+        "Reconstructed Long Island geography from electricity prices alone (**longitude R² = 0.85**), then expanded statewide."
       ],
       "logo": "/logos/ub.svg"
     },
@@ -440,8 +440,8 @@
       "endDate": "June 2026",
       "employmentType": "Part-time",
       "highlights": [
-        "Built a pipeline that sends real estate contract PDFs through the Gemini API and writes the key fields to Excel.",
-        "Designed the extraction prompt and a fixed output format, one spreadsheet row per contract; delivered in about a month."
+        "Automated real estate contract entry from **PDF to Excel** using Gemini.",
+        "Delivered in about a month, with one standardized row per contract."
       ]
     },
     {
@@ -452,8 +452,9 @@
       "endDate": "Dec 2025",
       "employmentType": "Part-time",
       "highlights": [
-        "Built (4-person capstone team) a real-time Computer Vision QC system using **YOLOv8 Nano** and OpenCV for a casino-ticket printing line running **30M+ tickets/day**, achieving **88.1% mAP** against a 132-ticket ground-truth set and a sub-100ms inference budget met offline, not yet deployed to the live line.",
-        "Developed a defect analysis pipeline evaluating pixel color intensity and dimensional drift, capturing **86.67% recall** and **88.45% precision** on faded and misaligned defects in the same offline validation; predictive maintenance thresholds proposed as future work pending live deployment."
+        "Built a ticket defect detector with a four-person team. It scored **88.1% mAP** on 132 tickets in offline testing.",
+        "Detected faded and misaligned prints with **86.67% recall** and **88.45% precision** offline.",
+        "Used **YOLOv8 Nano** and OpenCV to meet a sub-100 ms inference target offline. The system was a capstone prototype for a line printing 30M+ tickets per day and had not been deployed on the live line."
       ],
       "logo": "/logos/nissha.png"
     },
@@ -465,8 +466,8 @@
       "endDate": "Aug 2024",
       "employmentType": "Full-time",
       "highlights": [
-        "Validated a SQL Server to Snowflake migration for ManpowerGroup, working with their UAT team on test scope and report format, and testing types, ETL logic and data loss.",
-        "Built self-initiated Python automation looping SQL checks over large data volumes, catching data defects before PII data reached ML and BI teams.",
+        "Validated ManpowerGroup’s **SQL Server to Snowflake** migration with the client’s testing team.",
+        "Automated SQL checks in **Python** to catch data defects before they reached ML and BI teams.",
         "Reviewed 2 teammates' code and reports before client delivery."
       ],
       "logo": "/logos/wipro.png"

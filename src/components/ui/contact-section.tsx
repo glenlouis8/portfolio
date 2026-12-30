@@ -51,7 +51,7 @@ export function ContactSection({ data }: ContactProps) {
     };
 
     return (
-        <section id="contact" className="py-24 relative overflow-hidden border-t border-slate-900/5 dark:border-white/5">
+        <section id="contact" className="py-10 sm:py-16 scroll-mt-16 sm:scroll-mt-12 relative overflow-hidden border-t border-slate-900/5 dark:border-white/5">
 
             <div className="container px-6 mx-auto relative z-10">
                 <div className="max-w-5xl mx-auto">

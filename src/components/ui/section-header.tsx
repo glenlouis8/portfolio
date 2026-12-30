@@ -10,16 +10,16 @@ const VIEW = { once: true, margin: "-80px" } as const;
 // rises out of a clipping mask.
 export function SectionHeader({ index, title, aside }: { index: string; title: ReactNode; aside?: ReactNode }) {
     return (
-        <header className="mb-14 md:mb-20">
+        <header className="mb-8 md:mb-10">
             <div className="flex items-center gap-4 text-sm text-foreground/50 mb-6">
-                <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VIEW} transition={{ duration: 0.6 }}>
+                <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VIEW} transition={{ duration: 0.35 }}>
                     {index}
                 </motion.span>
                 <motion.span
                     initial={{ scaleX: 0 }}
                     whileInView={{ scaleX: 1 }}
                     viewport={VIEW}
-                    transition={{ duration: 1.2, ease: EASE }}
+                    transition={{ duration: 0.35, ease: EASE }}
                     className="h-px flex-1 bg-foreground/15 origin-left"
                 />
             </div>
@@ -30,7 +30,7 @@ export function SectionHeader({ index, title, aside }: { index: string; title: R
                         initial={{ y: "110%" }}
                         whileInView={{ y: "0%" }}
                         viewport={VIEW}
-                        transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
+                        transition={{ duration: 0.35, ease: EASE, delay: 0.1 }}
                     >
                         {title}
                     </motion.span>
@@ -40,7 +40,7 @@ export function SectionHeader({ index, title, aside }: { index: string; title: R
                         initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={VIEW}
-                        transition={{ duration: 0.7, delay: 0.3 }}
+                        transition={{ duration: 0.35, delay: 0.1 }}
                         className="text-foreground/60 max-w-sm"
                     >
                         {aside}

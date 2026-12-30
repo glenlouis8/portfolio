@@ -11,11 +11,9 @@ import { ThemeToggle } from "./theme-toggle";
 
 
 const navLinks = [
-    { name: "About", href: "/#about", id: "about" },
-    { name: "Projects", href: "/#projects", id: "projects" },
     { name: "Experience", href: "/#experience", id: "experience" },
+    { name: "Projects", href: "/#projects", id: "projects" },
     { name: "Skills", href: "/#skills", id: "skills" },
-    { name: "Education", href: "/#education", id: "education" },
     { name: "Contact", href: "/#contact", id: "contact" },
 ];
 
@@ -118,16 +116,16 @@ export function Navbar() {
             <motion.nav
                 initial={{ y: -80, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
-                    "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6",
+                    "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-4 sm:px-6",
                     isScrolled
                         ? "bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-900/5 dark:border-white/5 py-4"
                         : "py-6",
                     overDark && "dark"
                 )}
             >
-                <div className="max-w-7xl mx-auto flex items-center justify-between gap-8">
+                <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
                     {/* Logo */}
                     <Magnetic>
                         <Link href="/" className="relative group shrink-0">
@@ -200,15 +198,15 @@ export function Navbar() {
                                 <Linkedin size={20} />
                             </Link>
                         </Magnetic>
-                        <Magnetic>
-                            <Link
-                                href="/#contact"
-                                className="px-6 py-2 rounded-full bg-foreground text-background text-sm hover:bg-primary-500 transition-all duration-300 transform hover:scale-105 active:scale-95"
-                            >
-                                Let&apos;s Talk
-                            </Link>
-                        </Magnetic>
                     </div>
+                    <a
+                        href="/resume.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ml-auto lg:ml-0 px-4 py-2 rounded-full bg-foreground text-background text-sm font-medium hover:bg-primary-400 transition-colors whitespace-nowrap"
+                    >
+                        Resume ↗
+                    </a>
 
                     {/* Mobile Menu Button */}
                     <button

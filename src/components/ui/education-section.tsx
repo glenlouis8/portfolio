@@ -12,12 +12,12 @@ interface EducationProps {
 
 export function EducationSection({ data, certifications }: EducationProps) {
     return (
-        <section id="education" className="py-24 relative">
+        <section id="education" className="py-10 sm:py-16 scroll-mt-16 sm:scroll-mt-12 relative">
             <div className="container px-6 mx-auto">
                 <div className="grid md:grid-cols-2 gap-16 md:gap-20">
                     {/* Education */}
                     <div>
-                        <SectionHeader index="06 / Education" title="Education" />
+                        <SectionHeader index="05 / Education" title="Education" />
 
                         <div className="space-y-10">
                             {data.map((edu, index) => (
@@ -53,7 +53,7 @@ export function EducationSection({ data, certifications }: EducationProps) {
 
                     {/* Certifications */}
                     <div>
-                        <SectionHeader index="07 / Certifications" title="Certifications" />
+                        <SectionHeader index="06 / Certifications" title="Certifications" />
 
                         <div className="grid gap-4">
                             {certifications.map((cert, index) => (

@@ -21,7 +21,7 @@ export function OSSSection({ data }: OSSProps) {
     const merged = data.filter((d) => d.status.toLowerCase() === "merged").length;
 
     return (
-        <section id="oss" className="py-24 relative">
+        <section id="oss" className="py-10 sm:py-16 scroll-mt-16 sm:scroll-mt-12 relative">
             <div className="container px-6 mx-auto">
                 <SectionHeader
                     index="04 / Open source"

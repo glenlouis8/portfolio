@@ -106,10 +106,10 @@ export function SkillsSection({ data, projects }: SkillsProps) {
     const litCount = selected ? cards.reduce((n, c) => n + c.tools.filter((t) => t.usedBy.has(selected)).length, 0) : 0;
 
     return (
-        <section ref={sectionRef} id="skills" className="py-24 md:py-32 relative">
+        <section ref={sectionRef} id="skills" className="py-10 sm:py-16 scroll-mt-16 sm:scroll-mt-12 relative">
             <div className="container mx-auto px-6">
                 <SectionHeader
-                    index="05 / Skills"
+                    index="03 / Skills"
                     title={<>Skills &amp; <em className="text-primary-400">stack</em></>}
                     aside={`${data.technical.length} tools. Pick a project to see what it was built with.`}
                 />

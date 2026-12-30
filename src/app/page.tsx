@@ -2,7 +2,6 @@
 
 import { Navbar } from "@/components/ui/navbar";
 import { HeroSection } from "@/components/ui/hero-section";
-import { AboutSection } from "@/components/ui/about-section";
 import { ProjectsSection } from "@/components/ui/projects-section";
 import { ExperienceTimeline } from "@/components/ui/experience-timeline";
 import { SkillsSection } from "@/components/ui/skills-section";
@@ -15,27 +14,14 @@ import { PortfolioData } from "@/types";
 
 export default function Home() {
   const data = portfolioData as PortfolioData;
-  const now = data.experience.find((e) => /present/i.test(e.endDate));
-  const currentPosition = now?.employmentType === "Freelance"
-    ? `Freelance ${now.position}`
-    : now?.position;
-  const flagship = [...data.projects]
-    .filter((p) => p.demoLink && !p.demoLabel)
-    .sort((a, b) => (a.priority ?? 999) - (b.priority ?? 999))[0];
-
   return (
     <main className="min-h-screen selection:bg-primary-500/30">
       <Navbar />
-      <HeroSection
-        data={data.basics}
-        current={now && `${currentPosition}, ${now.company.split(",")[0]}`}
-        demo={flagship && { name: flagship.name.split(":")[0], url: flagship.demoLink! }}
-      />
-      <AboutSection data={data.basics} />
-      <ProjectsSection data={data.projects} />
+      <HeroSection data={data.basics} />
       <ExperienceTimeline data={data.experience} />
-      <OSSSection data={data.oss_contributions} />
+      <ProjectsSection data={data.projects} />
       <SkillsSection data={data.skills} projects={data.projects} />
+      <OSSSection data={data.oss_contributions} />
       <EducationSection data={data.education} certifications={data.certifications} />
       <ContactSection data={data.basics} />
       <Footer data={data.basics} />

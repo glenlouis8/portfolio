@@ -139,7 +139,7 @@ export function ChatWidget() {
     const isFirstMessage = messages.length === 1;
 
     return (
-        <>
+        <div className="hidden md:block">
             {/* Chat panel */}
             <AnimatePresence>
                 {open && (
@@ -282,6 +282,6 @@ export function ChatWidget() {
                     <span className="absolute inset-0 rounded-full animate-ping bg-primary-500/30 pointer-events-none" />
                 )}
             </motion.button>
-        </>
+        </div>
     );
 }

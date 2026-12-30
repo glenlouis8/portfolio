@@ -23,11 +23,11 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
     const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 60%", "end 60%"] });
 
     return (
-        <section id="experience" className="py-24 relative">
+        <section id="experience" className="py-10 sm:py-16 scroll-mt-16 sm:scroll-mt-12 relative">
             <div className="container px-6 mx-auto">
-                <SectionHeader index="03 / Experience" title={<>Where I&apos;ve <em className="text-primary-500">worked</em></>} />
+                <SectionHeader index="01 / Experience" title={<>Where I&apos;ve <em className="text-primary-500">worked</em></>} />
 
-                <div ref={listRef} className="relative max-w-4xl mx-auto flex flex-col gap-12">
+                <div ref={listRef} className="relative max-w-4xl mx-auto flex flex-col gap-8">
                     <motion.div
                         aria-hidden
                         style={{ scaleY: scrollYProgress }}
@@ -38,14 +38,14 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
                             key={i}
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.5, delay: i * 0.1 }}
+                            transition={{ duration: 0.3 }}
                             viewport={{ once: true }}
-                            className="group relative pl-8 md:pl-12 border-l border-slate-900/10 dark:border-white/10 pb-12 last:pb-0"
+                            className="group relative pl-5 md:pl-12 border-l border-slate-900/10 dark:border-white/10 pb-2 last:pb-0"
                         >
                             {/* Timeline Dot */}
                             <div className="absolute left-[-4px] top-2 w-[7px] h-[7px] rounded-full bg-foreground" />
 
-                            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
+                            <div className="flex flex-col md:flex-row md:items-start justify-between gap-1 md:gap-4 mb-3">
                                 <div className="flex items-center gap-4">
                                     {job.logo && (
                                         <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-md bg-white border border-slate-900/10 dark:border-white/10 p-2 flex items-center justify-center overflow-hidden shrink-0 group-hover:border-primary-500/30 transition-colors duration-500">
@@ -53,40 +53,45 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
                                         </div>
                                     )}
                                     <div>
-                                        <h3 className="font-serif text-3xl text-foreground mb-1">
+                                        <h3 className="font-serif text-2xl sm:text-3xl text-foreground mb-1">
                                             {job.company}
                                         </h3>
-                                        <div className="flex flex-wrap items-center gap-3 mb-2">
+                                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                                             <p className="text-foreground/70 text-sm">
                                                 {job.position}
                                             </p>
                                             {job.employmentType && (
-                                                <span className="text-[11px] text-foreground/50 italic">
+                                                <span className="text-[11px] text-foreground/70 italic">
                                                     {job.employmentType}
                                                 </span>
                                             )}
-                                            <span className="text-xs text-slate-500 font-bold flex items-center gap-1.5 opacity-60">
+                                            <span className="text-xs text-foreground/70 flex items-center gap-1.5">
                                                 <span className="w-1 h-1 rounded-full bg-slate-400 dark:bg-slate-700" />
                                                 {job.location}
                                             </span>
                                         </div>
                                     </div>
                                 </div>
-                                <span className="text-xs tracking-[0.15em] text-foreground/50 whitespace-nowrap pt-2">
+                                <span className="text-xs tracking-[0.15em] text-foreground/70 whitespace-nowrap md:pt-2">
                                     {job.startDate} – {job.endDate}
                                 </span>
                             </div>
 
-                            <div className="space-y-6">
-                                {job.highlights.map((h, idx) => (
-                                    <p key={idx} className="text-slate-600 dark:text-slate-300 leading-relaxed font-normal tracking-wide opacity-90">
-                                        {renderBold(h)}
-                                    </p>
-                                ))}
+                            <div className="space-y-3 text-foreground/80 leading-relaxed">
+                                <Highlights items={job.highlights.slice(0, 2)} />
+                                {job.highlights.length > 2 && (
+                                    <details className="group/details">
+                                        <summary className="cursor-pointer w-fit text-sm font-medium text-primary-600 dark:text-primary-300">
+                                            <span className="group-open/details:hidden">More details</span>
+                                            <span className="hidden group-open/details:inline">Fewer details</span>
+                                        </summary>
+                                        <Highlights items={job.highlights.slice(2)} />
+                                    </details>
+                                )}
                                 {job.phone && (
                                     <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
                                         Booking line:{" "}
-                                        <a href={`tel:+1${job.phone.replace(/\D/g, "")}`} className="text-primary-500 underline underline-offset-4">
+                                        <a href={`tel:+1${job.phone.replace(/\D/g, "")}`} className="text-primary-600 dark:text-primary-300 underline underline-offset-4">
                                             {job.phone}
                                         </a>
                                     </p>
@@ -97,5 +102,13 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
                 </div>
             </div>
         </section>
+    );
+}
+
+function Highlights({ items }: { items: string[] }) {
+    return (
+        <ul className="mt-2 list-disc pl-5 space-y-2 marker:text-primary-500">
+            {items.map((item) => <li key={item}>{renderBold(item)}</li>)}
+        </ul>
     );
 }
