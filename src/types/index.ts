@@ -74,6 +74,8 @@ export interface Experience {
   startDate: string;
   endDate: string;
   employmentType?: string;
+  githubLink?: string;
+  githubLabel?: string;
   highlights: string[];
   logo?: string;
 }

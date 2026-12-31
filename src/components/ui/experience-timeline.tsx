@@ -2,7 +2,7 @@
 
 import { SectionHeader } from "./section-header";
 import { motion, useScroll } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Github } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import Image from "next/image";
 import { PortfolioData } from "@/types";
@@ -79,6 +79,12 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
                             </div>
 
                             <Highlights items={job.highlights} company={job.company} />
+                            {job.githubLink && (
+                                <a href={job.githubLink} target="_blank" rel="noopener noreferrer" className="flex w-fit min-h-11 items-center gap-1.5 text-sm text-foreground/70 hover:text-foreground transition-colors">
+                                    <Github aria-hidden size={14} /> {job.githubLabel ?? "Source"}
+                                    <span className="sr-only"> for {job.company}</span>
+                                </a>
+                            )}
                         </motion.div>
                     ))}
                 </div>

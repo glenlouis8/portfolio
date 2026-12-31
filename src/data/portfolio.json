@@ -411,6 +411,8 @@
       "startDate": "Nov 2026",
       "endDate": "Present",
       "employmentType": "Freelance",
+      "githubLink": "https://github.com/glenlouis8/ai-salon-receptionist",
+      "githubLabel": "Source (public copy)",
       "highlights": [
         "Built an **AI receptionist** that answers calls and books appointments in Google Calendar.",
         "Automated texts with Square payment links for **$35 deposits** and remaining balances.",
