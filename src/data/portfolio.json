@@ -193,7 +193,7 @@
       "demoLink": "https://audit-ai-neon.vercel.app/",
       "githubLink": "https://github.com/glenlouis8/audit-ai-backend",
       "isMain": true,
-      "priority": 2,
+      "priority": 3,
       "image": "/projects/audit-ai.png",
       "category": "Agentic AI & RAG",
       "keyOutcome": "On 56 questions across four frameworks, AuditAI scored 92.5% RAGAS faithfulness and 96.9% context recall with Gemini 3.5 Flash-Lite as judge.",
@@ -247,7 +247,7 @@
       "githubLink": "https://github.com/glenlouis8/finreason",
       "demoLink": "https://huggingface.co/glen-louis/finreason-qwen2.5-7b-dpo",
       "isMain": true,
-      "priority": 3,
+      "priority": 2,
       "image": "/projects/finreason.png",
       "category": "LLM Fine-Tuning",
       "keyOutcome": "FinQA accuracy rose from 52.2% to 59.2% and perplexity fell from 6.60 to 2.89 after SFT and DPO. The compressed model scored 55.1% and served about 3,000 tokens per second under load.",
@@ -291,7 +291,7 @@
         "Automated Hub publishing pipeline that injects real eval metrics into model card README before upload, ensuring published numbers always match actual results."
       ],
       "isMain": true,
-      "priority": 4,
+      "priority": 6,
       "githubLink": "https://github.com/glenlouis8/llama-3.2-3b-sql-qlora",
       "demoLink": "https://llama-3-2-3b-sql-qlora.vercel.app/",
       "image": "/projects/llama-qlora-4k1.png",
@@ -381,7 +381,7 @@
       ],
       "summary": "An after-hours voice agent for a plumbing and heating shop. It triages calls into safety, emergency and routine, reads the address and number back, and pages the on-call tech only after the caller says yes.",
       "isMain": true,
-      "priority": 6,
+      "priority": 4,
       "demoLink": "https://www.loom.com/share/d2496d6b51da48a6af041dfabdd83847",
       "demoLabel": "Watch Demo",
       "githubLink": "https://github.com/glenlouis8/nightshift",
@@ -411,13 +411,13 @@
       "startDate": "Nov 2026",
       "endDate": "Present",
       "employmentType": "Freelance",
-      "phone": "(716) 293-2774",
       "highlights": [
-        "Built a **voice assistant** that manages bookings in Google Calendar and transfers calls to the owner.",
-        "Automated **$35 deposits** by text with a 10-minute hold and sent payment links for the remaining balance after visits.",
-        "Wrote a slot engine that books short services into the gaps while hair color is processing, so the owner’s waiting time becomes bookable time.",
-        "Added quiet hours for call forwarding and let the owner block fully booked days through the assistant. The dashboard checks for appointments before allowing client deletion.",
-        "Deployed Python, FastAPI, Pipecat, Twilio and Docker with a Next.js owner dashboard. Coverage includes **362 automated test cases** and **75 scripted call scenarios**."
+        "Built an **AI receptionist** that answers calls and books appointments in Google Calendar.",
+        "Automated texts with Square payment links for **$35 deposits** and remaining balances.",
+        "Made gaps during hair coloring available for shorter appointments.",
+        "Let the owner block fully booked days and set quiet hours for call transfers.",
+        "Built the voice service with Python, FastAPI, Pipecat and Twilio, and the dashboard with Next.js.",
+        "Wrote **362 automated test cases** and **75 scripted call scenarios**."
       ]
     },
     {

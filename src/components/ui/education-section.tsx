@@ -14,7 +14,7 @@ export function EducationSection({ data, certifications }: EducationProps) {
     return (
         <section id="education" className="py-10 sm:py-16 scroll-mt-16 sm:scroll-mt-12 relative">
             <div className="container px-6 mx-auto">
-                <div className="grid md:grid-cols-2 gap-16 md:gap-20">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
                     {/* Education */}
                     <div>
                         <SectionHeader index="05 / Education" title="Education" />
@@ -55,12 +55,12 @@ export function EducationSection({ data, certifications }: EducationProps) {
                     <div>
                         <SectionHeader index="06 / Certifications" title="Certifications" />
 
-                        <div className="grid gap-4">
+                        <div className="grid grid-cols-1 gap-4 [overflow-wrap:anywhere]">
                             {certifications.map((cert, index) => (
                                 <motion.div
                                     key={index}
-                                    initial={{ opacity: 0, x: 20 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
+                                    initial={{ opacity: 0, y: 16 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
                                     transition={{ delay: index * 0.1 }}
                                     viewport={{ once: true }}
                                     className="p-6 rounded-2xl glass-card group hover:bg-slate-100 dark:hover:bg-slate-900/60 transition-all duration-300"

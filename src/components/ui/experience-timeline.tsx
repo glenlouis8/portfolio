@@ -2,7 +2,8 @@
 
 import { SectionHeader } from "./section-header";
 import { motion, useScroll } from "framer-motion";
-import { useRef } from "react";
+import { ChevronDown } from "lucide-react";
+import { useId, useRef, useState } from "react";
 import Image from "next/image";
 import { PortfolioData } from "@/types";
 
@@ -72,31 +73,12 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
                                         </div>
                                     </div>
                                 </div>
-                                <span className="text-xs tracking-[0.15em] text-foreground/70 whitespace-nowrap md:pt-2">
+                                <span className="text-xs tracking-wide text-foreground/70 whitespace-nowrap md:pt-2">
                                     {job.startDate} – {job.endDate}
                                 </span>
                             </div>
 
-                            <div className="space-y-3 text-foreground/80 leading-relaxed">
-                                <Highlights items={job.highlights.slice(0, 2)} />
-                                {job.highlights.length > 2 && (
-                                    <details className="group/details">
-                                        <summary className="cursor-pointer w-fit text-sm font-medium text-primary-600 dark:text-primary-300">
-                                            <span className="group-open/details:hidden">More details</span>
-                                            <span className="hidden group-open/details:inline">Fewer details</span>
-                                        </summary>
-                                        <Highlights items={job.highlights.slice(2)} />
-                                    </details>
-                                )}
-                                {job.phone && (
-                                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                                        Booking line:{" "}
-                                        <a href={`tel:+1${job.phone.replace(/\D/g, "")}`} className="text-primary-600 dark:text-primary-300 underline underline-offset-4">
-                                            {job.phone}
-                                        </a>
-                                    </p>
-                                )}
-                            </div>
+                            <Highlights items={job.highlights} company={job.company} />
                         </motion.div>
                     ))}
                 </div>
@@ -105,10 +87,30 @@ export function ExperienceTimeline({ data }: ExperienceProps) {
     );
 }
 
-function Highlights({ items }: { items: string[] }) {
+function Highlights({ items, company }: { items: string[]; company: string }) {
+    const [expanded, setExpanded] = useState(false);
+    const listId = useId();
+
     return (
-        <ul className="mt-2 list-disc pl-5 space-y-2 marker:text-primary-500">
-            {items.map((item) => <li key={item}>{renderBold(item)}</li>)}
-        </ul>
+        <>
+            <ul id={listId} className="list-disc pl-5 space-y-2 text-foreground/80 leading-relaxed marker:text-primary-400">
+                {items.slice(0, expanded ? items.length : 2).map((item) => (
+                    <li key={item} className="text-pretty">{renderBold(item)}</li>
+                ))}
+            </ul>
+            {items.length > 2 && (
+                <button
+                    type="button"
+                    aria-expanded={expanded}
+                    aria-controls={listId}
+                    onClick={() => setExpanded(!expanded)}
+                    className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded text-sm font-medium text-primary-600 dark:text-primary-300 hover:underline underline-offset-4"
+                >
+                    {expanded ? "Show less" : "Show more"}
+                    <span className="sr-only"> about {company}</span>
+                    <ChevronDown aria-hidden size={16} className={expanded ? "rotate-180" : ""} />
+                </button>
+            )}
+        </>
     );
 }

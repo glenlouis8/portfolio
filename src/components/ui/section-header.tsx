@@ -24,7 +24,7 @@ export function SectionHeader({ index, title, aside }: { index: string; title: R
                 />
             </div>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <h2 className="font-serif text-5xl md:text-7xl leading-[0.95] text-foreground overflow-hidden pb-2">
+                <h2 className="font-serif text-[clamp(2.5rem,12vw,3rem)] md:text-6xl lg:text-7xl leading-[0.95] text-foreground overflow-hidden pb-2">
                     <motion.span
                         className="block"
                         initial={{ y: "110%" }}

@@ -59,12 +59,12 @@ export function ProjectDetailClient({ project, basics, next }: ProjectDetailClie
             <motion.div className="fixed top-0 inset-x-0 h-0.5 bg-primary-400 origin-left z-[60]" style={{ scaleX: progress }} />
 
             {/* Hero */}
-            <section className="container mx-auto px-6 pt-32 md:pt-40 pb-16">
+            <section className="container mx-auto px-6 pt-24 md:pt-32 lg:pt-40 pb-12 lg:pb-16">
                 <Link href="/#projects" className="group inline-flex items-center gap-2 text-sm text-foreground/60 hover:text-foreground transition-colors">
                     <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-0.5" /> All projects
                 </Link>
 
-                <div className="mt-10 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-12 lg:gap-16 items-center">
+                <div className="mt-6 md:mt-10 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-7 md:gap-12 lg:gap-16 items-center">
                     <div className="min-w-0">
                         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="text-sm text-foreground/50">
                             {project.category}
@@ -79,17 +79,17 @@ export function ProjectDetailClient({ project, basics, next }: ProjectDetailClie
                                 {subtitle}
                             </motion.p>
                         )}
-                        <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.35 }} className="mt-8 text-foreground/70 leading-relaxed max-w-xl">
+                        <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.35 }} className="mt-5 md:mt-8 text-foreground/70 leading-relaxed max-w-xl">
                             {project.summary || project.description}
                         </motion.p>
-                        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.45 }} className="mt-10 flex flex-wrap gap-3">
+                        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.45 }} className="mt-6 md:mt-10 flex flex-wrap gap-3 max-[360px]:flex-col">
                             {project.demoLink && (
-                                <a href={project.demoLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background text-sm font-medium hover:opacity-90 transition-opacity">
+                                <a href={project.demoLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-full bg-foreground text-background text-sm font-medium hover:opacity-90 transition-opacity">
                                     {project.demoLabel ?? "Try it live"} <ArrowUpRight size={16} />
                                 </a>
                             )}
                             {project.githubLink && (
-                                <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-foreground/25 text-sm hover:bg-foreground/5 transition-colors">
+                                <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-full border border-foreground/25 text-sm hover:bg-foreground/5 transition-colors">
                                     <Github size={16} /> Source code
                                 </a>
                             )}
@@ -115,10 +115,10 @@ export function ProjectDetailClient({ project, basics, next }: ProjectDetailClie
 
                 {/* Results */}
                 {project.metrics && project.metrics.length > 0 && (
-                    <div className={cn("mt-16 grid grid-cols-2 gap-3 md:gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:col-span-1", project.metrics.length === 4 ? "lg:grid-cols-4" : "md:grid-cols-3")}>
+                    <div className={cn("mt-8 md:mt-16 grid grid-cols-2 gap-3 md:gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:col-span-1", project.metrics.length === 4 ? "lg:grid-cols-4" : "md:grid-cols-3")}>
                         {project.metrics.map((m, i) => (
-                            <SpotlightCard key={m.label} delay={0.1 + i * 0.08}>
-                                <p className="font-serif text-3xl md:text-5xl leading-none text-primary-300">{m.value}</p>
+                            <SpotlightCard key={m.label} className="p-4 md:p-5 lg:p-8" delay={0.1 + i * 0.08}>
+                                <p className="font-serif text-3xl md:text-4xl lg:text-5xl leading-none text-primary-300">{m.value}</p>
                                 <p className="mt-3 text-sm text-foreground/60">{m.label}</p>
                             </SpotlightCard>
                         ))}
@@ -148,7 +148,7 @@ export function ProjectDetailClient({ project, basics, next }: ProjectDetailClie
                     </ol>
                 </nav>
 
-                <div className="min-w-0 max-w-3xl">
+                <div className="min-w-0 max-w-3xl [overflow-wrap:anywhere]">
                     {project.problem && (
                         <Chapter id="problem" label="The problem">
                             <ScrollLitText text={project.problem} className="font-serif text-2xl md:text-4xl leading-[1.25] text-foreground" />
@@ -165,7 +165,7 @@ export function ProjectDetailClient({ project, basics, next }: ProjectDetailClie
                                         whileInView={{ opacity: 1, y: 0 }}
                                         viewport={{ once: true, margin: "-60px" }}
                                         transition={{ duration: 0.6, ease: EASE }}
-                                        className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-t border-foreground/15 py-8"
+                                        className="grid grid-cols-[1.5rem_minmax(0,1fr)] sm:grid-cols-[2.5rem_minmax(0,1fr)] gap-2 sm:gap-4 border-t border-foreground/15 py-8"
                                     >
                                         <span className="text-sm tabular-nums text-foreground/40 pt-1.5">{String(i + 1).padStart(2, "0")}</span>
                                         <div>
@@ -243,7 +243,7 @@ export function ProjectDetailClient({ project, basics, next }: ProjectDetailClie
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.25 }}
-                        className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-xl flex items-center justify-center p-6"
+                        className="fixed inset-0 z-[1000] bg-black/90 backdrop-blur-xl flex items-center justify-center p-6"
                         onClick={() => setLightboxOpen(false)}
                         role="dialog"
                         aria-modal="true"
@@ -254,7 +254,7 @@ export function ProjectDetailClient({ project, basics, next }: ProjectDetailClie
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.92, opacity: 0 }}
                             transition={{ duration: 0.35, ease: EASE }}
-                            className="relative max-w-6xl w-full aspect-[16/10]"
+                            className="relative max-w-6xl max-h-[85dvh] w-full aspect-[16/10]"
                             onClick={(e) => e.stopPropagation()}
                         >
                             <Image src={project.image} alt={project.name} fill sizes="100vw" className="object-contain" />
@@ -275,7 +275,7 @@ export function ProjectDetailClient({ project, basics, next }: ProjectDetailClie
 
 function Chapter({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
     return (
-        <section id={id} className="scroll-mt-28 py-12 first:pt-0">
+        <section id={id} className="scroll-mt-24 lg:scroll-mt-28 py-7 md:py-12 first:pt-0">
             <motion.h2
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}

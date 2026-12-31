@@ -139,7 +139,7 @@ export function ChatWidget() {
     const isFirstMessage = messages.length === 1;
 
     return (
-        <div className="hidden md:block">
+        <div className="hidden md:block [@media(max-height:540px)]:hidden">
             {/* Chat panel */}
             <AnimatePresence>
                 {open && (

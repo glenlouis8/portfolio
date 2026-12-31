@@ -93,22 +93,25 @@ export function Navbar() {
         return () => observers.forEach((o) => o.disconnect());
     }, [isHomePage]);
 
-    // Lock body scroll when mobile menu is open, preserving scroll position
     useEffect(() => {
-        if (mobileMenuOpen) {
-            const scrollY = window.scrollY;
-            document.body.style.position = "fixed";
-            document.body.style.top = `-${scrollY}px`;
-            document.body.style.width = "100%";
-        } else {
-            const scrollY = document.body.style.top;
-            document.body.style.position = "";
-            document.body.style.top = "";
-            document.body.style.width = "";
-            if (scrollY) {
-                window.scrollTo(0, -parseInt(scrollY, 10));
-            }
-        }
+        if (!mobileMenuOpen) return;
+        const desktop = window.matchMedia("(min-width: 64rem)");
+        const closeOnResize = () => {
+            if (desktop.matches) setMobileMenuOpen(false);
+        };
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setMobileMenuOpen(false);
+        };
+        const root = document.documentElement;
+        const overflow = root.style.overflow;
+        root.style.overflow = "hidden";
+        desktop.addEventListener("change", closeOnResize);
+        window.addEventListener("keydown", closeOnEscape);
+        return () => {
+            root.style.overflow = overflow;
+            desktop.removeEventListener("change", closeOnResize);
+            window.removeEventListener("keydown", closeOnEscape);
+        };
     }, [mobileMenuOpen]);
 
     return (
@@ -118,14 +121,14 @@ export function Navbar() {
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
-                    "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-4 sm:px-6",
+                    "fixed top-0 left-0 right-0 z-[900] transition-all duration-500 px-4 sm:px-6",
                     isScrolled
                         ? "bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-900/5 dark:border-white/5 py-4"
-                        : "py-6",
-                    overDark && "dark"
+                        : "py-3 lg:py-6",
+                    overDark && !mobileMenuOpen && "dark"
                 )}
             >
-                <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+                <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
                     {/* Logo */}
                     <Magnetic>
                         <Link href="/" className="relative group shrink-0">
@@ -210,8 +213,9 @@ export function Navbar() {
 
                     {/* Mobile Menu Button */}
                     <button
-                        className="lg:hidden text-slate-900 dark:text-white z-[60] relative"
+                        className="lg:hidden grid size-11 place-items-center text-slate-900 dark:text-white z-[60] relative"
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                        aria-expanded={mobileMenuOpen}
                         aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                     >
                         <AnimatePresence mode="wait" initial={false}>
@@ -249,14 +253,14 @@ export function Navbar() {
                         animate={{ x: 0 }}
                         exit={{ x: "100%" }}
                         transition={{ type: "spring", stiffness: 300, damping: 35 }}
-                        className="fixed inset-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl flex flex-col lg:hidden"
+                        data-lenis-prevent
+                        className="fixed inset-0 z-[890] pt-20 overflow-y-auto overscroll-contain bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl flex flex-col lg:hidden"
                     >
-                        {/* Top spacer for navbar height */}
-                        <div className="h-20 shrink-0" />
+
 
                         {/* Nav Links */}
-                        <nav className="flex-1 flex flex-col justify-center px-8">
-                            <div className="flex flex-col gap-2">
+                        <nav className="flex-1 flex flex-col justify-center px-6 sm:px-8 [@media(max-height:540px)]:flex-none">
+                            <div className="grid gap-2 [@media(max-height:540px)_and_(min-width:560px)]:grid-cols-2 [@media(max-height:540px)]:gap-x-8">
                                 {navLinks.map((link, index) => {
                                     const isActive = isHomePage && activeSection === link.id;
                                     const num = String(index + 1).padStart(2, "0");
@@ -275,7 +279,7 @@ export function Navbar() {
                                             <Link
                                                 href={link.href}
                                                 className={cn(
-                                                    "flex items-center gap-4 py-4 border-b border-slate-900/5 dark:border-white/5 group",
+                                                    "flex items-center gap-4 py-4 [@media(max-height:540px)]:py-2 border-b border-slate-900/5 dark:border-white/5 group",
                                                     isActive ? "text-slate-900 dark:text-white" : "text-slate-500 dark:text-slate-400"
                                                 )}
                                                 onClick={() => setMobileMenuOpen(false)}
@@ -307,7 +311,7 @@ export function Navbar() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: 20 }}
                             transition={{ delay: 0.35, duration: 0.4 }}
-                            className="px-8 pb-12 flex flex-col gap-6"
+                            className="px-8 pt-4 pb-10 flex flex-col gap-6 [@media(max-height:540px)]:pb-5 [@media(max-height:540px)]:gap-3"
                         >
                             <Link
                                 href="/#contact"

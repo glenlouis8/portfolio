@@ -74,7 +74,6 @@ export interface Experience {
   startDate: string;
   endDate: string;
   employmentType?: string;
-  phone?: string;
   highlights: string[];
   logo?: string;
 }

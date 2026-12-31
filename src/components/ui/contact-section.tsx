@@ -106,7 +106,7 @@ export function ContactSection({ data }: ContactProps) {
                                                     onChange={(e) => setFormState((s) => ({ ...s, name: e.target.value }))}
                                                     placeholder="Your name"
                                                     className={cn(
-                                                        "w-full px-5 py-4 rounded-2xl glass-card border text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 text-sm font-medium focus:outline-none focus:border-primary-500/50 transition-colors",
+                                                        "w-full px-5 py-4 rounded-2xl glass-card border text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 text-base lg:text-sm font-medium focus:outline-none focus:border-primary-500/50 transition-colors",
                                                         errors.name ? "border-red-500/50" : "border-slate-900/5 dark:border-white/5"
                                                     )}
                                                 />
@@ -123,7 +123,7 @@ export function ContactSection({ data }: ContactProps) {
                                                     onChange={(e) => setFormState((s) => ({ ...s, email: e.target.value }))}
                                                     placeholder="your@email.com"
                                                     className={cn(
-                                                        "w-full px-5 py-4 rounded-2xl glass-card border text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 text-sm font-medium focus:outline-none focus:border-primary-500/50 transition-colors",
+                                                        "w-full px-5 py-4 rounded-2xl glass-card border text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 text-base lg:text-sm font-medium focus:outline-none focus:border-primary-500/50 transition-colors",
                                                         errors.email ? "border-red-500/50" : "border-slate-900/5 dark:border-white/5"
                                                     )}
                                                 />
@@ -141,7 +141,7 @@ export function ContactSection({ data }: ContactProps) {
                                                 onChange={(e) => setFormState((s) => ({ ...s, message: e.target.value }))}
                                                 placeholder="Tell me about your project..."
                                                 className={cn(
-                                                    "w-full px-5 py-4 rounded-2xl glass-card border text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 text-sm font-medium focus:outline-none focus:border-primary-500/50 transition-colors resize-none",
+                                                    "w-full px-5 py-4 rounded-2xl glass-card border text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 text-base lg:text-sm font-medium focus:outline-none focus:border-primary-500/50 transition-colors resize-none",
                                                     errors.message ? "border-red-500/50" : "border-slate-900/5 dark:border-white/5"
                                                 )}
                                             />
@@ -175,8 +175,8 @@ export function ContactSection({ data }: ContactProps) {
                         </div>
 
                         {/* Social Links */}
-                        <div className="lg:col-span-2 flex flex-col gap-4">
-                            <a href={`mailto:${data.email}`} className="group p-4 md:p-6 rounded-lg glass-card flex items-center gap-4 md:gap-5 hover:bg-slate-100 dark:hover:bg-slate-900/80 transition-all duration-500 border border-slate-900/5 dark:border-white/5 hover:border-primary-500/20">
+                        <div className="lg:col-span-2 flex flex-col gap-4 [overflow-wrap:anywhere]">
+                            <a href={`mailto:${data.email}`} className="group p-3 sm:p-4 md:p-6 rounded-lg glass-card flex items-center gap-4 md:gap-5 hover:bg-slate-100 dark:hover:bg-slate-900/80 transition-all duration-500 border border-slate-900/5 dark:border-white/5 hover:border-primary-500/20">
                                 <div className="w-12 h-12 shrink-0 rounded-2xl bg-white dark:bg-slate-950 border border-slate-900/10 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center group-hover:bg-primary-500 group-hover:text-black group-hover:border-primary-500 transition-all duration-500 transform group-hover:-rotate-12">
                                     <Mail size={20} />
                                 </div>
@@ -185,7 +185,7 @@ export function ContactSection({ data }: ContactProps) {
                                     <p className="text-sm font-medium text-slate-600 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">{data.email}</p>
                                 </div>
                             </a>
-                            <a href={`https://${data.linkedin}`} target="_blank" rel="noopener noreferrer" className="group p-4 md:p-6 rounded-lg glass-card flex items-center gap-4 md:gap-5 hover:bg-slate-100 dark:hover:bg-slate-900/80 transition-all duration-500 border border-slate-900/5 dark:border-white/5 hover:border-[#0077b5]/30">
+                            <a href={`https://${data.linkedin}`} target="_blank" rel="noopener noreferrer" className="group p-3 sm:p-4 md:p-6 rounded-lg glass-card flex items-center gap-4 md:gap-5 hover:bg-slate-100 dark:hover:bg-slate-900/80 transition-all duration-500 border border-slate-900/5 dark:border-white/5 hover:border-[#0077b5]/30">
                                 <div className="w-12 h-12 shrink-0 rounded-2xl bg-white dark:bg-slate-950 border border-slate-900/10 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center group-hover:bg-[#0077b5] group-hover:text-white group-hover:border-[#0077b5] transition-all duration-500 transform group-hover:-rotate-12">
                                     <Linkedin size={20} />
                                 </div>
@@ -194,7 +194,7 @@ export function ContactSection({ data }: ContactProps) {
                                     <p className="text-sm font-medium text-slate-600 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">marian-glen-louis</p>
                                 </div>
                             </a>
-                            <a href={`https://${data.github}`} target="_blank" rel="noopener noreferrer" className="group p-4 md:p-6 rounded-lg glass-card flex items-center gap-4 md:gap-5 hover:bg-slate-100 dark:hover:bg-slate-900/80 transition-all duration-500 border border-slate-900/5 dark:border-white/5 hover:border-white/20">
+                            <a href={`https://${data.github}`} target="_blank" rel="noopener noreferrer" className="group p-3 sm:p-4 md:p-6 rounded-lg glass-card flex items-center gap-4 md:gap-5 hover:bg-slate-100 dark:hover:bg-slate-900/80 transition-all duration-500 border border-slate-900/5 dark:border-white/5 hover:border-white/20">
                                 <div className="w-12 h-12 shrink-0 rounded-2xl bg-white dark:bg-slate-950 border border-slate-900/10 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center group-hover:bg-white group-hover:text-black group-hover:border-white transition-all duration-500 transform group-hover:-rotate-12">
                                     <Github size={20} />
                                 </div>
@@ -203,7 +203,7 @@ export function ContactSection({ data }: ContactProps) {
                                     <p className="text-sm font-medium text-slate-600 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">glenlouis8</p>
                                 </div>
                             </a>
-                            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="group p-4 md:p-6 rounded-lg glass-card flex items-center gap-4 md:gap-5 hover:bg-slate-100 dark:hover:bg-slate-900/80 transition-all duration-500 border border-slate-900/5 dark:border-white/5 hover:border-accent-500/30">
+                            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="group p-3 sm:p-4 md:p-6 rounded-lg glass-card flex items-center gap-4 md:gap-5 hover:bg-slate-100 dark:hover:bg-slate-900/80 transition-all duration-500 border border-slate-900/5 dark:border-white/5 hover:border-accent-500/30">
                                 <div className="w-12 h-12 shrink-0 rounded-2xl bg-white dark:bg-slate-950 border border-slate-900/10 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center group-hover:bg-accent-500 group-hover:text-black group-hover:border-accent-500 transition-all duration-500 transform group-hover:-rotate-12">
                                     <ArrowUpRight size={20} />
                                 </div>

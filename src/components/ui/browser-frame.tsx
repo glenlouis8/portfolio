@@ -8,7 +8,7 @@ export function BrowserFrame({ url, children }: { url: string; children: React.R
                     <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
                     <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
                 </div>
-                <div className="flex-1 mx-6 h-6 rounded-md bg-white/5 text-[11px] text-white/45 flex items-center justify-center truncate px-3">
+                <div className="min-w-0 flex-1 sm:mx-6 h-6 rounded-md bg-white/5 text-[11px] text-white/60 text-center leading-6 truncate px-2">
                     {url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                 </div>
             </div>

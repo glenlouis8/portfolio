@@ -47,7 +47,7 @@ export function HeroSection({ data }: HeroSectionProps) {
                             initial={{ opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.4 }}
-                            className="inline-flex items-center gap-2 text-sm text-[#eef1f5]/90 mb-4 sm:mb-6"
+                            className="inline-flex items-center gap-2 text-balance text-sm text-[#eef1f5]/90 mb-4 sm:mb-6"
                         >
                             <span className="relative lg:hidden w-9 h-9 rounded-full overflow-hidden ring-1 ring-white/30 shrink-0">
                                 <Image src="/photo.jpg" alt="" fill sizes="36px" className="object-cover" />
