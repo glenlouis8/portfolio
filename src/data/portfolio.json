@@ -21,7 +21,7 @@
       "status": "MS Data Science, University at Buffalo (Jan 2026). Open to ML, AI, and MLOps roles. Available to relocate anywhere in the US. Authorized to work in the US now on OPT (STEM-eligible degree); will need H-1B sponsorship later.",
       "proof": [
         { "claim": "Ships end to end", "detail": "Agents, the API around them and the UI people click. Remedi audits a whole AWS account and fixes it after one human approval.", "value": "$0.02", "label": "per full account scan", "href": "/projects/p1", "linkText": "Remedi case study" },
-        { "claim": "Measures everything", "detail": "Nothing ships without an eval. AuditAI is scored by two judge models from different families so no single model grades itself.", "value": "97.8%", "label": "answers grounded in sources", "href": "/projects/p2", "linkText": "AuditAI case study" },
+        { "claim": "Measures everything", "detail": "I evaluated AuditAI on 56 questions across four compliance frameworks. Focused retries raised context recall from 90.3% to 96.9%.", "value": "92.5%", "label": "RAGAS faithfulness", "href": "/projects/p2", "linkText": "AuditAI case study" },
         { "claim": "Fine-tunes and serves", "detail": "QLoRA SFT + DPO on a 7B model, quantized and served on vLLM with Prometheus and Grafana watching it.", "value": "52 → 59%", "label": "accuracy on the official test set", "href": "/projects/p14", "linkText": "FinReason case study" }
       ]
     }
@@ -107,10 +107,10 @@
     {
       "id": "p1",
       "name": "REMEDI: Agentic AWS Security & Remediation Platform",
-      "description": "A full-stack agentic security platform that scans an AWS account across 8 services, generates a findings report, waits for human approval, auto-remediates every vulnerability, then runs a verification pass, all orchestrated by a 5-stage LangGraph pipeline with 8 parallel specialist sub-agents.",
+      "description": "Eight agents scan AWS services in parallel. Remedi proposes fixes, waits for approval, then applies supported changes and checks each result.",
       "skills": [
         "LangGraph",
-        "Google Gemini 2.0 Flash",
+        "Google Gemini 3.8 Flash",
         "Model Context Protocol (MCP)",
         "AWS (IAM, S3, EC2, VPC, RDS, Lambda, CloudTrail)",
         "Terraform",
@@ -130,17 +130,17 @@
       ],
       "highlights": [
         "Architected 8-parallel-agent orchestration layer using LangGraph and ThreadPoolExecutor, spawning one specialist sub-agent per AWS service (IAM, S3, EC2, VPC, RDS, Lambda, CloudTrail, Security Groups) with isolated tool sets and LLM loops; parallel execution cuts scan time **~8x** vs. sequential.",
-        "Implemented 5-stage interrupt-based state machine (Orchestrator → Report Generator → Safety Gate → Remediator → Verifier) with LangGraph's `interrupt_before` checkpoint. Zero AWS changes execute without explicit operator approval; agent auto-remediates **100% of detected vulnerabilities** after single sign-off.",
+        "Built a five-stage LangGraph workflow that pauses before remediation. Operators review proposed changes in the dashboard, and the verifier checks each approved fix against the affected resource.",
         "Engineered custom MCP server subprocess (JSON-RPC over stdio) isolating all boto3 calls from LangGraph; background asyncio event loop bridges async MCP protocol to synchronous LangGraph ToolNode, preventing event-loop conflicts across 8 concurrent agent threads.",
         "Implemented 3-layer credential security: Fernet encryption at rest, 30-min inactivity purge (background thread, 5-min sweep interval), explicit wipe on sign-out. Zero plaintext credentials touch disk.",
-        "Mapped **8 CIS AWS Foundations Benchmark controls** to automated scan checks with per-control pass/fail and aggregate compliance scoring stored in PostgreSQL; reduced per-scan LLM cost to ~$0.02 using **Gemini 2.0 Flash**.",
-        "Instrumented end-to-end observability via LangSmith. Every LLM call, tool invocation, and latency across all 5 pipeline phases captured as structured traces; **58-test** pytest suite with moto AWS mocking (58 passed, 1 xfailed on a documented moto limitation) covers credential encryption, remediation tools, and report parser, with no external services required.",
+        "Mapped **8 CIS AWS Foundations Benchmark controls** to automated checks and stored the results in PostgreSQL. LangSmith traces showed a cost of about **$0.02 per full scan**.",
+        "Traced model calls, tools and latency across all five stages in LangSmith. The pytest suite includes **61 test cases** covering credentials, remediation, report parsing and scan status, including checks for encrypted and unencrypted EC2 root volumes.",
         "Wrote 4 LLM evals against a Terraform test account with 7 healthy decoys. They caught a real bug: the EC2 auditor read an `Encrypted` key that `describe_instances` never returns, so every instance was flagged and would have been stopped. The decoy was flagged **10/10** runs before the fix, **0** after.",
         "Audited and fixed four security defects in the platform itself: cross-tenant data leaks, a dead scan rate limiter, a security-group audit bug, and an IAM self-escalation path where a remediated user could recover its own privileges. Protected IAM users are injected at scan time so they are never modified regardless of LLM output, and the IAM user whose credentials are in use is auto-protected.",
         "Provisioned a **Terraform** IaC test environment with 8 deliberately vulnerable AWS resources plus a CloudFormation IAM template for production; post-approval remediation runs across 6 AWS services in parallel and the verifier re-audits only the touched resources before closing the scan.",
         "Decoupled scan execution from the API with a Celery + Redis task queue: `/api/run-agent` hands each scan to a worker and returns immediately, the worker streams `main.py`'s stdout into a Redis stream for SSE, and blocks on a Redis list while awaiting the human approval decision."
       ],
-      "summary": "A full-stack agentic security platform orchestrated by a 5-stage LangGraph pipeline with 8 parallel specialist sub-agents. Scans an AWS account across 8 services, auto-remediates vulnerabilities after human approval, and verifies fixes, backed by 21 MCP-compliant boto3 tools and a Next.js 15 dashboard.",
+      "summary": "Remedi checks eight AWS services in parallel with Gemini 3.8 Flash. Its 22 MCP tools support audits and fixes. You review proposed changes in a Next.js dashboard before Remedi applies them and verifies the results.",
       "demoLink": "https://remedi-kohl-seven.vercel.app/",
       "githubLink": "https://github.com/glenlouis8/remedi",
       "isMain": true,
@@ -152,7 +152,7 @@
       "metrics": [
         { "value": "8", "label": "AWS services audited in parallel" },
         { "value": "$0.02", "label": "Cost per full account scan" },
-        { "value": "100%", "label": "Findings auto-fixed after one approval" }
+        { "value": "22", "label": "Tools registered with the MCP server" }
       ],
       "approach": [
         { "title": "Why eight parallel agents", "body": "Each AWS service gets its own agent with its own tools and its own LLM loop, and they all run at the same time through a ThreadPoolExecutor. Running eight services one after another is slow. Running them together drops the whole scan to about the time one service takes, so a full audit feels instant instead of a coffee break." },
@@ -169,47 +169,47 @@
       "skills": [
         "LangGraph",
         "LangChain",
-        "Google Gemini Flash",
+        "Google Gemini 3.5 Flash",
         "Google Gemini Embeddings",
         "Corrective RAG (CRAG)",
         "Semantic Routing",
         "FastAPI",
         "Uvicorn",
-        "Server-Sent Events (SSE)",
+        "NDJSON streaming",
         "Qdrant Cloud",
         "Ragas",
         "Docker",
         "uv"
       ],
       "highlights": [
-        "Engineered Corrective RAG pipeline using LangGraph state machine with LLM-as-judge document grading and autonomous query reformulation loop (up to 3 retries before fallback), auditing policies simultaneously against **NIST CSF 2.0**, **NIST SP 800-53**, **ISO 27001:2022**, and **SOC 2**.",
-        "Parallelized retrieval across all 4 framework indexes via ThreadPoolExecutor and document grading via asyncio.gather. Worst-case grading latency equals 1 LLM call regardless of chunk count; equal framework representation guaranteed.",
-        "Built semantic cache in second Qdrant Cloud collection at cosine similarity threshold 0.93. Near-duplicate queries skip the full graph, delivering near-instant response at zero LLM cost.",
-        "Engineered page-level citation system linking every answer to exact source document and page number from official PDFs. Zero phantom citations via 6-pattern refusal-phrase detection on low-confidence generations.",
-        "Built automated RAGAS evaluation harness across **32** adversarial questions spanning all 4 frameworks plus cross-framework comparison queries: Faithfulness **97.8%**, Context Recall **100%**, Context Precision **79.4%**, Answer Relevancy **77.6%**.",
-        "Added cross-family **Claude Sonnet 5** LLM-as-judge alongside Gemini judge to rule out self-preference bias, scoring Correctness, Groundedness, Completeness, and Relevance; independent judges converged within ~0.25 across all 4 dimensions, confirming the RAGAS signal wasn't the generator flattering itself."
+        "Built a LangGraph workflow that checks whether the retrieved evidence covers the whole question. Up to three focused retries search for missing evidence while preserving earlier excerpts.",
+        "Searches the relevant frameworks in parallel and grades the combined evidence in one call. FastAPI streams the answer as newline-delimited JSON (NDJSON).",
+        "Cached completed answers to standalone questions in Qdrant at a cosine similarity threshold of 0.93. Follow-ups bypass the cache, and interrupted responses are never saved.",
+        "Linked sources to the framework and PDF page. The answer prompt preserves conditions in the source and flags parts of a question that lack evidence.",
+        "Evaluated **56 questions** with Gemini 3.5 Flash-Lite as the RAGAS judge. Context recall rose from **90.3% to 96.9%** and faithfulness from **90.6% to 92.5%** across the original and revised workflows.",
+        "In an earlier, separate **32-question** evaluation, I compared Gemini and Claude Sonnet 5 ratings for correctness, groundedness, completeness and relevance."
       ],
-      "summary": "Architected an Agentic RAG system using LangGraph and CRAG to audit organizational policies against 4 major cybersecurity frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2). Optimized with parallelized retrieval, semantic routing, and real-time FastAPI SSE streaming. Validated with a second, cross-family Claude Sonnet 5 judge to rule out self-preference bias in the RAGAS scores.",
+      "summary": "AuditAI checks policies against four security frameworks, searches for missing evidence and cites the relevant pages. I evaluated it on 56 questions.",
       "demoLink": "https://audit-ai-neon.vercel.app/",
       "githubLink": "https://github.com/glenlouis8/audit-ai-backend",
       "isMain": true,
       "priority": 2,
       "image": "/projects/audit-ai.png",
       "category": "Agentic AI & RAG",
-      "keyOutcome": "Audits policies against 4 frameworks (NIST CSF 2.0, SP 800-53, ISO 27001, SOC 2) simultaneously, achieving 97.8% RAGAS Faithfulness and 100% Context Recall via Corrective RAG with LLM-as-judge grading, cross-validated by an independent Claude Sonnet 5 judge within ~0.25 points on every dimension.",
+      "keyOutcome": "On 56 questions across four frameworks, AuditAI scored 92.5% RAGAS faithfulness and 96.9% context recall with Gemini 3.5 Flash-Lite as judge.",
       "problem": "Compliance audits are slow, manual, and easy to get wrong. A single policy can satisfy NIST and quietly violate ISO, so someone has to read every policy against four separate frameworks by hand and hope they didn't miss anything. I wanted a system that checks a policy against all four at once, points to the exact page it based each answer on, and refuses to make things up when it isn't sure.",
       "metrics": [
-        { "value": "4", "label": "Frameworks audited at the same time" },
-        { "value": "97.8%", "label": "RAGAS faithfulness, 100% context recall" },
-        { "value": "0", "label": "Phantom citations on low-confidence answers" },
-        { "value": "±0.25", "label": "Max score gap between Gemini and Claude judges" }
+        { "value": "4", "label": "Security frameworks covered" },
+        { "value": "92.5%", "label": "RAGAS faithfulness" },
+        { "value": "96.9%", "label": "Context recall, up from 90.3%" },
+        { "value": "56", "label": "Questions in the current benchmark" }
       ],
       "approach": [
-        { "title": "Why corrective RAG", "body": "Plain RAG retrieves some chunks and hopes they're relevant. I added an LLM judge that grades every chunk first, and when the answer comes back weak, it rewrites the query in proper compliance language and tries again, up to three times before it gives up. That grading loop is what keeps the answers honest." },
-        { "title": "Why query all four frameworks in parallel", "body": "Each framework has its own index, and I query all of them at the same time through a ThreadPoolExecutor with grading batched through asyncio.gather. Worst-case latency is one LLM call no matter how many chunks come back, and every framework gets equal representation instead of whichever one happened to match first." },
-        { "title": "Why a semantic cache", "body": "A second Qdrant collection stores past questions by their embedding. Anything within 0.93 cosine similarity of an earlier question skips the entire graph and answers instantly at zero LLM cost, which matters when several people ask the same compliance question different ways." },
-        { "title": "Why page-level citations", "body": "Every claim links back to the framework name and the exact PDF page it came from. If the model isn't confident, six refusal-phrase patterns catch the low-confidence generation and it declines to answer instead of inventing a citation that looks real but isn't." },
-        { "title": "Why a second, cross-family judge", "body": "RAGAS grades answers with a Gemini judge, the same family that generates them, which risks the model flattering its own outputs. I added a separate Claude Sonnet 5 judge running the identical rubric. The two converged within 0.25 points on every dimension, and the Claude judge is what originally caught a verbosity defect the Gemini judge scored a perfect 5 on." }
+        { "title": "How focused retries work", "body": "One grading call checks whether the excerpts together answer every part of the question. The grader suggests terms for missing evidence. Each retry adds new excerpts without discarding earlier results, even when the search fails." },
+        { "title": "Why search frameworks in parallel", "body": "Each relevant framework gets its own search so a long PDF cannot crowd out a shorter one. I combine the results before grading coverage." },
+        { "title": "Why a semantic cache", "body": "Qdrant reuses completed answers for similar standalone questions. Follow-ups depend on conversation history, so they bypass the cache." },
+        { "title": "Why page-level citations", "body": "A reviewer can check the framework and PDF page behind an answer. The prompt asks the model to flag gaps in the evidence and preserve conditions in the source." },
+        { "title": "How I evaluated the answers", "body": "Gemini 3.5 Flash-Lite scored the current 56-question benchmark. In an earlier 32-question study, I also used Claude Sonnet 5 to check for differences between judges. The questions and reference answers changed, so the two studies are not directly comparable." }
       ]
     },
     {
@@ -235,31 +235,31 @@
         "Python"
       ],
       "highlights": [
-        "Fine-tuned **Qwen2.5-7B-Instruct** on FinQA SEC filings via QLoRA (NF4 4-bit, double quant, LoRA r=16 α=32 across all 7 projections), training only **0.67% of weights**. Accuracy on the official **1,147-example** test split moved **52.2% → 59.2%** through SFT then DPO, landing within 2 points of the FinQANet baseline.",
-        "Engineered two-stage alignment: SFTTrainer on chain-of-thought targets, then DPOTrainer at β=0.1 on mined preference pairs. Perplexity dropped **6.60 → 2.87**, with dev-loss checkpoint selection tracked in **Weights & Biases**.",
+        "Fine-tuned **Qwen2.5-7B-Instruct** on FinQA SEC filings via QLoRA (NF4 4-bit, double quant, LoRA r=16 α=32 across all 7 projections), training only **0.67% of weights**. Accuracy on the official **1,147-example** test split moved **52.2% → 59.2%** through SFT then DPO, landing about two percentage points below the FinQANet baseline.",
+        "Supervised fine-tuning raised accuracy to **58.0%** and lowered perplexity from **6.60 to 2.87**. After DPO on mined preference pairs, accuracy reached **59.2%** and perplexity was **2.89**. I tracked checkpoint selection by development loss in Weights & Biases.",
         "Compressed the merged adapter to **AWQ 4-bit** calibrated on real FinQA prompts, cutting weights to **5.2 GB**; re-scored the live vLLM endpoint on all 1,147 examples and quantified the **4.1pp** accuracy cost of compression rather than assuming it was free.",
         "Load-tested the vLLM server on an A40 with full SEC-table prompts: **18.9 req/s** at 50 concurrent users, **p99 1.5s**, **0 failures** across 3,337 requests, with p50 latency falling as concurrency rose under continuous batching.",
         "Deployed Prometheus and Grafana observability provisioned from files, capturing ~**3,000 tok/s** generation throughput and **60ms** time-to-first-token on the served endpoint.",
         "Built a **30-test** CI suite on GitHub Actions gating the answer parser, data contract, and accuracy floors, catching silent metric regressions that produce plausible wrong numbers instead of exceptions.",
         "Automated HuggingFace Hub publishing that injects real eval metrics into the model card README before upload, so published numbers always match actual results."
       ],
-      "summary": "Two-stage QLoRA post-training on Qwen2.5-7B-Instruct over FinQA SEC filings: SFT then DPO alignment, AWQ 4-bit compression, and vLLM serving on an A40. Accuracy 52.2% → 59.2% on the official 1,147-example test split, perplexity 6.60 → 2.87, load-tested at 18.9 req/s with p99 1.5s and zero failures, with Prometheus/Grafana observability and a 30-test CI gate.",
+      "summary": "I fine-tuned Qwen2.5-7B to answer questions about financial filings. Accuracy rose from 52.2% to 59.2% on all 1,147 FinQA test questions. After 4-bit AWQ compression, the model served through vLLM on an A40 scored 55.1%.",
       "githubLink": "https://github.com/glenlouis8/finreason",
       "demoLink": "https://huggingface.co/glen-louis/finreason-qwen2.5-7b-dpo",
       "isMain": true,
       "priority": 3,
       "image": "/projects/finreason.png",
       "category": "LLM Fine-Tuning",
-      "keyOutcome": "52.2% → 59.2% accuracy on the official 1,147-example FinQA test split and perplexity 6.60 → 2.87 via QLoRA SFT + DPO, training only 0.67% of Qwen2.5-7B parameters, served as AWQ 4-bit on vLLM at ~3,000 tok/s with zero failures under load.",
+      "keyOutcome": "FinQA accuracy rose from 52.2% to 59.2% and perplexity fell from 6.60 to 2.89 after SFT and DPO. The compressed model scored 55.1% and served about 3,000 tokens per second under load.",
       "problem": "General-purpose LLMs are shaky at multi-step arithmetic over financial tables. Base Qwen2.5-7B gets about half of FinQA right, and the half it misses are the multi-hop questions that actually matter. I wanted to teach a 7B model to reason over SEC filings properly, measure it on the full official test split instead of a friendly subset, and then find out what serving it in 4-bit really costs.",
       "metrics": [
         { "value": "52.2% → 59.2%", "label": "Accuracy on official 1,147-example split" },
-        { "value": "6.60 → 2.87", "label": "Perplexity after SFT + DPO" },
+        { "value": "6.60 → 2.89", "label": "Perplexity after SFT + DPO" },
         { "value": "18.9 req/s", "label": "vLLM on A40, p99 1.5s, 0 failures" }
       ],
       "approach": [
         { "title": "Why QLoRA", "body": "I fine-tuned in 4-bit with LoRA adapters on all seven projections, training only 0.67% of the weights. That's what let a 7B model fine-tune on a single A100 instead of a cluster, and it's where most of the accuracy gain over the base model comes from." },
-        { "title": "Why add a DPO stage", "body": "After supervised fine-tuning I aligned the model with DPO at β=0.1 on mined preference pairs, selecting the checkpoint by dev loss rather than by whichever run looked best. The alignment stage is what carries accuracy to 59.2%, within 2 points of the FinQANet baseline." },
+        { "title": "Why add a DPO stage", "body": "After supervised fine-tuning I aligned the model with DPO at β=0.1 on mined preference pairs, selecting the checkpoint by dev loss rather than by whichever run looked best. The alignment stage is what carries accuracy to 59.2%, about two percentage points below the FinQANet baseline." },
         { "title": "Why score the full 1,147-example split", "body": "Sampling a few hundred examples makes the number noisy enough to flatter itself. I ran every question in the official FinQA test split, before and after each stage, so the 52.2% to 59.2% move is a real measurement and not a lucky draw." },
         { "title": "Why quantify the AWQ cost", "body": "AWQ 4-bit calibrated on real FinQA prompts cuts the weights to 5.2 GB, which is what makes it servable on one GPU. Compression is usually reported as free. I re-scored the live vLLM endpoint on all 1,147 examples and measured the actual price: 4.1 points of accuracy." },
         { "title": "Why load-test and instrument it", "body": "A Locust run with full SEC-table prompts held 18.9 req/s at 50 concurrent users, p99 1.5s, zero failures across 3,337 requests, and p50 latency actually dropped as concurrency rose thanks to continuous batching. Prometheus and Grafana capture ~3,000 tok/s and 60ms time-to-first-token, so the serving claims come from instrumentation rather than a stopwatch." },
@@ -329,25 +329,25 @@
         "Python"
       ],
       "highlights": [
-        "Built a TemporalTransformer layer by layer in PyTorch (no HuggingFace, no `Trainer`): linear projection, sin/cos positional encoding, 2 encoder layers (nhead=4, dim_feedforward=256), one-shot 168h-in to 24h-out head over 10 features. On an untouched test year the best model beats the best naive baseline by **16% (TEX) to 39% (MISO)**; California Transformer MAE is **1,236 MW** (3.8% of demand) vs 1,642 MW for copy-yesterday.",
-        "Compared four forecasters in every region (copy yesterday, copy last week, a from-scratch LSTM, the Transformer). Both neural models beat both baselines everywhere; the Transformer leads the LSTM by only 0.5% to 6% (a tie in PJM), so the registry picks the champion on a separate validation year, and the LSTM won in PJM and MISO.",
+        "Built a PyTorch Transformer that uses **168 hours of history** and **11 features** to forecast the next 24 hours. I added hourly temperature from Open-Meteo for one representative city per region. The model only sees weather observed before the forecast.",
+        "Compared LSTM and Transformer forecasts with two baselines using an untouched test year. Validation selected the LSTM for California and PJM and the Transformer for Texas and MISO. These models reduced mean absolute error by **20% to 38%** against the stronger baseline.",
         "Engineered a Champion/Challenger registry on DagsHub MLflow: `registry.py` scores both models on the validation year (never the test year), saves each scaler with its model, and promotes a challenger only if it beats the live champion by **>1%** after the champion is re-scored on the same data.",
         "Designed performance-based drift detection: `drift.py` replays the champion's last 60 days of forecasts against what actually happened and judges it relative to copy-yesterday, comparing that ratio to its test-time ratio (exit code 10 = drift, any other failure is an error). A weekly per-region retrain fires on drift **OR** a 30-day-old champion.",
         "Ran the whole loop serverless on GitHub Actions: a daily forecast job that pulls only the last 3 weeks of data (no training), a weekly retrain matrix with one job per region, and a manual full rebuild, all on free public-repo CPU runners at **~$0**. Raw data is re-pulled from EIA each run (rolling 5-year window), nothing stored stale.",
         "Enforced leak-free time-series discipline: 5 years split chronologically into 3 train / 1 validation / 1 test, never shuffled, scalers fit on training years only. `validation.py` blanks impossible values and glitches, fills gaps (short ones by straight line, long ones from the same hour a week earlier), and a Pandera contract confirms one clean value per hour before any row reaches training."
       ],
-      "summary": "End-to-end serverless MLOps system that forecasts 24-hour electricity demand for 4 US grid regions with Transformer and LSTM models written from scratch in PyTorch. The full production loop (ingest, validate, train, register, forecast, drift-monitor, retrain) runs on scheduled GitHub Actions with a DagsHub MLflow registry, S3 storage, and a live Next.js dashboard.",
+      "summary": "VoltCast forecasts electricity demand a day ahead for four US grid regions using demand history and hourly temperatures. GitHub Actions publish daily forecasts to S3. A weekly job checks for drift and retrains models that lose accuracy or reach 30 days.",
       "isMain": true,
       "priority": 5,
       "demoLink": "https://voltcast-gules.vercel.app",
       "githubLink": "https://github.com/glenlouis8/voltcast",
       "image": "/projects/voltcast.png",
       "category": "MLOps & Infrastructure",
-      "keyOutcome": "From-scratch PyTorch models that beat both naive baselines in all 4 regions (best model 16% to 39% better than the best baseline, 1,236 MW MAE in California), with the champion chosen on a held-out validation year and kept fresh by a performance-based, drift-gated, serverless GitHub Actions pipeline.",
+      "keyOutcome": "The selected models reduced forecast error by 20% to 38% across four US regions. California’s LSTM averaged 1,214 MW of error, or 3.7% of demand, versus 1,646 MW for the previous-day baseline.",
       "problem": "Grid operators must match electricity supply to demand every hour: too little means blackouts, too much means wasted money. Forecasting demand 24 hours ahead is the same problem real ISOs solve, but most demos stop at a model in a notebook. I wanted the full production loop, ingest to drift-gated retraining, with no always-on server to pay for and every layer built explicitly so the engineering is visible.",
       "metrics": [
-        { "value": "1,236 MW", "label": "CAL test MAE, 3.8% of demand" },
-        { "value": "16% to 39%", "label": "Best model vs best naive baseline" },
+        { "value": "1,214 MW", "label": "California LSTM test MAE, 3.7% of demand" },
+        { "value": "20% to 38%", "label": "Lower MAE than the best naive baseline across four regions" },
         { "value": "$0", "label": "Compute cost, serverless CI" }
       ],
       "approach": [
@@ -414,9 +414,10 @@
       "phone": "(716) 293-2774",
       "highlights": [
         "Built a **voice assistant** that manages bookings in Google Calendar and transfers calls to the owner.",
-        "Automated **$35 deposits** by text with a 10-minute hold for payment.",
+        "Automated **$35 deposits** by text with a 10-minute hold and sent payment links for the remaining balance after visits.",
         "Wrote a slot engine that books short services into the gaps while hair color is processing, so the owner’s waiting time becomes bookable time.",
-        "Deployed with **Python**, **FastAPI**, **Pipecat**, Twilio and Docker, plus a **Next.js** owner dashboard. Covered by **359 automated tests** and **75 scripted call scenarios**."
+        "Added quiet hours for call forwarding and let the owner block fully booked days through the assistant. The dashboard checks for appointments before allowing client deletion.",
+        "Deployed Python, FastAPI, Pipecat, Twilio and Docker with a Next.js owner dashboard. Coverage includes **362 automated test cases** and **75 scripted call scenarios**."
       ]
     },
     {

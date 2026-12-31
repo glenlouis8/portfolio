@@ -114,7 +114,7 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
     );
 }
 
-const overviews: Record<string, { subtitle: string; metric: string; summary: string }> = {
+const overviews: Record<string, { subtitle: string; metric: string; summary?: string }> = {
     p1: {
         subtitle: "Automated AWS security audits",
         metric: "per scan across eight AWS services, or about $2 for 100 scans",
@@ -123,7 +123,6 @@ const overviews: Record<string, { subtitle: string; metric: string; summary: str
     p2: {
         subtitle: "Compliance assistant",
         metric: "faithfulness score measuring how well the sources support the answers",
-        summary: "AuditAI checks policies against four security frameworks. Two AI judges evaluated the answers to 32 questions.",
     },
     p14: {
         subtitle: "Financial question answering",
